@@ -1,13 +1,5 @@
 @use "@styles/functions" as fn;
 
-@mixin section-border() {
-  border: var(--border-width-1) solid var(--section-border-color);
-  border-top-color: fn.oklch-from(section-border-color, $l: 0.05);
-  border-bottom-color: fn.oklch-from(section-border-color, $l: -0.025);
-  border-radius: var(--section-border-radius);
-  box-shadow: var(--shadow-small) var(--section-shadow-color);
-}
-
 .section {
   --section-padding: var(--space-m);
   --section-title-color: var(--text-color);
@@ -18,8 +10,15 @@
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  background-color: var(--section-color);
-  @include section-border();
+  background-color: var(--section-background);
+
+  &-border {
+    border: var(--border-width-1) solid var(--section-border-color);
+    border-top-color: fn.oklch-from(section-border-color, $l: 0.05);
+    border-bottom-color: fn.oklch-from(section-border-color, $l: -0.025);
+    border-radius: var(--section-border-radius);
+    box-shadow: var(--shadow-small) var(--section-shadow-color);
+  }
 
   &.fill {
     height: 100%;

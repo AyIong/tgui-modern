@@ -113,6 +113,7 @@ export function Section(props: SectionProps) {
       id={containerId}
       className={classes(
         'section',
+        'section-border',
         fill && 'fill',
         scrollable && 'scrollable',
         styleable && 'styleable',

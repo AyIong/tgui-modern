@@ -1,0 +1,61 @@
+/** biome-ignore-all lint/complexity/noImportantStyles: <Fucker that created react-zoom-pan-pinch library, in love with inline styles> */
+@use "@styles/functions" as fn;
+
+.infiniteplane {
+  user-select: none;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--section-background);
+
+  &-inner {
+    position: absolute;
+    inset: 0;
+  }
+
+  &-minimap {
+    --minimap-indentation: var(--space-m);
+
+    position: absolute;
+    display: flex;
+    flex-direction: column-reverse;
+    z-index: 1;
+
+    &[data-position="top-left"] {
+      top: var(--minimap-indentation);
+      left: var(--minimap-indentation);
+    }
+  }
+
+  &-controls {
+    display: flex;
+    gap: var(--space-m);
+    margin: var(--space-m) var(--space-s);
+  }
+
+  &-background {
+    position: absolute;
+    inset: 0;
+  }
+
+  .minimap {
+    background-color: fn.oklch-from(background-color, $a: 0.85);
+    border: var(--border-width-1) solid var(--border-color);
+    border-radius: var(--border-radius-2);
+    box-shadow: var(--shadow-medium) var(--shadow-color);
+    backdrop-filter: var(--blur-medium);
+
+    > .rzpp-minimap {
+      &-preview {
+        border: var(--border-width-1) solid var(--border-color) !important;
+        border-radius: var(--border-radius-1);
+      }
+
+      &-mask path {
+        fill: fn.oklch-from(section-background, $a: 0.5) !important;
+      }
+    }
+  }
+}

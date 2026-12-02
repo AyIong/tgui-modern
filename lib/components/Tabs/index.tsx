@@ -24,6 +24,7 @@ export function Tabs(props: TabsProps) {
       <div
         className={classes([
           'tabs',
+          'section-border',
           fill && 'fill',
           fluid && 'fluid',
           wrap && 'wrap',

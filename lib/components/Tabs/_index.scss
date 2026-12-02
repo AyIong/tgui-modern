@@ -8,8 +8,7 @@
   overflow: hidden;
   position: relative;
   display: grid;
-  background-color: var(--section-color);
-  @include section.section-border();
+  background-color: var(--section-background);
 
   &-content {
     display: flex;

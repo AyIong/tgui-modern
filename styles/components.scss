@@ -15,7 +15,7 @@
   --scrollbar-color: #{fn.oklch-from(primary-color, $a: 0.5)};
 
   // MARK: Section
-  --section-color: #{fn.oklch-from(background-color, $l: -0.05, $a: 0.5)};
+  --section-background: #{fn.oklch-from(background-color, $l: -0.05, $a: 0.5)};
   --section-border-color: var(--border-color);
   --section-shadow-color: var(--shadow-color);
   --section-border-radius: var(--border-radius-3);
