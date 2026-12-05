@@ -14,16 +14,30 @@ import { classes } from 'tgui-modern/common/react';
 import { debounce } from 'tgui-modern/common/timer';
 import { Button } from '../Button';
 import { Image } from '../Image';
+import { defaultStorageKey, loadView } from './helpers';
 import type { BackgroundProps, InfinitePlaneProps, ItemProps, ViewProps } from './types';
 
-function loadView(key: string): ViewProps | null {
-  try {
-    return JSON.parse(localStorage.getItem(key) ?? 'null');
-  } catch {
-    return null;
-  }
-}
-
+/**
+ * ## InfinitePlane
+ *
+ * Creates a scrolling infinite plane using a background image.
+ *
+ * Example:
+ *
+ * ```tsx
+ * <InfinitePlane background={{ src: 'https://example.com/image.png', tileSize: 100 }}>
+ *   <Box position="absolute" top={0} left={0}>
+ *     Hello, world!
+ *   </Box>
+ *   <Box position="absolute" top={0} left={100}>
+ *     Hello, world!
+ *   </Box>
+ *   <Box position="absolute" top={0} left={200}>
+ *     Hello, world!
+ *   </Box>
+ * </InfinitePlane>
+ * ```
+ */
 export function InfinitePlane(props: InfinitePlaneProps) {
   const {
     children,
@@ -34,15 +48,15 @@ export function InfinitePlane(props: InfinitePlaneProps) {
     planeImage,
     minScale,
     maxScale,
-    storageKey = 'infinite-plane',
+    storageKey,
   } = props;
 
-  const viewKey = `${storageKey}-view`;
+  const viewKey = `${storageKey || defaultStorageKey}-view`;
   const minScaleFinal = minScale || 0.125;
   const maxScaleFinal = maxScale || 1.5;
 
   /**
-   * Read once, library owns view afterwards, so panning
+   * Read once, component owns view afterwards, so panning
    * does not re-render this component.
    */
   const [initialView] = useState(() => loadView(viewKey));
@@ -51,9 +65,12 @@ export function InfinitePlane(props: InfinitePlaneProps) {
       localStorage.setItem(viewKey, JSON.stringify(view));
     }, 250),
   );
-  const [minimapVisible, setMinimapVisible] = useLocalStorage(`${storageKey}-minimap`, true);
-  const minimapDisabledFinal = minimapDisabled || !minimapVisible;
+  const [minimapVisible, setMinimapVisible] = useLocalStorage(
+    `${storageKey || defaultStorageKey}-minimap`,
+    true,
+  );
 
+  const minimapDisabledFinal = minimapDisabled || !minimapVisible;
   const planeImageFinal = planeImage?.src && (
     <Image
       src={planeImage.src}

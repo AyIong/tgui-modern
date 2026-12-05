@@ -99,9 +99,6 @@ function LabeledListItem(props: LabeledListItemProps) {
  *   </LabeledList.Item>
  * </LabeledList>
  * ```
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-labeledlist--docs)
- * - [View inherited Box props](https://tgstation.github.io/tgui-modern/?path=/docs/components-box--docs)
  */
 export namespace LabeledList {
   export const Item = LabeledListItem;

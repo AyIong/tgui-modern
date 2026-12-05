@@ -19,7 +19,7 @@ export const Default: Story = {
       <Window width={475} height={400}>
         <Window.Content>
           <InfinitePlane
-            background={{ src: gridBackground, color: 'red' }}
+            background={{ src: gridBackground }}
             planeImage={{
               src: 'https://raw.githubusercontent.com/SpaceStation220/Primera/refs/heads/master/icons/_nanomaps/MetaStation_nanomap_z1.png',
             }}

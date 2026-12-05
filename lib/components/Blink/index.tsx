@@ -8,8 +8,6 @@ const DEFAULT_BLINKING_TIME = 1000;
  * ## Blink
  *
  * A component that blinks its children at a specified interval.
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-blink--docs)
  */
 export function Blink(props: BlinkProps) {
   const { children, interval = DEFAULT_BLINKING_INTERVAL, time = DEFAULT_BLINKING_TIME } = props;

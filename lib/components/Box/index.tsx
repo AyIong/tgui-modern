@@ -47,8 +47,6 @@ import type { BoxProps, DangerDoNotUse } from './types';
  * If you need more precision, you can always use fractional numbers.
  *
  * Default font size (`1rem`) is equal to `12px`.
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-box--docs)
  */
 export function Box<TElement = HTMLDivElement>(props: BoxProps<TElement> & DangerDoNotUse) {
   const { as = 'div', className, children, tw, ref, ...rest } = props;

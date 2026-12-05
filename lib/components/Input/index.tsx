@@ -9,9 +9,6 @@ import type { TextInputProps } from './types';
  * ## Input
  *
  * A basic text input which allow users to enter text into a UI.
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-input--docs)
- * - [View inherited Box props](https://tgstation.github.io/tgui-modern/?path=/docs/components-box--docs)
  */
 export function Input(props: TextInputProps) {
   const {

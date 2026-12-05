@@ -36,9 +36,6 @@ import type { SectionProps } from './types';
  *   Here you can order supply crates.
  * </Section>
  * ```
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-section--docs)
- * - [View inherited Box props](https://tgstation.github.io/tgui-modern/?path=/docs/components-box--docs)
  */
 export function Section(props: SectionProps) {
   const {

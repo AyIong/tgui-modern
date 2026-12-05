@@ -10,9 +10,6 @@ import type { ProgressBarProps } from './types';
  * ## ProgressBar
  *
  * Progress indicators inform users about the status of ongoing processes.
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-progressbar--docs)
- * - [View inherited Box props](https://tgstation.github.io/tgui-modern/?path=/docs/components-box--docs)
  */
 export function ProgressBar(props: ProgressBarProps) {
   const {

@@ -11,9 +11,6 @@ import type { ChartLineProps, ChartProps, ViewBox } from './types';
  * A simple chart component that displays a polyline based on the provided data.
  *
  * It normalizes the data to fit within the viewBox dimensions.
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-chart--docs)
- * - [View inherited Box Props](https://tgstation.github.io/tgui-modern/?path=/docs/components-box--docs)
  */
 export function ChartLine(props: ChartLineProps) {
   const { data = [], rangeX, rangeY, color, strokeWidth, ...rest } = props;
@@ -73,8 +70,6 @@ Chart.Line = ChartLine;
  * ## Chart
  *
  * Simple styled container for Chart lines
- *
- * - [View inherited Box Props](https://tgstation.github.io/tgui-modern/?path=/docs/components-box--docs)
  */
 export function Chart(props: ChartProps) {
   const { children, fluid, ...rest } = props;

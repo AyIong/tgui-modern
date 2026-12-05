@@ -16,9 +16,6 @@ import type { ButtonBaseProps, ButtonContentProps, ButtonIconProps, ButtonProps 
  * ## Button
  *
  * Buttons allow users to take actions, and make choices, with a single click.
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-button--docs)
- * - [View inherited Box props](https://tgstation.github.io/tgui-modern/?path=/docs/components-box--docs)
  */
 export function Button(props: ButtonProps) {
   const {

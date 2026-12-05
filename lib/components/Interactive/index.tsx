@@ -14,9 +14,6 @@ import type { InteractiveProps } from './types';
  * ## Interactive
  *
  * A low-level component that handles pointer and keyboard interactions.
- *
- * See an example of usage in the story:
- * - [View Colorpicker story](https://tgstation.github.io/tgui-core/?path=/story/interfaces-colorpickermodal--default)
  */
 export function Interactive(props: InteractiveProps) {
   const { onMove, onKey, children, containerRef, style, ...rest } = props;

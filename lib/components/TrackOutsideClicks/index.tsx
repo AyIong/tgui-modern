@@ -29,8 +29,6 @@ type Props = {
  *  );
  * }
  * ```
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-trackoutsideclicks--docs)
  */
 export function TrackOutsideClicks(props: Props) {
   const { children, onOutsideClick } = props;

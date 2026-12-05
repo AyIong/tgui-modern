@@ -11,9 +11,6 @@ import type { RestrictedInputProps } from './types';
  * Creates a numerical input which rejects improper keys.
  *
  * Has a special event for changes in validation states - `onValidationChange`.
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-restrictedinput--docs)
- * - [View inherited Box props](https://tgstation.github.io/tgui-modern/?path=/docs/components-box--docs)
  */
 export function RestrictedInput(props: RestrictedInputProps) {
   const {

@@ -10,7 +10,7 @@
   "sideEffects": false,
   "scripts": {
     "create-component": "bun tools/create_component.js",
-    "build:rslib": "rslib build",
+    "build:rslib": "rslib build && bun tools/add_prop_docs.mjs dist",
     "build:storybook": "storybook build",
     "build:rsdoctor": "cross-env RSDOCTOR=true rslib",
     "lint": "biome check .",

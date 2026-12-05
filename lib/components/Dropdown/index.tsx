@@ -14,9 +14,6 @@ import type { DropdownMenuHandle, DropdownProps } from './types';
  *
  * A simple dropdown box component. Lets the user select from a list of options
  * and displays selected entry.
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-dropdown--docs)
- * - [View inherited Box props](https://tgstation.github.io/tgui-modern/?path=/docs/components-box--docs)
  */
 export function Dropdown(props: DropdownProps) {
   const {

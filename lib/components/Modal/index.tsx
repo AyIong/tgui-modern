@@ -24,8 +24,6 @@ import type { ModalProps } from './types';
  * you can do that with useState inside your UI, or just specify it manually,
  * in that case modal will be open always, and cannot be closed if onClose,
  * function not passed.
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-modal--docs)
  */
 export function Modal(props: ModalProps) {
   const { children, title, isOpen, width, height, onEnter, onClose } = props;

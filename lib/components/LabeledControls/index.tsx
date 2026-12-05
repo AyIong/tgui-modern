@@ -21,9 +21,6 @@ import type { LabeledControlsItemProps } from './types';
  *   <LabeledControls.Item label="Submit"><Button /></LabeledControls.Item>
  * </LabeledControls>
  * ```
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-labeledcontrols--docs)
- * - [View inherited Box props](https://tgstation.github.io/tgui-modern/?path=/docs/components-box--docs)
  */
 export function LabeledControls(props: StackProps) {
   const { children, ...rest } = props;

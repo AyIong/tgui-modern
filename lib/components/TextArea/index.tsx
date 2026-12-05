@@ -10,9 +10,6 @@ import type { TextAreaProps } from './types';
  *
  * An input for larger amounts of text. Use this when you want inputs larger
  * than one row.
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-textarea--docs)
- * - [View inherited Box props](https://tgstation.github.io/tgui-modern/?path=/docs/components-box--docs)
  */
 export function TextArea(props: TextAreaProps) {
   const {

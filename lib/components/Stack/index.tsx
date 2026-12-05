@@ -50,9 +50,6 @@ import type { StackDividerProps, StackItemProps, StackProps } from './types';
  *   </Window.Content>
  * </Window>
  * ```
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-stack--docs)
- * - [View inherited Box props](https://tgstation.github.io/tgui-modern/?path=/docs/components-box--docs)
  */
 export function Stack(props: StackProps) {
   const { className, fill, vertical, reverse, inlineFlex, zebra, direction, ...rest } = props;

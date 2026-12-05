@@ -65,9 +65,6 @@ function TableCell(props: CellProps) {
  *   </Table.Row>
  * </Table>
  * ```
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-table--docs)
- * - [View inherited Box props](https://tgstation.github.io/tgui-modern/?path=/docs/components-box--docs)
  */
 export namespace Table {
   /**

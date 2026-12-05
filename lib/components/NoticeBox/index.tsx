@@ -9,9 +9,6 @@ import type { NoticeBoxProps, NoticeType } from './types';
  * ## NoticeBox
  *
  * A notice box which warns you about something very important.
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-noticebox--docs)
- * - [View inherited Box props](https://tgstation.github.io/tgui-modern/?path=/docs/components-box--docs)
  */
 export function NoticeBox(props: NoticeBoxProps) {
   const { children, className, color, info, success, warning, danger, ...rest } = props;

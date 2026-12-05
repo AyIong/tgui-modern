@@ -13,9 +13,6 @@ import type { ImageButtonContentProps, ImageButtonProps } from './types';
  * Stylized button, with the ability to easily and simply insert any picture into it.
  * - Without image, will be default question icon.
  * - If an image is specified but for some reason cannot be displayed, there will be an animated fallback until it is loaded.
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-core/?path=/docs/components-imagebutton--docs)
- * - [View inherited Box props](https://tgstation.github.io/tgui-core/?path=/docs/components-box--docs)
  */
 export function ImageButton(props: ImageButtonProps) {
   const {

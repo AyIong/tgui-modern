@@ -14,8 +14,6 @@ import type { TooltipProps } from './types';
  *   <Box>Hover over me</Box>
  * </Tooltip>
  * ```
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-tooltip--docs)
  */
 export function Tooltip(props: TooltipProps) {
   const { content, children, position, isOpen } = props;

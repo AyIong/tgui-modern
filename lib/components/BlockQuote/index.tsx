@@ -8,9 +8,6 @@ import type { BoxProps } from '../Box/types';
  *
  * Just a block quote, just like this example in markdown:
  * > Here's an example of a block quote.
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-blockquote--docs)
- * - [View inherited Box props](https://tgstation.github.io/tgui-modern/?path=/docs/components-box--docs)
  */
 export function BlockQuote(props: BoxProps) {
   const { className, color, ...rest } = props;

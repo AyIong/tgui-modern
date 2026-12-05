@@ -13,9 +13,6 @@ import type { CollapsibleContentProps, CollapsibleProps } from './types';
  * Displays contents when open, acts as a fluid button when closed.
  *
  * Click to toggle, closed by default.
- *
- * - [View documentation on tgui core](https://tgstation.github.io/tgui-modern/?path=/docs/components-collapsible--docs)
- * - [View inherited Box props](https://tgstation.github.io/tgui-modern/?path=/docs/components-box--docs)
  */
 export function Collapsible(props: CollapsibleProps) {
   const { children, color, title, buttons, startIcon, endIcon, open } = props;

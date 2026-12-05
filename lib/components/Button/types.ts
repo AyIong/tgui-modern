@@ -36,7 +36,7 @@ export type ButtonBaseProps = Partial<{
 export type ButtonContentProps = Partial<{
   className: string;
   children: ReactNode;
-  /** The styles to be passed to Button__content */
+  /** The styles to be passed to button-content */
   innerStyle: CSSProperties;
 }>;
 
