@@ -1,6 +1,7 @@
 import { Window } from '@stories/window';
 import type { ComponentProps } from 'react';
 import type { Meta, StoryObj } from 'storybook-react-rsbuild';
+import { Button } from '../Button';
 import { InfinitePlane } from '.';
 
 type StoryProps = ComponentProps<typeof InfinitePlane>;
@@ -17,12 +18,17 @@ export const Default: Story = {
       <Window width={475} height={400}>
         <Window.Content>
           <InfinitePlane
-            background={{
-              src: 'https://www.svgrepo.com/show/353085/dot-single.svg',
-            }}
-            planeImage={{
-              src: 'https://raw.githubusercontent.com/SpaceStation220/Primera/refs/heads/master/icons/_nanomaps/MetaStation_nanomap_z1.png',
-            }}
+            buttons={
+              <>
+                <Button startIcon="plus" /> <Button startIcon="plus" /> <Button startIcon="plus" />
+              </>
+            }
+            buttonsBottom={
+              <>
+                <Button startIcon="minus" />
+                <Button startIcon="minus" />
+              </>
+            }
           >
             Some content
           </InfinitePlane>

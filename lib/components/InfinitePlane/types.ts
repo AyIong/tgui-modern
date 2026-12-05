@@ -37,9 +37,9 @@ export type InfinitePlaneProps = {
     position?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
   };
   /** Controls at the top of the side panel */
-  topButtons: ReactNode;
-  /** Controls at the bottom of the side panel */
   buttons: ReactNode;
+  /** Controls at the bottom of the side panel */
+  buttonsBottom: ReactNode;
 }>;
 
 export type ControlsProps = {

@@ -17,28 +17,52 @@
 
   &-minimap {
     --minimap-indentation: var(--space-m);
+    --buttons-indentation: var(--space-sm);
+    --buttons-gap: var(--space-m);
 
     position: absolute;
-    display: flex;
-    flex-direction: column-reverse;
+    display: grid;
+    gap: var(--space-m);
     z-index: 1;
 
     &[data-position="top-left"] {
+      grid-template-areas:
+        "Minimap Minimap Minimap Buttons"
+        "Minimap Minimap Minimap Buttons"
+        "Minimap Minimap Minimap Buttons"
+        "Controls Controls Controls .";
       top: var(--minimap-indentation);
       left: var(--minimap-indentation);
     }
   }
 
   &-controls {
+    grid-area: Controls;
     display: flex;
-    gap: var(--space-m);
-    margin: var(--space-m) var(--space-s);
+    gap: var(--buttons-gap);
+    margin: 0 var(--buttons-indentation);
 
     &--zoom {
       position: absolute;
       inset: 0;
       background-color: fn.oklch-from(bg-color-final, $a: 0.5);
       z-index: -1;
+    }
+  }
+
+  &-buttons {
+    grid-area: Buttons;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--buttons-gap);
+    margin: var(--buttons-indentation) 0;
+
+    &--top,
+    &--bottom {
+      display: flex;
+      flex-flow: column wrap;
+      gap: var(--buttons-gap);
     }
   }
 
@@ -49,6 +73,7 @@
   }
 
   .minimap {
+    grid-area: Minimap;
     background-color: fn.oklch-from(background-color, $a: 0.85);
     border: var(--border-width-1) solid var(--border-color);
     border-radius: var(--border-radius-2);

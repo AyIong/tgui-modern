@@ -33,7 +33,7 @@ export function InfinitePlane(props: InfinitePlaneProps) {
   const {
     children,
     buttons,
-    topButtons,
+    buttonsBottom,
     minimap,
     background,
     planeImage,
@@ -88,9 +88,17 @@ export function InfinitePlane(props: InfinitePlaneProps) {
           >
             <Controls minScale={minScaleFinal} maxScale={maxScaleFinal} />
             {!minimap?.disabled && (
-              <MiniMap className="minimap" width={125} height={125}>
+              <MiniMap className="minimap" width={135} height={135}>
                 {planeImageFinal || children}
               </MiniMap>
+            )}
+            {(buttons || buttonsBottom) && (
+              <div className="infiniteplane-buttons">
+                {buttons && <div className="infiniteplane-buttons--top">{buttons}</div>}
+                {buttonsBottom && (
+                  <div className="infiniteplane-buttons--bottom">{buttonsBottom}</div>
+                )}
+              </div>
             )}
           </div>
           {background && <Background src={background.src} tileSize={background.tileSize} />}
