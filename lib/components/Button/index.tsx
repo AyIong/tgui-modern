@@ -44,6 +44,7 @@ export function Button(props: ButtonProps) {
   return (
     <ButtonContainer
       className={classes(circular && 'circular', className)}
+      disabled={disabled}
       {...rest}
       {...interactions}
     >

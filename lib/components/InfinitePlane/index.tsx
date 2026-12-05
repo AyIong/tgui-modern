@@ -106,7 +106,7 @@ export function InfinitePlane(props: InfinitePlaneProps) {
               </div>
             </div>
           </div>
-          {background && <Background src={background.src} tileSize={background.tileSize} />}
+          {background && <Background {...background} />}
           <TransformComponent wrapperStyle={{ width: '100%', height: '100%' }}>
             {planeImageFinal}
             <div>{children}</div>
