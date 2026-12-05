@@ -25,7 +25,7 @@ export type ButtonBaseProps = Partial<{
   /** Activates the button (gives it a green color) */
   selected: boolean;
   /** Changes button style */
-  variant: 'filled' | 'transparent';
+  variant: 'filled' | 'outlined' | 'transparent';
   /** A fancy, boxy tooltip, which appears when hovering over the button */
   tooltip: string | TooltipContentProps | false;
 }> &

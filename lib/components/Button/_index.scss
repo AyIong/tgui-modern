@@ -16,21 +16,10 @@
   white-space: nowrap;
   min-height: var(--base-height);
   padding: var(--space-xs) var(--space-s);
-  background-color: var(--bg-color-final);
-  color: var(--button-fg);
   border-radius: var(--button-border-radius);
   transition-duration: var(--transition-time-fast);
   transition-property: background-color, color, opacity;
   transition-timing-function: ease-out;
-
-  &:hover {
-    background-color: fn.oklch-from(bg-color-final, $l: var(--adjust-hover));
-  }
-
-  &:active {
-    background-color: fn.oklch-from(bg-color-final, $l: var(--adjust-active));
-    transition: none;
-  }
 
   &-content {
     flex: 1;
@@ -54,11 +43,24 @@
   }
 }
 
+// MARK: Variants: Filled
+.button.filled {
+  background-color: var(--bg-color-final);
+  color: var(--button-fg);
+
+  &:hover {
+    background-color: fn.oklch-from(bg-color-final, $l: var(--adjust-hover));
+  }
+
+  &:active {
+    background-color: fn.oklch-from(bg-color-final, $l: var(--adjust-active));
+    transition: none;
+  }
+}
+
 // MARK: Variants: Transparent
 .button.transparent {
   --button-disabled-opacity: 0.75;
-
-  background-color: transparent;
   color: var(--fg-color);
 
   &:hover {
@@ -73,6 +75,24 @@
   &.disabled {
     background-color: fn.oklch-from(color-bad, $a: 0.2, $c: 0.05);
     color: fn.oklch-from(color-bad, $l: 0.125, $c: 0.033);
+  }
+}
+
+// MARK: Variants: Outlined
+.button.outlined {
+  background-color: var(--background-color);
+  color: fn.oklch-from(fg-color, $a: 0.66);
+  outline: var(--border-width-1) solid var(--border-color);
+  transition-property: outline-color, color;
+
+  &:hover {
+    color: var(--fg-color);
+    outline-color: var(--bg-color-final);
+  }
+
+  &:active {
+    outline-color: fn.oklch-from(bg-color-final, $a: 0.5);
+    transition: none;
   }
 }
 

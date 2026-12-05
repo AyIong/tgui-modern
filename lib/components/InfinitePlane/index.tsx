@@ -131,15 +131,21 @@ function Controls(props: ControlsProps) {
 
   return (
     <div className="infiniteplane-controls">
-      <Button startIcon="minus" onClick={() => zoomOut(minScale)} />
-      <Button fluid width="100%" onClick={() => centerView()}>
+      <Button startIcon="minus" variant="outlined" onClick={() => zoomOut(minScale)} />
+      <Button
+        fluid
+        variant="outlined"
+        overflow="hidden"
+        textAlign="center"
+        onClick={() => centerView()}
+      >
         <div
           className="infiniteplane-controls--zoom"
           style={{ width: `${clamp01(scale / maxScale) * 100}%` }}
         />
         Center
       </Button>
-      <Button startIcon="plus" onClick={() => zoomIn(minScale)} />
+      <Button variant="outlined" startIcon="plus" onClick={() => zoomIn(minScale)} />
     </div>
   );
 }

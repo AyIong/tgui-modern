@@ -100,7 +100,7 @@
   --border-color-secondary: hsl(from var(--border-color-primary) h s l / 1);
 
   /* Shadow */
-  --shadow-color: oklch(0 0 0 / 0.5);
+  --shadow-color: oklch(0 0 0 / 1);
 }
 
 // Mappings of color names
