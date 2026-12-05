@@ -29,13 +29,8 @@ export type InfinitePlaneProps = {
   };
   /** Must be unique per interface, otherwise views are shared */
   storageKey: string;
-  /** Control how minimap looks, or not. */
-  minimap: {
-    /** Disables minimap */
-    disabled?: boolean;
-    /** Where minimap should be. Default: 'top-left' */
-    position?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
-  };
+  /** Disables minimap */
+  minimapDisabled: boolean;
   /** Controls at the top of the side panel */
   buttons: ReactNode;
   /** Controls at the bottom of the side panel */

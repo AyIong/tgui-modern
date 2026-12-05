@@ -1,3 +1,4 @@
+import { useLocalStorage } from '@uidotdev/usehooks';
 import { useEffect, useRef, useState } from 'react';
 import {
   KeepScale,
@@ -34,7 +35,7 @@ export function InfinitePlane(props: InfinitePlaneProps) {
     children,
     buttons,
     buttonsBottom,
-    minimap,
+    minimapDisabled,
     background,
     planeImage,
     minScale,
@@ -56,6 +57,8 @@ export function InfinitePlane(props: InfinitePlaneProps) {
       localStorage.setItem(viewKey, JSON.stringify(view));
     }, 250),
   );
+  const [minimapVisible, setMinimapVisible] = useLocalStorage(`${storageKey}-minimap`, true);
+  const minimapDisabledFinal = minimapDisabled || !minimapVisible;
 
   const planeImageFinal = planeImage?.src && (
     <Image
@@ -83,23 +86,31 @@ export function InfinitePlane(props: InfinitePlaneProps) {
       <div className="infiniteplane section-border">
         <div className="infiniteplane-inner">
           <div
-            className={classes('infiniteplane-minimap', minimap?.disabled && 'minimap--disabled')}
-            data-position={minimap?.position || 'top-left'}
+            className={classes(
+              'infiniteplane-minimap',
+              minimapDisabledFinal && 'minimap--disabled',
+            )}
           >
             <Controls minScale={minScaleFinal} maxScale={maxScaleFinal} />
-            {!minimap?.disabled && (
+            {!minimapDisabledFinal && (
               <MiniMap className="minimap" width={135} height={135}>
                 {planeImageFinal || children}
               </MiniMap>
             )}
-            {(buttons || buttonsBottom) && (
-              <div className="infiniteplane-buttons">
-                {buttons && <div className="infiniteplane-buttons--top">{buttons}</div>}
-                {buttonsBottom && (
-                  <div className="infiniteplane-buttons--bottom">{buttonsBottom}</div>
-                )}
+            <div className="infiniteplane-buttons">
+              {buttons && <div className="infiniteplane-buttons--top">{buttons}</div>}
+              <div className="infiniteplane-buttons--bottom">
+                {buttonsBottom}
+                <Button
+                  variant="outlined"
+                  color={!minimapVisible && 'bad'}
+                  startIcon={minimapVisible ? 'eye' : 'eye-slash'}
+                  onClick={() => {
+                    setMinimapVisible(!minimapVisible);
+                  }}
+                />
               </div>
-            )}
+            </div>
           </div>
           {background && <Background src={background.src} tileSize={background.tileSize} />}
           <TransformComponent wrapperStyle={{ width: '100%', height: '100%' }}>
