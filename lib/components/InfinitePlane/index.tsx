@@ -14,13 +14,7 @@ import { classes } from 'tgui-modern/common/react';
 import { debounce } from 'tgui-modern/common/timer';
 import { Button } from '../Button';
 import { Image } from '../Image';
-import type {
-  BackgroundProps,
-  ControlsProps,
-  InfinitePlaneProps,
-  ItemProps,
-  ViewProps,
-} from './types';
+import type { BackgroundProps, InfinitePlaneProps, ItemProps, ViewProps } from './types';
 
 function loadView(key: string): ViewProps | null {
   try {
@@ -143,15 +137,15 @@ function Background(props: BackgroundProps) {
   );
 }
 
-function Controls(props: ControlsProps) {
-  const { minScale, maxScale } = props;
+function Controls(props) {
+  const { maxScale } = props;
 
   const { zoomIn, zoomOut, centerView } = useControls();
   const scale = useTransformComponent(({ state }) => state.scale);
 
   return (
     <div className="infiniteplane-controls">
-      <Button startIcon="minus" variant="outlined" onClick={() => zoomOut(minScale)} />
+      <Button startIcon="minus" variant="outlined" onClick={() => zoomOut(maxScale)} />
       <Button
         fluid
         variant="outlined"
@@ -165,19 +159,19 @@ function Controls(props: ControlsProps) {
         />
         Center
       </Button>
-      <Button variant="outlined" startIcon="plus" onClick={() => zoomIn(minScale)} />
+      <Button variant="outlined" startIcon="plus" onClick={() => zoomIn(maxScale)} />
     </div>
   );
-}
-
-function toLength(value: number | string) {
-  return typeof value === 'number' ? `${value}px` : value;
 }
 
 function Item(props: ItemProps) {
   const { x, y, tracked, hidden, className, children } = props;
   const elementRef = useRef<HTMLDivElement>(null);
   const { zoomToElement, instance } = useControls();
+
+  function toLength(value: number | string) {
+    return typeof value === 'number' ? `${value}px` : value;
+  }
 
   useEffect(() => {
     if (tracked && !hidden && elementRef.current) {

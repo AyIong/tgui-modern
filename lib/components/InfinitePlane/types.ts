@@ -37,11 +37,6 @@ export type InfinitePlaneProps = {
   buttonsBottom: ReactNode;
 }>;
 
-export type ControlsProps = {
-  minScale: number;
-  maxScale: number;
-};
-
 export type ItemProps = {
   /** Hotizontal position in px or any CSS length */
   x: number | string;
