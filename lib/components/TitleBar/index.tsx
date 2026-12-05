@@ -64,9 +64,7 @@ export function TitleBar(props: TitleBarProps) {
       )}
       {!!canClose && (
         <div className="close" onClick={onClose}>
-          <div className="close-icon">
-            <Icon name="times" />
-          </div>
+          <Icon className="close-icon" name="times" />
         </div>
       )}
     </div>

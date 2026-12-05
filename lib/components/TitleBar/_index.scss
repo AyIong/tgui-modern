@@ -75,13 +75,11 @@
       transition-duration: var(--transition-time-medium);
     }
 
-    &:hover {
-      .close-icon {
-        opacity: 1;
-        background-color: var(--color-bad);
-        transform: scale(1.00001);
-        transition: none;
-      }
+    &:hover .close-icon {
+      opacity: 1;
+      background-color: var(--color-bad);
+      transform: scale(1);
+      transition: none;
     }
   }
 }
