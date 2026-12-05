@@ -7,6 +7,7 @@ import {
   useControls,
   useTransformComponent,
 } from 'react-zoom-pan-pinch';
+import { colorClassName } from 'tgui-modern/common/color';
 import { clamp01 } from 'tgui-modern/common/math';
 import { classes } from 'tgui-modern/common/react';
 import { debounce } from 'tgui-modern/common/timer';
@@ -31,8 +32,8 @@ function loadView(key: string): ViewProps | null {
 export function InfinitePlane(props: InfinitePlaneProps) {
   const {
     children,
-    topButtons,
     buttons,
+    topButtons,
     minimap,
     background,
     planeImage,
@@ -104,20 +105,20 @@ export function InfinitePlane(props: InfinitePlaneProps) {
 }
 
 function Background(props: BackgroundProps) {
-  const { src, tileSize } = props;
+  const { src, tileSize, color } = props;
 
   // The hook only re-evaluates on transform, so take a copy of the state
   // and render outside of it to react to prop changes too.
   const view = useTransformComponent(({ state }) => ({ ...state }));
-  const tileSizeFinal = tileSize || 256;
+  const tileSizeFinal = tileSize || 64;
 
   return (
     <div
-      className="infiniteplane-background"
+      className={classes('infiniteplane-background', colorClassName(color || 'gray'))}
       style={{
-        backgroundImage: `url(${src})`,
-        backgroundPosition: `${view.positionX}px ${view.positionY}px`,
-        backgroundSize: `${tileSizeFinal * view.scale}px`,
+        maskImage: `url(${src})`,
+        maskSize: `${tileSizeFinal * view.scale}px`,
+        maskPosition: `${view.positionX}px ${view.positionY}px`,
       }}
     />
   );

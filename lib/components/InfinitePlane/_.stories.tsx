@@ -19,7 +19,6 @@ export const Default: Story = {
           <InfinitePlane
             background={{
               src: 'https://www.svgrepo.com/show/353085/dot-single.svg',
-              tileSize: 16,
             }}
             planeImage={{
               src: 'https://raw.githubusercontent.com/SpaceStation220/Primera/refs/heads/master/icons/_nanomaps/MetaStation_nanomap_z1.png',

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { CssColors } from 'tgui-modern/common/constants';
 
 export type ViewProps = { scale: number; positionX: number; positionY: number };
 
@@ -7,6 +8,8 @@ export type BackgroundProps = {
   src: string;
   /** Background tile size in px at scale 1 */
   tileSize?: number;
+  /** Background color. Best looking if SVG used. */
+  color?: CssColors;
 };
 
 export type InfinitePlaneProps = {

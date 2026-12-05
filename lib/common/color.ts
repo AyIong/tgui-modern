@@ -1,3 +1,5 @@
+import type { CssColors } from './constants';
+
 const EPSILON = 0.0001;
 
 export class Color {
@@ -103,7 +105,7 @@ export class Color {
  * Accepts color key, returns className
  * which contains bg & fg CSS variables for passed color.
  */
-export function colorClassName(color?: string | false): string {
+export function colorClassName(color?: CssColors | string | false): string {
   return `pal-${color || 'primary'}`;
 }
 

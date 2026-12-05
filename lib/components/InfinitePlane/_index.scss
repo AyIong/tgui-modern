@@ -45,6 +45,7 @@
   &-background {
     position: absolute;
     inset: 0;
+    background-color: fn.oklch-from(bg-color, $a: 0.5);
   }
 
   .minimap {
