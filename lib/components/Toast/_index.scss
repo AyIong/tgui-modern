@@ -38,7 +38,7 @@
       animation-play-state: paused;
     }
 
-    &:not(.off-limit) {
+    &:not(.off-limit):not(.hidden) {
       --toast-opacity: 1;
 
       @starting-style {
