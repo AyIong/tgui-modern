@@ -83,15 +83,16 @@
   background-color: var(--background-color);
   color: fn.oklch-from(fg-color, $a: 0.66);
   outline: var(--border-width-1) solid var(--border-color);
-  transition-property: outline-color, color;
+  transition-property: outline-color, background-color, color;
 
   &:hover {
+    background-color: color-mix(var(--background-color) 85%, var(--bg-color-final));
     color: var(--fg-color);
-    outline-color: var(--bg-color-final);
+    outline-color: fn.oklch-from(bg-color-final, $a: 0.66);
   }
 
   &:active {
-    outline-color: fn.oklch-from(bg-color-final, $a: 0.5);
+    background-color: var(--background-color);
     transition: none;
   }
 }
