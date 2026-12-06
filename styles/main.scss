@@ -8,9 +8,4 @@
 
 // Core styles
 @include meta.load-css("./reset.scss");
-
-// Inter and JetBrains fonts
-@include meta.load-css("./fonts/index.scss");
-
-// FontAwesome
-@include meta.load-css("./fonts/fontawesome/FontAwesome.css");
+@include meta.load-css("./atomic/all-atomic.scss");

@@ -38,11 +38,11 @@ export type InfinitePlaneProps = Partial<{
 }>;
 
 export type ItemProps = {
+  children: ReactNode;
   /** Hotizontal position in px or any CSS length */
   x: number | string;
   /** Vertical position in px or any CSS length */
   y: number | string;
-  children: ReactNode;
 } & Partial<{
   className: string;
   /** Keeps the view centered on this item */

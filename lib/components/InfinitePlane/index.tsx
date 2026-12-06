@@ -112,14 +112,16 @@ export function InfinitePlane(props: InfinitePlaneProps) {
               {buttons && <div className="infiniteplane-buttons--top">{buttons}</div>}
               <div className="infiniteplane-buttons--bottom">
                 {buttonsBottom}
-                <Button
-                  variant="outlined"
-                  color={!minimapVisible && 'bad'}
-                  startIcon={minimapVisible ? 'eye' : 'eye-slash'}
-                  onClick={() => {
-                    setMinimapVisible(!minimapVisible);
-                  }}
-                />
+                {!minimapDisabled && (
+                  <Button
+                    variant="outlined"
+                    color={!minimapVisible && 'bad'}
+                    startIcon={minimapVisible ? 'eye' : 'eye-slash'}
+                    onClick={() => {
+                      setMinimapVisible(!minimapVisible);
+                    }}
+                  />
+                )}
               </div>
             </div>
           </div>
@@ -183,6 +185,7 @@ function Controls(props) {
 
 function Item(props: ItemProps) {
   const { x, y, tracked, hidden, className, children } = props;
+
   const elementRef = useRef<HTMLDivElement>(null);
   const { zoomToElement, instance } = useControls();
 

@@ -7,7 +7,7 @@ $inter-size-adjust: 100% !default;
   font-weight: 400;
   font-display: block;
   size-adjust: $inter-size-adjust;
-  src: url("./Inter-Regular.woff2") format("woff2");
+  src: url("~tgui-modern/styles/fonts/Inter-Regular.woff2") format("woff2");
 }
 
 @font-face {
@@ -16,7 +16,7 @@ $inter-size-adjust: 100% !default;
   font-weight: 700;
   font-display: block;
   size-adjust: $inter-size-adjust;
-  src: url("./Inter-Bold.woff2") format("woff2");
+  src: url("~tgui-modern/styles/fonts/Inter-Bold.woff2") format("woff2");
 }
 
 @font-face {
@@ -25,7 +25,7 @@ $inter-size-adjust: 100% !default;
   font-weight: 400;
   font-display: block;
   size-adjust: $inter-size-adjust;
-  src: url("./Inter-Italic.woff2") format("woff2");
+  src: url("~tgui-modern/styles/fonts/Inter-Italic.woff2") format("woff2");
 }
 
 @font-face {
@@ -34,7 +34,7 @@ $inter-size-adjust: 100% !default;
   font-weight: 700;
   font-display: block;
   size-adjust: $inter-size-adjust;
-  src: url("./Inter-BoldItalic.woff2") format("woff2");
+  src: url("~tgui-modern/styles/fonts/Inter-BoldItalic.woff2") format("woff2");
 }
 
 /* Monospace font */
@@ -43,7 +43,7 @@ $inter-size-adjust: 100% !default;
   font-style: normal;
   font-weight: 400;
   font-display: block;
-  src: url("./JetBrainsMono-Regular.woff2") format("woff2");
+  src: url("~tgui-modern/styles/fonts/JetBrainsMono-Regular.woff2") format("woff2");
 }
 
 @font-face {
@@ -51,7 +51,7 @@ $inter-size-adjust: 100% !default;
   font-style: normal;
   font-weight: 700;
   font-display: block;
-  src: url("./JetBrainsMono-Bold.woff2") format("woff2");
+  src: url("~tgui-modern/styles/fonts/JetBrainsMono-Bold.woff2") format("woff2");
 }
 
 @font-face {
@@ -59,7 +59,7 @@ $inter-size-adjust: 100% !default;
   font-style: italic;
   font-weight: 400;
   font-display: block;
-  src: url("./JetBrainsMono-Italic.woff2") format("woff2");
+  src: url("~tgui-modern/styles/fonts/JetBrainsMono-Italic.woff2") format("woff2");
 }
 
 @font-face {
@@ -67,5 +67,5 @@ $inter-size-adjust: 100% !default;
   font-style: italic;
   font-weight: 700;
   font-display: block;
-  src: url("./JetBrainsMono-BoldItalic.woff2") format("woff2");
+  src: url("~tgui-modern/styles/fonts/JetBrainsMono-BoldItalic.woff2") format("woff2");
 }

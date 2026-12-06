@@ -53,10 +53,20 @@ export function Button(props: ButtonProps) {
 }
 
 export function ButtonContainer(props: ButtonBaseProps) {
-  const { children, fluid, color, variant, className, disabled, selected, tooltip, ...rest } =
-    props;
+  const {
+    children,
+    fluid,
+    color,
+    variant,
+    className,
+    disabled,
+    selected,
+    tooltip,
+    tooltipPosition,
+    ...rest
+  } = props;
 
-  let finalButtonContainer = (
+  const finalButtonContainer = (
     <div
       tabIndex={-1}
       className={classes(
@@ -75,11 +85,9 @@ export function ButtonContainer(props: ButtonBaseProps) {
   );
 
   if (tooltip) {
-    if (typeof tooltip === 'string') {
-      finalButtonContainer = <Tooltip content={tooltip}>{finalButtonContainer}</Tooltip>;
-    } else {
-      finalButtonContainer = <Tooltip {...tooltip}>{finalButtonContainer}</Tooltip>;
-    }
+    <Tooltip content={tooltip} position={tooltipPosition}>
+      {finalButtonContainer}
+    </Tooltip>;
   }
 
   return finalButtonContainer;

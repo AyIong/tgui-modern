@@ -76,6 +76,12 @@
     },
     "./styles/*": {
       "default": "./styles/*"
+    },
+    "./fonts": {
+      "default": "./styles/fonts/index.scss"
+    },
+    "./fonts/fontawesome": {
+      "default": "./styles/fonts/fontawesome/FontAwesome.css"
     }
   },
   "files": [

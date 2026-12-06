@@ -1,8 +1,8 @@
 import type { CssColors } from '@common/constants';
+import type { Placement } from '@floating-ui/react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { BoxProps } from '../Box/types';
 import type { IconNamesUnion, IconProps } from '../Icon/types';
-import type { TooltipContentProps } from '../Tooltip/types';
 
 export type ButtonInteractionProps = Partial<{
   /** Captures keyboard events */
@@ -27,7 +27,8 @@ export type ButtonBaseProps = Partial<{
   /** Changes button style */
   variant: 'filled' | 'outlined' | 'transparent';
   /** A fancy, boxy tooltip, which appears when hovering over the button */
-  tooltip: string | TooltipContentProps | false;
+  tooltip: ReactNode;
+  tooltipPosition: Placement;
 }> &
   ButtonInteractionProps &
   ButtonContentProps &
