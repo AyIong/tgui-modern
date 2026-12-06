@@ -43,6 +43,10 @@
       justify-content: space-between;
       align-items: start;
     }
+
+    .button {
+      box-shadow: var(--shadow-medium) var(--shadow-color);
+    }
   }
 
   &-controls {
@@ -111,9 +115,5 @@
         fill: fn.oklch-from(section-background, $a: 0.5) !important;
       }
     }
-  }
-
-  .button {
-    box-shadow: var(--shadow-medium) var(--shadow-color);
   }
 }

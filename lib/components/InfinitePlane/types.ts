@@ -12,12 +12,12 @@ export type BackgroundProps = {
   color?: CssColors;
 };
 
-export type InfinitePlaneProps = {
-  /** Plane content. Use InfinitePlane.Item for positioned objects */
-  children: ReactNode;
-} & Partial<{
+export type InfinitePlaneProps = Partial<{
   minScale: number;
   maxScale: number;
+  /** Plane content. Use InfinitePlane.Item for positioned objects */
+  children: ReactNode;
+  className: string;
   /** Infinite background image. Like tiles */
   background: BackgroundProps;
   /** Finite image lying on the plane. Also feeds the minimap */

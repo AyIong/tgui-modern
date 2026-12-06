@@ -30,7 +30,9 @@ export const Default: Story = {
               </>
             }
           >
-            Some content
+            <InfinitePlane.Item x={2048} y={2048}>
+              <Button startIcon="0" />
+            </InfinitePlane.Item>
           </InfinitePlane>
         </Window.Content>
       </Window>

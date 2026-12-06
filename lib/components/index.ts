@@ -1,5 +1,6 @@
 export { AnimatedNumber } from './AnimatedNumber';
 export { Autofocus } from './Autofocus';
+export { Blink } from './Blink';
 export { BlockQuote } from './BlockQuote';
 export { Box } from './Box';
 export type { BoxProps } from './Box/types';
@@ -17,6 +18,7 @@ export { Floating } from './Floating';
 export { Icon } from './Icon';
 export type { IconProps } from './Icon/types';
 export { Image } from './Image';
+export { InfinitePlane } from './InfinitePlane';
 export { Input } from './Input';
 export { KeyListener } from './KeyListener';
 export { Knob } from './Knob';
