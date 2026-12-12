@@ -14,8 +14,7 @@ export function Controls(props) {
       <Button
         fluid
         variant="outlined"
-        overflow="hidden"
-        textAlign="center"
+        className="infiniteplane-controls--center"
         onClick={() => centerView()}
       >
         <div

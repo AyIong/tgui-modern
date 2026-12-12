@@ -56,6 +56,15 @@
     gap: var(--buttons-gap);
     margin: 0 var(--buttons-indentation);
 
+    &--center {
+      overflow: hidden;
+      text-align: center;
+
+      .minimap--disabled & {
+        min-width: fn.em(75px);
+      }
+    }
+
     &--zoom {
       position: absolute;
       inset: 0;
