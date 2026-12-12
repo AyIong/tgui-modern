@@ -1,13 +1,13 @@
 /** biome-ignore-all lint/complexity/noImportantStyles: <Debug override> */
 .debug-layout,
 .debug-layout *:not(g):not(path) {
-  color: hsla(0, 0%, 100%, 0.9) !important;
-  background: transparent !important;
-  outline: 1px solid hsla(0, 0%, 100%, 0.5) !important;
-  box-shadow: none !important;
-  filter: none !important;
+	color: hsla(0, 0%, 100%, 0.9) !important;
+	background: transparent !important;
+	outline: 1px solid hsla(0, 0%, 100%, 0.5) !important;
+	box-shadow: none !important;
+	filter: none !important;
 
-  &:hover {
-    outline-color: hsla(0, 0%, 100%, 0.8) !important;
-  }
+	&:hover {
+		outline-color: hsla(0, 0%, 100%, 0.8) !important;
+	}
 }

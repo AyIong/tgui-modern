@@ -2,13 +2,13 @@ import type { ReactNode } from 'react';
 import type { CssColors } from 'tgui-modern/common/constants';
 
 export type CategoryProps = {
-  /** Category title. */
-  name: string;
-  /** Tabs.Tab elements. */
-  children: ReactNode;
+	/** Category title. */
+	name: string;
+	/** Tabs.Tab elements. */
+	children: ReactNode;
 } & Partial<{
-  /** Category accent color. */
-  color: CssColors;
-  /** Category element class name. */
-  className: string;
+	/** Category accent color. */
+	color: CssColors;
+	/** Category element class name. */
+	className: string;
 }>;

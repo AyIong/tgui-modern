@@ -6,17 +6,17 @@ const byondMacros: Record<string, string> = {};
 
 // Default set of acquired keys, which will not be sent to BYOND.
 const hotKeysAcquired = [
-  keycodes.KEY_ESCAPE,
-  keycodes.KEY_ENTER,
-  keycodes.KEY_SPACE,
-  keycodes.KEY_TAB,
-  keycodes.KEY_CTRL,
-  keycodes.KEY_SHIFT,
-  keycodes.KEY_UP,
-  keycodes.KEY_DOWN,
-  keycodes.KEY_LEFT,
-  keycodes.KEY_RIGHT,
-  keycodes.KEY_F5,
+	keycodes.KEY_ESCAPE,
+	keycodes.KEY_ENTER,
+	keycodes.KEY_SPACE,
+	keycodes.KEY_TAB,
+	keycodes.KEY_CTRL,
+	keycodes.KEY_SHIFT,
+	keycodes.KEY_UP,
+	keycodes.KEY_DOWN,
+	keycodes.KEY_LEFT,
+	keycodes.KEY_RIGHT,
+	keycodes.KEY_F5,
 ];
 
 // State of passed-through keys.
@@ -29,32 +29,32 @@ const keyListeners: ((key: KeyEvent) => void)[] = [];
  * Converts a browser keycode to BYOND keycode.
  */
 function keyCodeToByond(keyCode: number) {
-  if (keyCode === 16) return 'Shift';
-  if (keyCode === 17) return 'Ctrl';
-  if (keyCode === 18) return 'Alt';
-  if (keyCode === 33) return 'Northeast';
-  if (keyCode === 34) return 'Southeast';
-  if (keyCode === 35) return 'Southwest';
-  if (keyCode === 36) return 'Northwest';
-  if (keyCode === 37) return 'West';
-  if (keyCode === 38) return 'North';
-  if (keyCode === 39) return 'East';
-  if (keyCode === 40) return 'South';
-  if (keyCode === 45) return 'Insert';
-  if (keyCode === 46) return 'Delete';
+	if (keyCode === 16) return 'Shift';
+	if (keyCode === 17) return 'Ctrl';
+	if (keyCode === 18) return 'Alt';
+	if (keyCode === 33) return 'Northeast';
+	if (keyCode === 34) return 'Southeast';
+	if (keyCode === 35) return 'Southwest';
+	if (keyCode === 36) return 'Northwest';
+	if (keyCode === 37) return 'West';
+	if (keyCode === 38) return 'North';
+	if (keyCode === 39) return 'East';
+	if (keyCode === 40) return 'South';
+	if (keyCode === 45) return 'Insert';
+	if (keyCode === 46) return 'Delete';
 
-  if ((keyCode >= 48 && keyCode <= 57) || (keyCode >= 65 && keyCode <= 90)) {
-    return String.fromCharCode(keyCode);
-  }
-  if (keyCode >= 96 && keyCode <= 105) {
-    return `Numpad${keyCode - 96}`;
-  }
-  if (keyCode >= 112 && keyCode <= 123) {
-    return `F${keyCode - 111}`;
-  }
-  if (keyCode === 188) return ',';
-  if (keyCode === 189) return '-';
-  if (keyCode === 190) return '.';
+	if ((keyCode >= 48 && keyCode <= 57) || (keyCode >= 65 && keyCode <= 90)) {
+		return String.fromCharCode(keyCode);
+	}
+	if (keyCode >= 96 && keyCode <= 105) {
+		return `Numpad${keyCode - 96}`;
+	}
+	if (keyCode >= 112 && keyCode <= 123) {
+		return `F${keyCode - 111}`;
+	}
+	if (keyCode === 188) return ',';
+	if (keyCode === 189) return '-';
+	if (keyCode === 190) return '.';
 }
 
 /**
@@ -62,45 +62,45 @@ function keyCodeToByond(keyCode: number) {
  * in game while the browser window is focused.
  */
 function handlePassthrough(key: KeyEvent) {
-  const keyString = String(key);
-  // In addition to F5, support reloading with Ctrl+R and Ctrl+F5
-  if (keyString === 'Ctrl+F5' || keyString === 'Ctrl+R') {
-    location.reload();
-    return;
-  }
-  // Prevent passthrough on Ctrl+F
-  if (keyString === 'Ctrl+F') {
-    return;
-  }
-  // NOTE: Alt modifier is pretty bad and sticky in IE11.
+	const keyString = String(key);
+	// In addition to F5, support reloading with Ctrl+R and Ctrl+F5
+	if (keyString === 'Ctrl+F5' || keyString === 'Ctrl+R') {
+		location.reload();
+		return;
+	}
+	// Prevent passthrough on Ctrl+F
+	if (keyString === 'Ctrl+F') {
+		return;
+	}
+	// NOTE: Alt modifier is pretty bad and sticky in IE11.
 
-  if (key.event.defaultPrevented || key.isModifierKey() || hotKeysAcquired.includes(key.code)) {
-    return;
-  }
-  const byondKeyCode = keyCodeToByond(key.code);
-  if (!byondKeyCode) {
-    return;
-  }
-  // Macro
-  const macro = byondMacros[byondKeyCode];
-  if (macro) {
-    return Byond.command(macro);
-  }
-  // KeyDown
-  if (key.isDown() && !keyState[byondKeyCode]) {
-    keyState[byondKeyCode] = true;
-    const command = keyPassthroughConfig.verbParamsFn(
-      keyPassthroughConfig.keyDownVerb,
-      byondKeyCode,
-    );
-    return Byond.command(command);
-  }
-  // KeyUp
-  if (key.isUp() && keyState[byondKeyCode]) {
-    keyState[byondKeyCode] = false;
-    const command = keyPassthroughConfig.verbParamsFn(keyPassthroughConfig.keyUpVerb, byondKeyCode);
-    return Byond.command(command);
-  }
+	if (key.event.defaultPrevented || key.isModifierKey() || hotKeysAcquired.includes(key.code)) {
+		return;
+	}
+	const byondKeyCode = keyCodeToByond(key.code);
+	if (!byondKeyCode) {
+		return;
+	}
+	// Macro
+	const macro = byondMacros[byondKeyCode];
+	if (macro) {
+		return Byond.command(macro);
+	}
+	// KeyDown
+	if (key.isDown() && !keyState[byondKeyCode]) {
+		keyState[byondKeyCode] = true;
+		const command = keyPassthroughConfig.verbParamsFn(
+			keyPassthroughConfig.keyDownVerb,
+			byondKeyCode,
+		);
+		return Byond.command(command);
+	}
+	// KeyUp
+	if (key.isUp() && keyState[byondKeyCode]) {
+		keyState[byondKeyCode] = false;
+		const command = keyPassthroughConfig.verbParamsFn(keyPassthroughConfig.keyUpVerb, byondKeyCode);
+		return Byond.command(command);
+	}
 }
 
 /**
@@ -108,105 +108,105 @@ function handlePassthrough(key: KeyEvent) {
  * passed through to BYOND.
  */
 export function acquireHotKey(keyCode: number) {
-  hotKeysAcquired.push(keyCode);
+	hotKeysAcquired.push(keyCode);
 }
 
 /**
  * Makes the hotkey available to BYOND again.
  */
 export function releaseHotKey(keyCode: number) {
-  const index = hotKeysAcquired.indexOf(keyCode);
-  if (index >= 0) {
-    hotKeysAcquired.splice(index, 1);
-  }
+	const index = hotKeysAcquired.indexOf(keyCode);
+	if (index >= 0) {
+		hotKeysAcquired.splice(index, 1);
+	}
 }
 
 export function releaseHeldKeys() {
-  for (const byondKeyCode in keyState) {
-    if (keyState[byondKeyCode]) {
-      keyState[byondKeyCode] = false;
-      Byond.command(
-        keyPassthroughConfig.verbParamsFn(keyPassthroughConfig.keyUpVerb, byondKeyCode),
-      );
-    }
-  }
+	for (const byondKeyCode in keyState) {
+		if (keyState[byondKeyCode]) {
+			keyState[byondKeyCode] = false;
+			Byond.command(
+				keyPassthroughConfig.verbParamsFn(keyPassthroughConfig.keyUpVerb, byondKeyCode),
+			);
+		}
+	}
 }
 
 type ByondSkinMacro = {
-  command: string;
-  name: string;
+	command: string;
+	name: string;
 };
 
 let keyPassthroughConfig: KeyPassthroughConfig = {
-  keyDownVerb: 'KeyDown',
-  keyUpVerb: 'KeyUp',
-  verbParamsFn: (verb, keyCode) => `${verb} "${keyCode}"`,
+	keyDownVerb: 'KeyDown',
+	keyUpVerb: 'KeyUp',
+	verbParamsFn: (verb, keyCode) => `${verb} "${keyCode}"`,
 };
 
 export type KeyPassthroughConfig = {
-  keyUpVerb: string;
-  keyDownVerb: string;
-  verbParamsFn: (verb: string, keyCode: string) => string;
+	keyUpVerb: string;
+	keyDownVerb: string;
+	verbParamsFn: (verb: string, keyCode: string) => string;
 };
 
 export function setupHotKeys(config?: KeyPassthroughConfig) {
-  if (config) {
-    keyPassthroughConfig = config;
-  }
-  // Read macros
-  Byond.winget('default.*').then((data: Record<string, string>) => {
-    // Group each macro by ref
-    const groupedByRef: Record<string, ByondSkinMacro> = {};
-    for (const key in data) {
-      const keyPath = key.split('.');
-      const ref = keyPath[1];
-      const prop = keyPath[2];
-      if (ref && prop) {
-        // This piece of code imperatively adds each property to a
-        // ByondSkinMacro object in the order we meet it, which is hard
-        // to express safely in typescript.
-        if (!groupedByRef[ref]) {
-          groupedByRef[ref] = {} as any;
-        }
-        groupedByRef[ref][prop] = data[key];
-      }
-    }
-    // Insert macros
-    const escapedQuotRegex = /\\"/g;
+	if (config) {
+		keyPassthroughConfig = config;
+	}
+	// Read macros
+	Byond.winget('default.*').then((data: Record<string, string>) => {
+		// Group each macro by ref
+		const groupedByRef: Record<string, ByondSkinMacro> = {};
+		for (const key in data) {
+			const keyPath = key.split('.');
+			const ref = keyPath[1];
+			const prop = keyPath[2];
+			if (ref && prop) {
+				// This piece of code imperatively adds each property to a
+				// ByondSkinMacro object in the order we meet it, which is hard
+				// to express safely in typescript.
+				if (!groupedByRef[ref]) {
+					groupedByRef[ref] = {} as any;
+				}
+				groupedByRef[ref][prop] = data[key];
+			}
+		}
+		// Insert macros
+		const escapedQuotRegex = /\\"/g;
 
-    function unEscape(str: string) {
-      return str.substring(1, str.length - 1).replace(escapedQuotRegex, '"');
-    }
+		function unEscape(str: string) {
+			return str.substring(1, str.length - 1).replace(escapedQuotRegex, '"');
+		}
 
-    for (const ref in groupedByRef) {
-      const macro = groupedByRef[ref];
-      const byondKeyName = unEscape(macro.name);
-      byondMacros[byondKeyName] = unEscape(macro.command);
-    }
-  });
-  // Setup event handlers
-  globalEvents.on('window-blur', () => {
-    releaseHeldKeys();
-  });
-  globalEvents.on('input-focus', () => {
-    releaseHeldKeys();
-  });
-  startKeyPassthrough();
+		for (const ref in groupedByRef) {
+			const macro = groupedByRef[ref];
+			const byondKeyName = unEscape(macro.name);
+			byondMacros[byondKeyName] = unEscape(macro.command);
+		}
+	});
+	// Setup event handlers
+	globalEvents.on('window-blur', () => {
+		releaseHeldKeys();
+	});
+	globalEvents.on('input-focus', () => {
+		releaseHeldKeys();
+	});
+	startKeyPassthrough();
 }
 
 export function startKeyPassthrough() {
-  globalEvents.on('key', keyEvent);
+	globalEvents.on('key', keyEvent);
 }
 
 export function stopKeyPassthrough() {
-  globalEvents.off('key', keyEvent);
+	globalEvents.off('key', keyEvent);
 }
 
 function keyEvent(key: KeyEvent) {
-  for (const keyListener of keyListeners) {
-    keyListener(key);
-  }
-  handlePassthrough(key);
+	for (const keyListener of keyListeners) {
+		keyListener(key);
+	}
+	handlePassthrough(key);
 }
 
 /**
@@ -221,16 +221,16 @@ function keyEvent(key: KeyEvent) {
  * @returns A callback to stop listening
  */
 export function listenForKeyEvents(callback: (key: KeyEvent) => void) {
-  keyListeners.push(callback);
+	keyListeners.push(callback);
 
-  let removed = false;
+	let removed = false;
 
-  return () => {
-    if (removed) {
-      return;
-    }
+	return () => {
+		if (removed) {
+			return;
+		}
 
-    removed = true;
-    keyListeners.splice(keyListeners.indexOf(callback), 1);
-  };
+		removed = true;
+		keyListeners.splice(keyListeners.indexOf(callback), 1);
+	};
 }

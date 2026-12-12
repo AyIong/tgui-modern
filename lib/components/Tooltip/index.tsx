@@ -16,16 +16,16 @@ import type { TooltipProps } from './types';
  * ```
  */
 export function Tooltip(props: TooltipProps) {
-  const { content, children, position, isOpen } = props;
-  return (
-    <Floating
-      hoverOpen={!isOpen}
-      handleOpen={isOpen}
-      contentClasses="tooltip"
-      content={content}
-      placement={position}
-    >
-      {children}
-    </Floating>
-  );
+	const { content, children, position, isOpen } = props;
+	return (
+		<Floating
+			hoverOpen={!isOpen}
+			handleOpen={isOpen}
+			contentClasses="tooltip"
+			content={content}
+			placement={position}
+		>
+			{children}
+		</Floating>
+	);
 }

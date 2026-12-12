@@ -12,18 +12,18 @@ import type { ColorBoxProps } from './types';
  * [Box](https://github.com/tgstation/tgui-modern/tree/main/lib/components/Box.tsx) instead.
  */
 export function ColorBox(props: ColorBoxProps) {
-  const { className, style, color, content, ...rest } = props;
-  const trimmedContent = content?.at(0);
+	const { className, style, color, content, ...rest } = props;
+	const trimmedContent = content?.at(0);
 
-  return (
-    <div
-      className={classes('colorbox', className, computeBoxClassName(rest))}
-      {...computeBoxProps({
-        style: { '--colorbox-bg': color, ...style },
-        ...rest,
-      })}
-    >
-      {trimmedContent}
-    </div>
-  );
+	return (
+		<div
+			className={classes('colorbox', className, computeBoxClassName(rest))}
+			{...computeBoxProps({
+				style: { '--colorbox-bg': color, ...style },
+				...rest,
+			})}
+		>
+			{trimmedContent}
+		</div>
+	);
 }

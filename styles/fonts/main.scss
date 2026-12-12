@@ -2,70 +2,70 @@ $inter-size-adjust: 100% !default;
 
 /* Regular font */
 @font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  size-adjust: $inter-size-adjust;
-  src: url("~tgui-modern/styles/fonts/Inter-Regular.woff2") format("woff2");
+	font-family: "Inter";
+	font-style: normal;
+	font-weight: 400;
+	font-display: block;
+	size-adjust: $inter-size-adjust;
+	src: url("~tgui-modern/styles/fonts/Inter-Regular.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 700;
-  font-display: block;
-  size-adjust: $inter-size-adjust;
-  src: url("~tgui-modern/styles/fonts/Inter-Bold.woff2") format("woff2");
+	font-family: "Inter";
+	font-style: normal;
+	font-weight: 700;
+	font-display: block;
+	size-adjust: $inter-size-adjust;
+	src: url("~tgui-modern/styles/fonts/Inter-Bold.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Inter";
-  font-style: italic;
-  font-weight: 400;
-  font-display: block;
-  size-adjust: $inter-size-adjust;
-  src: url("~tgui-modern/styles/fonts/Inter-Italic.woff2") format("woff2");
+	font-family: "Inter";
+	font-style: italic;
+	font-weight: 400;
+	font-display: block;
+	size-adjust: $inter-size-adjust;
+	src: url("~tgui-modern/styles/fonts/Inter-Italic.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Inter";
-  font-style: italic;
-  font-weight: 700;
-  font-display: block;
-  size-adjust: $inter-size-adjust;
-  src: url("~tgui-modern/styles/fonts/Inter-BoldItalic.woff2") format("woff2");
+	font-family: "Inter";
+	font-style: italic;
+	font-weight: 700;
+	font-display: block;
+	size-adjust: $inter-size-adjust;
+	src: url("~tgui-modern/styles/fonts/Inter-BoldItalic.woff2") format("woff2");
 }
 
 /* Monospace font */
 @font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  src: url("~tgui-modern/styles/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+	font-family: "JetBrains Mono";
+	font-style: normal;
+	font-weight: 400;
+	font-display: block;
+	src: url("~tgui-modern/styles/fonts/JetBrainsMono-Regular.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 700;
-  font-display: block;
-  src: url("~tgui-modern/styles/fonts/JetBrainsMono-Bold.woff2") format("woff2");
+	font-family: "JetBrains Mono";
+	font-style: normal;
+	font-weight: 700;
+	font-display: block;
+	src: url("~tgui-modern/styles/fonts/JetBrainsMono-Bold.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "JetBrains Mono";
-  font-style: italic;
-  font-weight: 400;
-  font-display: block;
-  src: url("~tgui-modern/styles/fonts/JetBrainsMono-Italic.woff2") format("woff2");
+	font-family: "JetBrains Mono";
+	font-style: italic;
+	font-weight: 400;
+	font-display: block;
+	src: url("~tgui-modern/styles/fonts/JetBrainsMono-Italic.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "JetBrains Mono";
-  font-style: italic;
-  font-weight: 700;
-  font-display: block;
-  src: url("~tgui-modern/styles/fonts/JetBrainsMono-BoldItalic.woff2") format("woff2");
+	font-family: "JetBrains Mono";
+	font-style: italic;
+	font-weight: 700;
+	font-display: block;
+	src: url("~tgui-modern/styles/fonts/JetBrainsMono-BoldItalic.woff2") format("woff2");
 }

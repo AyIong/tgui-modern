@@ -1,78 +1,78 @@
 @use "@styles/functions" as fn;
 
 .layout {
-  --layout-shadow-color: var(--shadow-color);
-  --layout-border-radius: var(--border-radius-3);
+	--layout-shadow-color: var(--shadow-color);
+	--layout-border-radius: var(--border-radius-3);
 
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: fn.rem(150px);
-  min-height: fn.rem(55px);
-  background-color: var(--surface-color);
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-width: fn.rem(150px);
+	min-height: fn.rem(55px);
+	background-color: var(--surface-color);
 
-  &-content {
-    overflow-y: auto;
-    overflow-x: hidden;
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    background-image: var(--layout-image-url);
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 70% 70%;
+	&-content {
+		overflow-y: auto;
+		overflow-x: hidden;
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		background-image: var(--layout-image-url);
+		background-position: center;
+		background-repeat: no-repeat;
+		background-size: 70% 70%;
 
-    &-wrapper {
-      position: relative;
-      overflow: hidden;
-      flex: 1;
-      margin: fn.rem(2px);
-      margin-top: 0;
-      background-color: var(--background-color);
-      border-radius: var(--layout-border-radius) var(--layout-border-radius) 0 0;
-      box-shadow: inset var(--shadow-medium) var(--layout-shadow-color);
-    }
-  }
+		&-wrapper {
+			position: relative;
+			overflow: hidden;
+			flex: 1;
+			margin: fn.rem(2px);
+			margin-top: 0;
+			background-color: var(--background-color);
+			border-radius: var(--layout-border-radius) var(--layout-border-radius) 0 0;
+			box-shadow: inset var(--shadow-medium) var(--layout-shadow-color);
+		}
+	}
 
-  .resize-handler {
-    user-select: none;
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    z-index: 1;
+	.resize-handler {
+		user-select: none;
+		position: absolute;
+		bottom: 0;
+		right: 0;
+		z-index: 1;
 
-    &.x {
-      cursor: var(--cursor-resize-horizontal);
-      width: var(--space-s);
-      height: 100%;
-    }
+		&.x {
+			cursor: var(--cursor-resize-horizontal);
+			width: var(--space-s);
+			height: 100%;
+		}
 
-    &.y {
-      cursor: var(--cursor-resize-vertical);
-      width: 100%;
-      height: var(--space-m);
-    }
+		&.y {
+			cursor: var(--cursor-resize-vertical);
+			width: 100%;
+			height: var(--space-m);
+		}
 
-    &.both {
-      --size: calc(var(--space-m) * 2);
+		&.both {
+			--size: calc(var(--space-m) * 2);
 
-      cursor: var(--cursor-resize-diagonal);
-      width: var(--size);
-      height: var(--size);
-      transform: translate(25%, 25%);
-      z-index: 2;
-    }
-  }
+			cursor: var(--cursor-resize-diagonal);
+			width: var(--size);
+			height: var(--size);
+			transform: translate(25%, 25%);
+			z-index: 2;
+		}
+	}
 }
 
 .window {
-  &-content {
-    flex: 1;
-  }
+	&-content {
+		flex: 1;
+	}
 
-  &-padding {
-    height: 100%;
-    padding: var(--space-m);
-  }
+	&-padding {
+		height: 100%;
+		padding: var(--space-m);
+	}
 }

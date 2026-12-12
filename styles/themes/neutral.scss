@@ -4,17 +4,17 @@
  */
 
 .theme-neutral:root {
-  // Base
-  --color-base: hsl(42, 100%, 30%);
-  --color-primary: hsl(42, 100%, 40%);
-  --color-action: hsl(42, 75%, 60%);
-  --base-gradient-spread: 6;
+	// Base
+	--color-base: hsl(42, 100%, 30%);
+	--color-primary: hsl(42, 100%, 40%);
+	--color-action: hsl(42, 75%, 60%);
+	--base-gradient-spread: 6;
 
-  // Components
-  --button-color-transparent: var(--color-action);
-  --tooltip-background-lightness: 33;
+	// Components
+	--button-color-transparent: var(--color-action);
+	--tooltip-background-lightness: 33;
 
-  .layout-content {
-    background-image: url("@assets/bg-neutral.svg");
-  }
+	.layout-content {
+		background-image: url("@assets/bg-neutral.svg");
+	}
 }

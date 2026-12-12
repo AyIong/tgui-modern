@@ -30,31 +30,31 @@ await $`bun run svgo -r ${SVG_DIR}`.quiet();
 
 step(2, 'Generating font (fantasticon)');
 await generateFonts({
-  name: 'FontAwesome',
-  prefix: 'fa',
-  fontsUrl: '.',
-  assetTypes: [OtherAssetType.CSS],
-  fontTypes: [FontAssetType.WOFF2],
-  normalize: true,
-  formatOptions: {
-    svg: {
-      centerHorizontally: true,
-      centerVertically: true,
-    },
-  },
-  inputDir: './static/font-assets',
-  outputDir: './styles/fonts/fontawesome',
-  templates: {
-    css: './static/font-assets/template.css.hbs',
-  },
-  getIconId: ({ basename, relativeDirPath }) => {
-    const names = {
-      solid: basename,
-      regular: `${basename}-o`,
-      custom: `tg-${basename}`,
-    };
-    return `fa-${names[relativeDirPath]}`;
-  },
+	name: 'FontAwesome',
+	prefix: 'fa',
+	fontsUrl: '.',
+	assetTypes: [OtherAssetType.CSS],
+	fontTypes: [FontAssetType.WOFF2],
+	normalize: true,
+	formatOptions: {
+		svg: {
+			centerHorizontally: true,
+			centerVertically: true,
+		},
+	},
+	inputDir: './static/font-assets',
+	outputDir: './styles/fonts/fontawesome',
+	templates: {
+		css: './static/font-assets/template.css.hbs',
+	},
+	getIconId: ({ basename, relativeDirPath }) => {
+		const names = {
+			solid: basename,
+			regular: `${basename}-o`,
+			custom: `tg-${basename}`,
+		};
+		return `fa-${names[relativeDirPath]}`;
+	},
 });
 
 step(3, 'Minifying CSS (lightningcss)');
@@ -67,22 +67,22 @@ const isSolid = (name) => !isCustom(name) && !isRegular(name);
 const isAnimation = (name) => name.startsWith('anim-');
 
 function collect(css, filter) {
-  const classRegex = /\.fa-([a-z0-9-]+)/g;
-  const names = new Set();
+	const classRegex = /\.fa-([a-z0-9-]+)/g;
+	const names = new Set();
 
-  for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-    if (filter !== isAnimation && !/--fa\s*:/.test(body)) {
-      continue;
-    }
+	for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+		if (filter !== isAnimation && !/--fa\s*:/.test(body)) {
+			continue;
+		}
 
-    for (const [, name] of selector.matchAll(classRegex)) {
-      if (filter(name)) {
-        names.add(name);
-      }
-    }
-  }
+		for (const [, name] of selector.matchAll(classRegex)) {
+			if (filter(name)) {
+				names.add(name);
+			}
+		}
+	}
 
-  return [...names].sort();
+	return [...names].sort();
 }
 
 const faCss = readFileSync(FA_INPUT, 'utf8');

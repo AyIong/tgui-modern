@@ -5,13 +5,13 @@ import { Preview } from './ui';
 type StoryProps = ComponentProps<typeof Preview>;
 
 export default {
-  component: Preview,
-  title: 'Interfaces/Preview',
-  tags: ['!autodocs'],
+	component: Preview,
+	title: 'Interfaces/Preview',
+	tags: ['!autodocs'],
 } satisfies Meta<StoryProps>;
 
 export const Default = {
-  render: () => {
-    return <Preview />;
-  },
+	render: () => {
+		return <Preview />;
+	},
 };

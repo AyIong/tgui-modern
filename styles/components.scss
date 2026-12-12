@@ -12,38 +12,38 @@
 @use "functions" as fn;
 
 :root {
-  --scrollbar-color: #{fn.oklch-from(primary-color, $a: 0.5)};
+	--scrollbar-color: #{fn.oklch-from(primary-color, $a: 0.5)};
 
-  // MARK: Section
-  --section-background: #{fn.oklch-from(background-color, $l: -0.05, $a: 0.5)};
-  --section-border-color: var(--border-color);
-  --section-shadow-color: var(--shadow-color);
-  --section-border-radius: var(--border-radius-3);
+	// MARK: Section
+	--section-background: #{fn.oklch-from(background-color, $l: -0.05, $a: 0.5)};
+	--section-border-color: var(--border-color);
+	--section-shadow-color: var(--shadow-color);
+	--section-border-radius: var(--border-radius-3);
 
-  // MARK: Divider
-  --divider-border: calc(var(--border-width-1) * var(--size, 1)) solid
-  var(--border-color);
+	// MARK: Divider
+	--divider-border: calc(var(--border-width-1) * var(--size, 1)) solid
+	var(--border-color);
 }
 
 // MARK: OverlayScrollbar
 [data-overlayscrollbars-contents] {
-  display: flex;
-  flex-direction: column;
+	display: flex;
+	flex-direction: column;
 }
 
 .os-scrollbar {
-  --os-size: var(--space-m);
-  --os-padding-axis: var(--space-m);
-  --os-padding-perpendicular: #{fn.rem(1px)};
+	--os-size: var(--space-m);
+	--os-padding-axis: var(--space-m);
+	--os-padding-perpendicular: #{fn.rem(1px)};
 
-  /* Scrollbar track */
-  --os-handle-border-radius: var(--border-radius-c);
-  --os-handle-bg: var(--scrollbar-color);
-  --os-handle-bg-hover: #{fn.oklch-from(os-handle-bg, $a: 1)};
-  --os-handle-bg-active: var(--os-handle-bg-hover);
+	/* Scrollbar track */
+	--os-handle-border-radius: var(--border-radius-c);
+	--os-handle-bg: var(--scrollbar-color);
+	--os-handle-bg-hover: #{fn.oklch-from(os-handle-bg, $a: 1)};
+	--os-handle-bg-active: var(--os-handle-bg-hover);
 
-  --os-handle-interactive-area-offset: #{fn.rem(3px)};
-  --os-handle-perpendicular-size-hover: calc(
-    var(--os-size) + var(--os-handle-interactive-area-offset)
-  );
+	--os-handle-interactive-area-offset: #{fn.rem(3px)};
+	--os-handle-perpendicular-size-hover: calc(
+		var(--os-size) + var(--os-handle-interactive-area-offset)
+	);
 }

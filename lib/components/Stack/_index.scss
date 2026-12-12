@@ -1,36 +1,36 @@
 .stack {
-  display: flex;
-  gap: var(--space-m);
+	display: flex;
+	gap: var(--space-m);
 
-  &.inline {
-    display: inline-flex;
-  }
+	&.inline {
+		display: inline-flex;
+	}
 
-  &.fill {
-    height: 100%;
-  }
+	&.fill {
+		height: 100%;
+	}
 
-  &.vertical {
-    flex-direction: column;
-  }
+	&.vertical {
+		flex-direction: column;
+	}
 
-  &.reverse {
-    flex-direction: row-reverse;
+	&.reverse {
+		flex-direction: row-reverse;
 
-    &.vertical {
-      flex-direction: column-reverse;
-    }
-  }
+		&.vertical {
+			flex-direction: column-reverse;
+		}
+	}
 
-  &.zebra > .stack-item:nth-child(odd) {
-    background-color: var(--candystripe-odd);
-  }
+	&.zebra > .stack-item:nth-child(odd) {
+		background-color: var(--candystripe-odd);
+	}
 
-  &.vertical > .stack-divider:not(.hidden) {
-    border-top: var(--divider-border);
-  }
+	&.vertical > .stack-divider:not(.hidden) {
+		border-top: var(--divider-border);
+	}
 
-  &.horizontal > .stack-divider:not(.hidden) {
-    border-left: var(--divider-border);
-  }
+	&.horizontal > .stack-divider:not(.hidden) {
+		border-left: var(--divider-border);
+	}
 }

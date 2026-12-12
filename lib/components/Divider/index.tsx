@@ -1,12 +1,12 @@
 import { classes } from 'tgui-modern/common/react';
 
 type Props = Partial<{
-  /** Divider thickness. */
-  size: number;
-  /** Divide content vertically. */
-  vertical: boolean;
-  /** Makes divider transparent. */
-  hidden: boolean;
+	/** Divider thickness. */
+	size: number;
+	/** Divide content vertically. */
+	vertical: boolean;
+	/** Makes divider transparent. */
+	hidden: boolean;
 }>;
 
 /**
@@ -17,11 +17,11 @@ type Props = Partial<{
  * Works like the good old `<hr>` element, but it's fancier.
  */
 export function Divider(props: Props) {
-  const { size, vertical, hidden } = props;
-  return (
-    <div
-      className={classes('divider', vertical && 'divider-vertical', hidden && 'hidden')}
-      style={{ '--size': size }}
-    />
-  );
+	const { size, vertical, hidden } = props;
+	return (
+		<div
+			className={classes('divider', vertical && 'divider-vertical', hidden && 'hidden')}
+			style={{ '--size': size }}
+		/>
+	);
 }

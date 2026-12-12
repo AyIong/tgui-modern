@@ -1,11 +1,11 @@
 html,
 body {
-  --layout-image-url: url("@assets/bg-nanotrasen.svg");
-  scrollbar-color: var(--surface-color) transparent;
-  background-color: oklch(from var(--background-color) calc(l - 0.05) c h);
-  color: var(--text-color);
+	--layout-image-url: url("@assets/bg-nanotrasen.svg");
+	scrollbar-color: var(--surface-color) transparent;
+	background-color: oklch(from var(--background-color) calc(l - 0.05) c h);
+	color: var(--text-color);
 }
 
 #storybook-root {
-  height: 100%;
+	height: 100%;
 }

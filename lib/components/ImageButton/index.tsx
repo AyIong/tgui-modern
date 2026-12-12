@@ -15,99 +15,99 @@ import type { ImageButtonContentProps, ImageButtonProps } from './types';
  * - If an image is specified but for some reason cannot be displayed, there will be an animated fallback until it is loaded.
  */
 export function ImageButton(props: ImageButtonProps) {
-  const {
-    children,
-    className,
-    buttons,
-    buttonsAlt,
-    fluid,
-    color,
-    style,
-    selected,
-    disabled,
-    description,
-    tooltip,
-    tooltipPosition,
-    asset,
-    base64,
-    dmIcon,
-    imageSrc,
-    imageSize,
-    fallbackIcon,
-    onClick,
-    onRightClick,
-    ...rest
-  } = props;
+	const {
+		children,
+		className,
+		buttons,
+		buttonsAlt,
+		fluid,
+		color,
+		style,
+		selected,
+		disabled,
+		description,
+		tooltip,
+		tooltipPosition,
+		asset,
+		base64,
+		dmIcon,
+		imageSrc,
+		imageSize,
+		fallbackIcon,
+		onClick,
+		onRightClick,
+		...rest
+	} = props;
 
-  const interactions = useButton({
-    disabled,
-    onClick,
-    onRightClick,
-  });
+	const interactions = useButton({
+		disabled,
+		onClick,
+		onRightClick,
+	});
 
-  const button = (
-    <div
-      className={classes([
-        'imagebutton',
-        fluid && 'fluid',
-        selected && 'selected',
-        disabled && 'disabled',
-        !(onClick || onRightClick) && 'passive',
-        className,
-        colorClassName(selected ? 'good' : color),
-      ])}
-      {...computeBoxProps({
-        style: {
-          '--image-size': imageSize && `${imageSize}px`,
-          ...style,
-        },
-        ...rest,
-      })}
-    >
-      <div tabIndex={-1} className="imagebutton-inner" {...interactions}>
-        <div className="imagebutton-inner--image">
-          <ImageSwitch
-            asset={asset}
-            base64={base64}
-            dmIcon={dmIcon}
-            imageSrc={imageSrc}
-            fallbackIcon={fallbackIcon}
-          />
-        </div>
-        <div className="imagebutton-inner--content">
-          <Content fluid={fluid} description={description}>
-            {children}
-          </Content>
-        </div>
-      </div>
-      {buttons && <div className="imagebutton-buttons">{buttons}</div>}
-      {buttonsAlt && <div className="imagebutton-buttons alternative">{buttonsAlt}</div>}
-    </div>
-  );
+	const button = (
+		<div
+			className={classes([
+				'imagebutton',
+				fluid && 'fluid',
+				selected && 'selected',
+				disabled && 'disabled',
+				!(onClick || onRightClick) && 'passive',
+				className,
+				colorClassName(selected ? 'good' : color),
+			])}
+			{...computeBoxProps({
+				style: {
+					'--image-size': imageSize && `${imageSize}px`,
+					...style,
+				},
+				...rest,
+			})}
+		>
+			<div tabIndex={-1} className="imagebutton-inner" {...interactions}>
+				<div className="imagebutton-inner--image">
+					<ImageSwitch
+						asset={asset}
+						base64={base64}
+						dmIcon={dmIcon}
+						imageSrc={imageSrc}
+						fallbackIcon={fallbackIcon}
+					/>
+				</div>
+				<div className="imagebutton-inner--content">
+					<Content fluid={fluid} description={description}>
+						{children}
+					</Content>
+				</div>
+			</div>
+			{buttons && <div className="imagebutton-buttons">{buttons}</div>}
+			{buttonsAlt && <div className="imagebutton-buttons alternative">{buttonsAlt}</div>}
+		</div>
+	);
 
-  if (tooltip) {
-    <Tooltip content="tooltip" position={tooltipPosition || 'bottom'}>
-      {button}
-    </Tooltip>;
-  }
+	if (tooltip) {
+		<Tooltip content="tooltip" position={tooltipPosition || 'bottom'}>
+			{button}
+		</Tooltip>;
+	}
 
-  return button;
+	return button;
 }
 
 function Content(props: ImageButtonContentProps) {
-  const { fluid, description, children } = props;
-  if (!children) {
-    return; // No children no content. Sounds weird
-  }
+	const { fluid, description, children } = props;
+	if (!children) {
+		return; // No children no content. Sounds weird
+	}
 
-  if (fluid) {
-    return (
-      <>
-        <span className={classes(['title', description && 'has-description'])}>{children}</span>
-        {description && <span className="description">{description}</span>}
-      </>
-    );
-  }
+	if (fluid) {
+		return (
+			<>
+				<span className={classes(['title', description && 'has-description'])}>{children}</span>
+				{description && <span className="description">{description}</span>}
+			</>
+		);
+	}
 
-  return <FitText ellipsis>{children}</FitText>;
+	return <FitText ellipsis>{children}</FitText>;
 }

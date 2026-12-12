@@ -2,131 +2,131 @@
 @use "@styles/functions" as fn;
 
 .infiniteplane {
-  user-select: none;
-  overflow: hidden;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  background-color: var(--section-background);
+	user-select: none;
+	overflow: hidden;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	background-color: var(--section-background);
 
-  &-inner {
-    position: absolute;
-    inset: 0;
-  }
+	&-inner {
+		position: absolute;
+		inset: 0;
+	}
 
-  &-minimap {
-    --minimap-indentation: var(--space-m);
-    --buttons-indentation: var(--space-sm);
-    --buttons-gap: var(--space-m);
+	&-minimap {
+		--minimap-indentation: var(--space-m);
+		--buttons-indentation: var(--space-sm);
+		--buttons-gap: var(--space-m);
 
-    pointer-events: none;
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: grid;
-    grid-template-areas:
-      "Minimap Minimap Minimap Buttons"
-      "Minimap Minimap Minimap Buttons"
-      "Minimap Minimap Minimap Buttons"
-      "Controls Controls Controls .";
-    gap: var(--space-m);
-    margin: var(--minimap-indentation);
-    z-index: 1;
+		pointer-events: none;
+		position: absolute;
+		top: 0;
+		left: 0;
+		display: grid;
+		grid-template-areas:
+			"Minimap Minimap Minimap Buttons"
+			"Minimap Minimap Minimap Buttons"
+			"Minimap Minimap Minimap Buttons"
+			"Controls Controls Controls .";
+		gap: var(--space-m);
+		margin: var(--minimap-indentation);
+		z-index: 1;
 
-    &.minimap--disabled {
-      --buttons-indentation: 0;
-      inset: 0;
-      grid-template-areas: "Buttons Controls";
-      grid-template-rows: 100%;
-      grid-template-columns: min-content;
-      justify-content: space-between;
-      align-items: start;
-    }
+		&.minimap--disabled {
+			--buttons-indentation: 0;
+			inset: 0;
+			grid-template-areas: "Buttons Controls";
+			grid-template-rows: 100%;
+			grid-template-columns: min-content;
+			justify-content: space-between;
+			align-items: start;
+		}
 
-    .button {
-      box-shadow: var(--shadow-medium) var(--shadow-color);
-    }
-  }
+		.button {
+			box-shadow: var(--shadow-medium) var(--shadow-color);
+		}
+	}
 
-  &-controls {
-    grid-area: Controls;
-    pointer-events: all;
-    display: flex;
-    gap: var(--buttons-gap);
-    margin: 0 var(--buttons-indentation);
+	&-controls {
+		grid-area: Controls;
+		pointer-events: all;
+		display: flex;
+		gap: var(--buttons-gap);
+		margin: 0 var(--buttons-indentation);
 
-    &--center {
-      overflow: hidden;
-      text-align: center;
+		&--center {
+			overflow: hidden;
+			text-align: center;
 
-      .minimap--disabled & {
-        min-width: fn.em(75px);
-      }
-    }
+			.minimap--disabled & {
+				min-width: fn.em(75px);
+			}
+		}
 
-    &--zoom {
-      position: absolute;
-      inset: 0;
-      background-color: fn.oklch-from(bg-color-final, $a: 0.5);
-      z-index: -1;
-    }
-  }
+		&--zoom {
+			position: absolute;
+			inset: 0;
+			background-color: fn.oklch-from(bg-color-final, $a: 0.5);
+			z-index: -1;
+		}
+	}
 
-  &-buttons {
-    grid-area: Buttons;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: var(--buttons-gap);
-    margin: var(--buttons-indentation) 0;
+	&-buttons {
+		grid-area: Buttons;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: var(--buttons-gap);
+		margin: var(--buttons-indentation) 0;
 
-    &--top,
-    &--bottom {
-      display: flex;
-      flex-flow: column wrap;
-      align-items: flex-start;
-      gap: var(--buttons-gap);
+		&--top,
+		&--bottom {
+			display: flex;
+			flex-flow: column wrap;
+			align-items: flex-start;
+			gap: var(--buttons-gap);
 
-      * {
-        pointer-events: all;
-      }
-    }
+			* {
+				pointer-events: all;
+			}
+		}
 
-    .minimap--disabled & {
-      height: 100%;
-      flex-direction: column-reverse;
+		.minimap--disabled & {
+			height: 100%;
+			flex-direction: column-reverse;
 
-      &--bottom {
-        flex-flow: row-reverse nowrap;
-      }
-    }
-  }
+			&--bottom {
+				flex-flow: row-reverse nowrap;
+			}
+		}
+	}
 
-  &-background {
-    position: absolute;
-    inset: 0;
-    background-color: fn.oklch-from(bg-color, $a: 0.75);
-  }
+	&-background {
+		position: absolute;
+		inset: 0;
+		background-color: fn.oklch-from(bg-color, $a: 0.75);
+	}
 
-  .minimap {
-    grid-area: Minimap;
-    pointer-events: all;
-    background-color: fn.oklch-from(background-color, $a: 0.85);
-    border: var(--border-width-1) solid var(--border-color);
-    border-radius: var(--border-radius-2);
-    box-shadow: var(--shadow-medium) var(--shadow-color);
-    backdrop-filter: var(--blur-medium);
+	.minimap {
+		grid-area: Minimap;
+		pointer-events: all;
+		background-color: fn.oklch-from(background-color, $a: 0.85);
+		border: var(--border-width-1) solid var(--border-color);
+		border-radius: var(--border-radius-2);
+		box-shadow: var(--shadow-medium) var(--shadow-color);
+		backdrop-filter: var(--blur-medium);
 
-    > .rzpp-minimap {
-      &-preview {
-        border: var(--border-width-1) solid var(--primary-color) !important;
-        border-radius: var(--border-radius-1);
-      }
+		> .rzpp-minimap {
+			&-preview {
+				border: var(--border-width-1) solid var(--primary-color) !important;
+				border-radius: var(--border-radius-1);
+			}
 
-      &-mask path {
-        fill: fn.oklch-from(section-background, $a: 0.5) !important;
-      }
-    }
-  }
+			&-mask path {
+				fill: fn.oklch-from(section-background, $a: 0.5) !important;
+			}
+		}
+	}
 }

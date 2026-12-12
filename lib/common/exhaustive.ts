@@ -15,5 +15,5 @@
  * }
  */
 export function exhaustiveCheck(input: never): never {
-  throw new Error(`Unhandled case: ${input}`);
+	throw new Error(`Unhandled case: ${input}`);
 }

@@ -5,15 +5,15 @@ import { Button } from '..';
 type StoryProps = ComponentProps<typeof Button.File>;
 
 export default {
-  component: Button.File,
-  title: 'Components/Button',
+	component: Button.File,
+	title: 'Components/Button',
 } satisfies Meta<StoryProps>;
 
 type Story = StoryObj<StoryProps>;
 
 export const File: Story = {
-  args: {
-    accept: 'image/*',
-    children: 'Upload file',
-  },
+	args: {
+		accept: 'image/*',
+		children: 'Upload file',
+	},
 };

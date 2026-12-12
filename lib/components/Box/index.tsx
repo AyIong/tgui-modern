@@ -49,24 +49,24 @@ import type { BoxProps, DangerDoNotUse } from './types';
  * Default font size (`1rem`) is equal to `12px`.
  */
 export function Box<TElement = HTMLDivElement>(props: BoxProps<TElement> & DangerDoNotUse) {
-  const { as = 'div', className, children, tw, ref, ...rest } = props;
+	const { as = 'div', className, children, tw, ref, ...rest } = props;
 
-  const computedClassName = className
-    ? classes(className, computeBoxClassName<TElement>(rest))
-    : computeBoxClassName<TElement>(rest);
+	const computedClassName = className
+		? classes(className, computeBoxClassName<TElement>(rest))
+		: computeBoxClassName<TElement>(rest);
 
-  const computedProps = computeBoxProps({
-    ...rest,
-    ...computeTwClass(tw),
-  });
+	const computedProps = computeBoxProps({
+		...rest,
+		...computeTwClass(tw),
+	});
 
-  return createElement(
-    as,
-    {
-      ...computedProps,
-      ref: ref,
-      className: computedClassName,
-    },
-    children,
-  );
+	return createElement(
+		as,
+		{
+			...computedProps,
+			ref: ref,
+			className: computedClassName,
+		},
+		children,
+	);
 }

@@ -22,15 +22,15 @@ import { act } from '../act';
 // This is a mocked function that just console logs data
 
 const data = {
-  powered: 1,
-  charge: 100,
+	powered: 1,
+	charge: 100,
 }; // This is the copied data
 
 export function useBackend<TData>() {
-  return {
-    act,
-    data: data as TData, // This just casts the return data to the type.
-  };
+	return {
+		act,
+		data: data as TData, // This just casts the return data to the type.
+	};
 }
 ```
 

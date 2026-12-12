@@ -18,97 +18,97 @@ import type { ButtonBaseProps, ButtonContentProps, ButtonIconProps, ButtonProps 
  * Buttons allow users to take actions, and make choices, with a single click.
  */
 export function Button(props: ButtonProps) {
-  const {
-    children,
-    circular,
-    startIcon,
-    endIcon,
-    disabled,
-    className,
-    innerStyle,
-    captureKeys,
-    onClick,
-    onRightClick,
-    ...rest
-  } = props;
-  const interactions = useButton({
-    captureKeys,
-    disabled,
-    onClick,
-    onRightClick,
-  });
+	const {
+		children,
+		circular,
+		startIcon,
+		endIcon,
+		disabled,
+		className,
+		innerStyle,
+		captureKeys,
+		onClick,
+		onRightClick,
+		...rest
+	} = props;
+	const interactions = useButton({
+		captureKeys,
+		disabled,
+		onClick,
+		onRightClick,
+	});
 
-  return (
-    <ButtonContainer
-      className={classes(circular && 'circular', className)}
-      disabled={disabled}
-      {...rest}
-      {...interactions}
-    >
-      {startIcon && renderIcon(startIcon)}
-      {children && <ButtonContent innerStyle={innerStyle}>{children}</ButtonContent>}
-      {endIcon && renderIcon(endIcon)}
-    </ButtonContainer>
-  );
+	return (
+		<ButtonContainer
+			className={classes(circular && 'circular', className)}
+			disabled={disabled}
+			{...rest}
+			{...interactions}
+		>
+			{startIcon && renderIcon(startIcon)}
+			{children && <ButtonContent innerStyle={innerStyle}>{children}</ButtonContent>}
+			{endIcon && renderIcon(endIcon)}
+		</ButtonContainer>
+	);
 }
 
 export function ButtonContainer(props: ButtonBaseProps) {
-  const {
-    children,
-    fluid,
-    color,
-    variant,
-    className,
-    disabled,
-    selected,
-    tooltip,
-    tooltipPosition,
-    ...rest
-  } = props;
+	const {
+		children,
+		fluid,
+		color,
+		variant,
+		className,
+		disabled,
+		selected,
+		tooltip,
+		tooltipPosition,
+		...rest
+	} = props;
 
-  const finalButtonContainer = (
-    <div
-      tabIndex={-1}
-      className={classes(
-        className,
-        'button',
-        variant || 'filled',
-        fluid && 'fluid',
-        disabled && 'disabled',
-        colorClassName(selected ? 'good' : color),
-        computeBoxClassName(rest),
-      )}
-      {...computeBoxProps(rest)}
-    >
-      {children}
-    </div>
-  );
+	const finalButtonContainer = (
+		<div
+			tabIndex={-1}
+			className={classes(
+				className,
+				'button',
+				variant || 'filled',
+				fluid && 'fluid',
+				disabled && 'disabled',
+				colorClassName(selected ? 'good' : color),
+				computeBoxClassName(rest),
+			)}
+			{...computeBoxProps(rest)}
+		>
+			{children}
+		</div>
+	);
 
-  if (tooltip) {
-    <Tooltip content={tooltip} position={tooltipPosition || 'top'}>
-      {finalButtonContainer}
-    </Tooltip>;
-  }
+	if (tooltip) {
+		<Tooltip content={tooltip} position={tooltipPosition || 'top'}>
+			{finalButtonContainer}
+		</Tooltip>;
+	}
 
-  return finalButtonContainer;
+	return finalButtonContainer;
 }
 
 export function ButtonIcon(props: ButtonIconProps & BoxProps) {
-  const iconProps = typeof props === 'string' ? { name: props } : props;
-  return <Icon className={classes(props.className, 'button-icon')} {...(iconProps as IconProps)} />;
+	const iconProps = typeof props === 'string' ? { name: props } : props;
+	return <Icon className={classes(props.className, 'button-icon')} {...(iconProps as IconProps)} />;
 }
 
 export function renderIcon(icon: ButtonIconProps) {
-  return <ButtonIcon {...((typeof icon === 'string' ? { name: icon } : icon) as IconProps)} />;
+	return <ButtonIcon {...((typeof icon === 'string' ? { name: icon } : icon) as IconProps)} />;
 }
 
 export function ButtonContent(props: ButtonContentProps) {
-  const { children, innerStyle, className } = props;
-  return (
-    <div className={classes(className, 'button-content')} style={innerStyle}>
-      {children}
-    </div>
-  );
+	const { children, innerStyle, className } = props;
+	return (
+		<div className={classes(className, 'button-content')} style={innerStyle}>
+			{children}
+		</div>
+	);
 }
 
 Button.Checkbox = Checkbox;

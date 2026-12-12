@@ -2,67 +2,67 @@
 @use "../mixins" as mixins;
 
 .tabs-category {
-  --border-color: #{fn.oklch-from(bg-color, $a: 0.25)};
+	--border-color: #{fn.oklch-from(bg-color, $a: 0.25)};
 
-  display: flex;
-  flex-shrink: 0;
-  flex-direction: var(--flex-direction);
-  color: var(--text-color-translucent);
-  border: var(--border-width-1) solid transparent;
-  border-right-width: var(--category-border-right);
-  border-bottom-width: var(--category-border-bottom);
-  @include mixins.border-radius();
+	display: flex;
+	flex-shrink: 0;
+	flex-direction: var(--flex-direction);
+	color: var(--text-color-translucent);
+	border: var(--border-width-1) solid transparent;
+	border-right-width: var(--category-border-right);
+	border-bottom-width: var(--category-border-bottom);
+	@include mixins.border-radius();
 
-  &-title {
-    @include mixins.tab-base();
-    @include mixins.mouse-effects();
+	&-title {
+		@include mixins.tab-base();
+		@include mixins.mouse-effects();
 
-    &--text {
-      padding: 0 var(--tab-padding);
-    }
-  }
+		&--text {
+			padding: 0 var(--tab-padding);
+		}
+	}
 
-  &-divider {
-    display: none;
-    align-self: center;
-    width: var(--divider-width);
-    height: var(--divider-height);
-    background-color: var(--border-color);
-    border-radius: var(--border-radius-c);
-  }
+	&-divider {
+		display: none;
+		align-self: center;
+		width: var(--divider-width);
+		height: var(--divider-height);
+		background-color: var(--border-color);
+		border-radius: var(--border-radius-c);
+	}
 
-  &-content {
-    overflow: hidden;
-    width: var(--content-size, 0);
-    transition-property: width, height;
-    transition-duration: var(--transition-time-medium);
+	&-content {
+		overflow: hidden;
+		width: var(--content-size, 0);
+		transition-property: width, height;
+		transition-duration: var(--transition-time-medium);
 
-    &--inner {
-      display: flex;
-      flex-direction: var(--flex-direction);
-      gap: var(--tabs-gap);
-      padding: var(--tabs-padding);
-    }
-  }
+		&--inner {
+			display: flex;
+			flex-direction: var(--flex-direction);
+			gap: var(--tabs-gap);
+			padding: var(--tabs-padding);
+		}
+	}
 
-  // Open while one of its tabs is selected
-  &:has(.tab.selected) {
-    --content-size: fit-content;
-    background-color: fn.oklch-from(bg-color, $a: 0.1);
-    color: var(--fg-color);
-    border-color: var(--border-color);
+	// Open while one of its tabs is selected
+	&:has(.tab.selected) {
+		--content-size: fit-content;
+		background-color: fn.oklch-from(bg-color, $a: 0.1);
+		color: var(--fg-color);
+		border-color: var(--border-color);
 
-    .tabs-category-title {
-      pointer-events: none;
-    }
+		.tabs-category-title {
+			pointer-events: none;
+		}
 
-    .tabs-category-divider {
-      display: block;
-    }
-  }
+		.tabs-category-divider {
+			display: block;
+		}
+	}
 }
 
 .tabs.vertical .tabs-category-content {
-  width: auto;
-  height: var(--content-size, 0);
+	width: auto;
+	height: var(--content-size, 0);
 }

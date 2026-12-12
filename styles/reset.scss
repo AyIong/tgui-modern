@@ -1,50 +1,50 @@
 @use "./functions" as fn;
 
 :root {
-  // Enable animations between height: 0% => height: 100%
-  // for example.
-  interpolate-size: allow-keywords;
+	// Enable animations between height: 0% => height: 100%
+	// for example.
+	interpolate-size: allow-keywords;
 }
 
 ::selection {
-  background-color: var(--secondary-color);
-  color: contrast-color(var(--secondary-color));
+	background-color: var(--secondary-color);
+	color: contrast-color(var(--secondary-color));
 }
 
 html,
 body {
-  box-sizing: border-box;
-  height: 100%;
-  margin: 0;
-  color: var(--text-color, hsl(0, 0%, 100%));
+	box-sizing: border-box;
+	height: 100%;
+	margin: 0;
+	color: var(--text-color, hsl(0, 0%, 100%));
 }
 
 html {
-  --font-size: calc(var(--font-size-unit) * 1px);
+	--font-size: calc(var(--font-size-unit) * 1px);
 
-  cursor: var(--cursor-default, default); // Reset the cursor.
-  overflow: hidden;
-  font-size: var(--font-size, 12px);
-  line-height: var(--line-height, 16px);
+	cursor: var(--cursor-default, default); // Reset the cursor.
+	overflow: hidden;
+	font-size: var(--font-size, 12px);
+	line-height: var(--line-height, 16px);
 }
 
 body {
-  overflow: auto;
-  position: relative;
-  font-family: var(--font-family, Arimo, Verdana, sans-serif);
+	overflow: auto;
+	position: relative;
+	font-family: var(--font-family, Arimo, Verdana, sans-serif);
 }
 
 *,
 *:before,
 *:after {
-  box-sizing: inherit;
-  font-variant-numeric: tabular-nums;
-  margin: 0;
-  padding: 0;
+	box-sizing: inherit;
+	font-variant-numeric: tabular-nums;
+	margin: 0;
+	padding: 0;
 }
 
 :focus-visible {
-  outline: none;
+	outline: none;
 }
 
 h1,
@@ -53,31 +53,31 @@ h3,
 h4,
 h5,
 h6 {
-  display: block;
-  margin: 0;
-  padding: var(--space-m) 0;
+	display: block;
+	margin: 0;
+	padding: var(--space-m) 0;
 }
 
 h1 {
-  font-size: fn.rem(18px);
+	font-size: fn.rem(18px);
 }
 
 h2 {
-  font-size: fn.rem(16px);
+	font-size: fn.rem(16px);
 }
 
 h3 {
-  font-size: fn.rem(14px);
+	font-size: fn.rem(14px);
 }
 
 h4 {
-  font-size: fn.rem(12px);
+	font-size: fn.rem(12px);
 }
 
 td,
 th {
-  vertical-align: baseline;
-  text-align: left;
+	vertical-align: baseline;
+	text-align: left;
 }
 
 // Remove any default styles
@@ -86,5 +86,5 @@ input,
 textarea,
 button,
 fieldset {
-  all: unset;
+	all: unset;
 }

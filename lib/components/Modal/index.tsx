@@ -26,58 +26,58 @@ import type { ModalProps } from './types';
  * function not passed.
  */
 export function Modal(props: ModalProps) {
-  const { children, title, isOpen, width, height, onEnter, onClose } = props;
+	const { children, title, isOpen, width, height, onEnter, onClose } = props;
 
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
+	useEffect(() => {
+		if (!isOpen) {
+			return;
+		}
 
-    function handleKeyDown(event: KeyboardEvent) {
-      if (isEnter(event.key)) {
-        onEnter?.(event);
-      }
+		function handleKeyDown(event: KeyboardEvent) {
+			if (isEnter(event.key)) {
+				onEnter?.(event);
+			}
 
-      if (isEscape(event.key)) {
-        onClose?.();
-      }
-    }
+			if (isEscape(event.key)) {
+				onClose?.();
+			}
+		}
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, onClose, onEnter]);
+		window.addEventListener('keydown', handleKeyDown);
+		return () => {
+			window.removeEventListener('keydown', handleKeyDown);
+		};
+	}, [isOpen, onClose, onEnter]);
 
-  return (
-    <FloatingPortal id={uiRootId}>
-      <CSSTransition appear classNames="modal" in={isOpen} duration={200}>
-        <Dimmer className="modal-wrapper" onClick={onClose}>
-          <Box
-            className="modal"
-            width={width}
-            height={height}
-            // We don't want to close it, when user interacting with content
-            onClick={(event) => event.stopPropagation()}
-          >
-            {title && (
-              <div className="modal-header">
-                <div className="modal-header--title">{title}</div>
-                {onClose && (
-                  <Button
-                    className="modal-header--button"
-                    variant="transparent"
-                    startIcon="times"
-                    tooltip="Close"
-                    onClick={onClose}
-                  />
-                )}
-              </div>
-            )}
-            <div className="modal-content">{children}</div>
-          </Box>
-        </Dimmer>
-      </CSSTransition>
-    </FloatingPortal>
-  );
+	return (
+		<FloatingPortal id={uiRootId}>
+			<CSSTransition appear classNames="modal" in={isOpen} duration={200}>
+				<Dimmer className="modal-wrapper" onClick={onClose}>
+					<Box
+						className="modal"
+						width={width}
+						height={height}
+						// We don't want to close it, when user interacting with content
+						onClick={(event) => event.stopPropagation()}
+					>
+						{title && (
+							<div className="modal-header">
+								<div className="modal-header--title">{title}</div>
+								{onClose && (
+									<Button
+										className="modal-header--button"
+										variant="transparent"
+										startIcon="times"
+										tooltip="Close"
+										onClick={onClose}
+									/>
+								)}
+							</div>
+						)}
+						<div className="modal-content">{children}</div>
+					</Box>
+				</Dimmer>
+			</CSSTransition>
+		</FloatingPortal>
+	);
 }

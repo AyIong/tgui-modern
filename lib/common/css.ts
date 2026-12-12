@@ -5,14 +5,14 @@ let cssVariableValueCache: { [key: string]: string } = {};
  * Returns empty string if the variable is not defined or has an empty value.
  */
 export function getCssVariableValue(variableName: string): string {
-  if (variableName in cssVariableValueCache) {
-    return cssVariableValueCache[variableName];
-  }
+	if (variableName in cssVariableValueCache) {
+		return cssVariableValueCache[variableName];
+	}
 
-  const styles = getComputedStyle(document.documentElement);
-  const value = styles.getPropertyValue(`--${variableName}`).trim();
-  cssVariableValueCache[variableName] = value;
-  return value || '';
+	const styles = getComputedStyle(document.documentElement);
+	const value = styles.getPropertyValue(`--${variableName}`).trim();
+	cssVariableValueCache[variableName] = value;
+	return value || '';
 }
 
 /**
@@ -21,5 +21,5 @@ export function getCssVariableValue(variableName: string): string {
  * For example, on theme changing
  */
 export function clearCssVariableValueCache() {
-  cssVariableValueCache = {};
+	cssVariableValueCache = {};
 }

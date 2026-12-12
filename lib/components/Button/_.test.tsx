@@ -4,66 +4,66 @@ import { cleanup, fireEvent, render } from '@testing-library/react';
 import { Button } from '.';
 
 describe('Button Component', () => {
-  afterEach(cleanup);
+	afterEach(cleanup);
 
-  it('renders children text', () => {
-    const { getByText } = render(<Button>Click me</Button>);
-    expect(getByText('Click me')).toBeTruthy();
-  });
+	it('renders children text', () => {
+		const { getByText } = render(<Button>Click me</Button>);
+		expect(getByText('Click me')).toBeTruthy();
+	});
 
-  it('calls onClick when clicked', () => {
-    let clicked = false;
+	it('calls onClick when clicked', () => {
+		let clicked = false;
 
-    const { getByText } = render(<Button onClick={() => (clicked = true)}>Click</Button>);
+		const { getByText } = render(<Button onClick={() => (clicked = true)}>Click</Button>);
 
-    fireEvent.click(getByText('Click'));
-    expect(clicked).toBe(true);
-  });
+		fireEvent.click(getByText('Click'));
+		expect(clicked).toBe(true);
+	});
 
-  it('does not call onClick when disabled', () => {
-    let clicked = false;
+	it('does not call onClick when disabled', () => {
+		let clicked = false;
 
-    const { getByText } = render(
-      <Button disabled onClick={() => (clicked = true)}>
-        Click
-      </Button>,
-    );
+		const { getByText } = render(
+			<Button disabled onClick={() => (clicked = true)}>
+				Click
+			</Button>,
+		);
 
-    fireEvent.click(getByText('Click'));
-    expect(clicked).toBe(false);
-  });
+		fireEvent.click(getByText('Click'));
+		expect(clicked).toBe(false);
+	});
 
-  it('fires onClick when pressing Enter', () => {
-    let clicked = false;
+	it('fires onClick when pressing Enter', () => {
+		let clicked = false;
 
-    const { getByText } = render(
-      <Button captureKeys onClick={() => (clicked = true)}>
-        Click
-      </Button>,
-    );
+		const { getByText } = render(
+			<Button captureKeys onClick={() => (clicked = true)}>
+				Click
+			</Button>,
+		);
 
-    const btn = getByText('Click');
-    btn.focus();
-    fireEvent.keyDown(btn, { key: KEY.Enter });
+		const btn = getByText('Click');
+		btn.focus();
+		fireEvent.keyDown(btn, { key: KEY.Enter });
 
-    expect(clicked).toBe(true);
-  });
+		expect(clicked).toBe(true);
+	});
 
-  it('fires onClick when pressing Space', () => {
-    let clicked = false;
+	it('fires onClick when pressing Space', () => {
+		let clicked = false;
 
-    const { getByText } = render(
-      <Button captureKeys onClick={() => (clicked = true)}>
-        Click
-      </Button>,
-    );
+		const { getByText } = render(
+			<Button captureKeys onClick={() => (clicked = true)}>
+				Click
+			</Button>,
+		);
 
-    const btn = getByText('Click');
-    btn.focus();
-    fireEvent.keyDown(btn, { key: KEY.Space });
+		const btn = getByText('Click');
+		btn.focus();
+		fireEvent.keyDown(btn, { key: KEY.Space });
 
-    expect(clicked).toBe(true);
-  });
+		expect(clicked).toBe(true);
+	});
 });
 
 /*

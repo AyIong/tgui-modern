@@ -1,15 +1,15 @@
 .divider {
-  margin: var(--space-m) 0;
-  border-top: var(--divider-border);
+	margin: var(--space-m) 0;
+	border-top: var(--divider-border);
 
-  &-vertical {
-    height: 100%;
-    margin: 0 var(--space-m);
-    border-top: none;
-    border-left: var(--divider-border);
-  }
+	&-vertical {
+		height: 100%;
+		margin: 0 var(--space-m);
+		border-top: none;
+		border-left: var(--divider-border);
+	}
 
-  &.hidden {
-    border: none;
-  }
+	&.hidden {
+		border: none;
+	}
 }

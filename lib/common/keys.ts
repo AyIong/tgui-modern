@@ -21,34 +21,34 @@
  *
  */
 export enum KEY {
-  A = 'a',
-  Alt = 'Alt',
-  Backspace = 'Backspace',
-  Control = 'Control',
-  D = 'd',
-  Delete = 'Delete',
-  Down = 'ArrowDown',
-  E = 'e',
-  End = 'End',
-  Enter = 'Enter',
-  Esc = 'Esc',
-  Escape = 'Escape',
-  Home = 'Home',
-  Insert = 'Insert',
-  Left = 'ArrowLeft',
-  Minus = '-',
-  N = 'n',
-  PageDown = 'PageDown',
-  PageUp = 'PageUp',
-  Plus = '+',
-  Right = 'ArrowRight',
-  S = 's',
-  Shift = 'Shift',
-  Space = ' ',
-  Tab = 'Tab',
-  Up = 'ArrowUp',
-  W = 'w',
-  Z = 'z',
+	A = 'a',
+	Alt = 'Alt',
+	Backspace = 'Backspace',
+	Control = 'Control',
+	D = 'd',
+	Delete = 'Delete',
+	Down = 'ArrowDown',
+	E = 'e',
+	End = 'End',
+	Enter = 'Enter',
+	Esc = 'Esc',
+	Escape = 'Escape',
+	Home = 'Home',
+	Insert = 'Insert',
+	Left = 'ArrowLeft',
+	Minus = '-',
+	N = 'n',
+	PageDown = 'PageDown',
+	PageUp = 'PageUp',
+	Plus = '+',
+	Right = 'ArrowRight',
+	S = 's',
+	Shift = 'Shift',
+	Space = ' ',
+	Tab = 'Tab',
+	Up = 'ArrowUp',
+	W = 'w',
+	Z = 'z',
 }
 
 /**
@@ -63,7 +63,7 @@ export enum KEY {
  * @returns true if key is Escape or Esc, false otherwise
  */
 export function isEscape(key: string): boolean {
-  return key === KEY.Esc || key === KEY.Escape;
+	return key === KEY.Esc || key === KEY.Escape;
 }
 
 /**
@@ -75,7 +75,7 @@ export function isEscape(key: string): boolean {
  * @returns true if key is Escape or Esc, false otherwise
  */
 export function isEnter(key: string): boolean {
-  return key === KEY.Enter;
+	return key === KEY.Enter;
 }
 
 /**
@@ -87,7 +87,7 @@ export function isEnter(key: string): boolean {
  * @returns true if key is in the range of a-z
  */
 export function isAlphabetic(key: string): boolean {
-  return key >= KEY.A && key <= KEY.Z;
+	return key >= KEY.A && key <= KEY.Z;
 }
 
 /**
@@ -99,7 +99,7 @@ export function isAlphabetic(key: string): boolean {
  * @returns true if key is in the range of 0 - 9
  */
 export function isNumeric(key: string): boolean {
-  return key >= '0' && key <= '9';
+	return key >= '0' && key <= '9';
 }
 
 /**
@@ -111,7 +111,7 @@ export function isNumeric(key: string): boolean {
  * @returns true if key matches any cardinal n s w e
  */
 export function isCardinal(key: string): boolean {
-  return key === KEY.N || key === KEY.S || key === KEY.W || key === KEY.E;
+	return key === KEY.N || key === KEY.S || key === KEY.W || key === KEY.E;
 }
 
 /**
@@ -123,7 +123,7 @@ export function isCardinal(key: string): boolean {
  * @returns true if key matches any arrow keys
  */
 export function isArrow(key: string): boolean {
-  return key === KEY.Up || key === KEY.Down || key === KEY.Left || key === KEY.Right;
+	return key === KEY.Up || key === KEY.Down || key === KEY.Left || key === KEY.Right;
 }
 
 /**
@@ -135,7 +135,7 @@ export function isArrow(key: string): boolean {
  * @returns true if key matches any w a s d
  */
 export function isWasd(key: string): boolean {
-  return key === KEY.W || key === KEY.A || key === KEY.S || key === KEY.D;
+	return key === KEY.W || key === KEY.A || key === KEY.S || key === KEY.D;
 }
 
 /**
@@ -147,5 +147,5 @@ export function isWasd(key: string): boolean {
  * @returns true if key matches any movement key w a s d and arrow keys
  */
 export function isMovement(key: string): boolean {
-  return isWasd(key) || isArrow(key);
+	return isWasd(key) || isArrow(key);
 }

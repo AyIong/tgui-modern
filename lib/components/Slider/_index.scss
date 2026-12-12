@@ -1,151 +1,151 @@
 @use "@styles/functions" as fn;
 
 .slider {
-  --indent: var(--space-xs);
-  --min-size: var(--base-input-width);
-  --fill-transition-properties: width, background-color;
+	--indent: var(--space-xs);
+	--min-size: var(--base-input-width);
+	--fill-transition-properties: width, background-color;
 
-  cursor: var(--cursor-grab);
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  min-width: var(--min-size);
-  height: var(--base-height);
-  padding: var(--indent);
-  background-color: var(--background-color);
-  border: var(--border-width-1) solid var(--bg-color);
-  border-radius: var(--border-radius-2);
-  transition-property: border-color, opacity;
-  transition-duration: var(--transition-time-medium);
+	cursor: var(--cursor-grab);
+	position: relative;
+	overflow: hidden;
+	display: flex;
+	min-width: var(--min-size);
+	height: var(--base-height);
+	padding: var(--indent);
+	background-color: var(--background-color);
+	border: var(--border-width-1) solid var(--bg-color);
+	border-radius: var(--border-radius-2);
+	transition-property: border-color, opacity;
+	transition-duration: var(--transition-time-medium);
 
-  &-cursor {
-    --cursor-translate: 50%, 0%;
+	&-cursor {
+		--cursor-translate: 50%, 0%;
 
-    position: absolute;
-    width: var(--indent);
-    height: 100%;
-    right: 0;
-    opacity: 0;
-    background-color: fn.oklch-from(bg-color, $l: 0.2);
-    transition: opacity var(--transition-time-fast);
-    transition-delay: var(--transition-time-slowest);
-    transform: scale(1.25) translate(var(--cursor-translate));
+		position: absolute;
+		width: var(--indent);
+		height: 100%;
+		right: 0;
+		opacity: 0;
+		background-color: fn.oklch-from(bg-color, $l: 0.2);
+		transition: opacity var(--transition-time-fast);
+		transition-delay: var(--transition-time-slowest);
+		transform: scale(1.25) translate(var(--cursor-translate));
 
-    &.always-visible {
-      opacity: 1;
-    }
-  }
+		&.always-visible {
+			opacity: 1;
+		}
+	}
 
-  &-fill {
-    --internal-fill: var(--fill-value, min(var(--int-percentage), var(--ext-percentage)));
-    --external-fill: max(var(--int-percentage), var(--ext-percentage));
+	&-fill {
+		--internal-fill: var(--fill-value, min(var(--int-percentage), var(--ext-percentage)));
+		--external-fill: max(var(--int-percentage), var(--ext-percentage));
 
-    position: relative;
-    display: grid;
-    width: 100%;
+		position: relative;
+		display: grid;
+		width: 100%;
 
-    > * {
-      grid-area: 1 / 1;
-      border-radius: var(--border-radius-1);
-      transition-property: var(--fill-transition-properties);
-      transition-duration: var(--transition-time-medium);
-    }
+		> * {
+			grid-area: 1 / 1;
+			border-radius: var(--border-radius-1);
+			transition-property: var(--fill-transition-properties);
+			transition-duration: var(--transition-time-medium);
+		}
 
-    &--cursor {
-      position: relative;
-      width: var(--int-percentage);
-    }
+		&--cursor {
+			position: relative;
+			width: var(--int-percentage);
+		}
 
-    &--internal {
-      width: var(--internal-fill);
-      background-color: var(--bg-color);
-    }
+		&--internal {
+			width: var(--internal-fill);
+			background-color: var(--bg-color);
+		}
 
-    &--external {
-      width: var(--external-fill);
-      background-color: fn.oklch-from(bg-color, $a: 0.5);
-    }
-  }
+		&--external {
+			width: var(--external-fill);
+			background-color: fn.oklch-from(bg-color, $a: 0.5);
+		}
+	}
 
-  &-value {
-    --value-indent: calc(var(--indent) * 3);
+	&-value {
+		--value-indent: calc(var(--indent) * 3);
 
-    pointer-events: none;
-    user-select: none;
-    text-box: auto;
-    position: absolute;
-    right: var(--value-indent);
-    transition: opacity var(--transition-time-medium);
-    z-index: 1;
+		pointer-events: none;
+		user-select: none;
+		text-box: auto;
+		position: absolute;
+		right: var(--value-indent);
+		transition: opacity var(--transition-time-medium);
+		z-index: 1;
 
-    &.dragging {
-      opacity: 0;
-    }
-  }
+		&.dragging {
+			opacity: 0;
+		}
+	}
 
-  &:hover,
-  &.dragging {
-    .slider-cursor {
-      opacity: 1;
-      transition-delay: 0s;
-    }
-  }
+	&:hover,
+	&.dragging {
+		.slider-cursor {
+			opacity: 1;
+			transition-delay: 0s;
+		}
+	}
 
-  &.dragging {
-    --fill-transition-properties: background-color;
-  }
+	&.dragging {
+		--fill-transition-properties: background-color;
+	}
 
-  &.disabled {
-    cursor: var(--cursor-disabled);
-    opacity: var(--opacity-disabled);
+	&.disabled {
+		cursor: var(--cursor-disabled);
+		opacity: var(--opacity-disabled);
 
-    .slider-cursor {
-      display: none;
-    }
-  }
+		.slider-cursor {
+			display: none;
+		}
+	}
 }
 
 // MARK: Vertical slider
 .slider-vertical {
-  --fill-transition-properties: height, background-color;
-  min-width: var(--base-height);
-  height: var(--min-size);
+	--fill-transition-properties: height, background-color;
+	min-width: var(--base-height);
+	height: var(--min-size);
 
-  .slider {
-    &-fill {
-      height: 100%;
-      align-items: end;
+	.slider {
+		&-fill {
+			height: 100%;
+			align-items: end;
 
-      * {
-        width: unset;
-      }
+			* {
+				width: unset;
+			}
 
-      &--cursor {
-        height: var(--int-percentage);
-      }
+			&--cursor {
+				height: var(--int-percentage);
+			}
 
-      &--internal {
-        height: var(--internal-fill);
-      }
+			&--internal {
+				height: var(--internal-fill);
+			}
 
-      &--external {
-        height: var(--external-fill);
-      }
-    }
+			&--external {
+				height: var(--external-fill);
+			}
+		}
 
-    &-cursor {
-      --cursor-translate: 0%, -50%;
+		&-cursor {
+			--cursor-translate: 0%, -50%;
 
-      width: 100%;
-      height: var(--indent);
-      right: unset;
-      top: 0;
-    }
+			width: 100%;
+			height: var(--indent);
+			right: unset;
+			top: 0;
+		}
 
-    &-value {
-      right: unset;
-      bottom: var(--value-indent);
-      writing-mode: vertical-rl;
-    }
-  }
+		&-value {
+			right: unset;
+			bottom: var(--value-indent);
+			writing-mode: vertical-rl;
+		}
+	}
 }

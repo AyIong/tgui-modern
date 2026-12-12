@@ -9,26 +9,26 @@ import type { KeyListenerProps } from './types';
  * callbacks.
  */
 export function KeyListener(props: KeyListenerProps) {
-  const { onKey, onKeyDown, onKeyUp } = props;
-  useEffect(() => {
-    const dispose = listenForKeyEvents((key) => {
-      if (onKey) {
-        onKey(key);
-      }
+	const { onKey, onKeyDown, onKeyUp } = props;
+	useEffect(() => {
+		const dispose = listenForKeyEvents((key) => {
+			if (onKey) {
+				onKey(key);
+			}
 
-      if (key.isDown() && onKeyDown) {
-        onKeyDown(key);
-      }
+			if (key.isDown() && onKeyDown) {
+				onKeyDown(key);
+			}
 
-      if (key.isUp() && onKeyUp) {
-        onKeyUp(key);
-      }
-    });
+			if (key.isUp() && onKeyUp) {
+				onKeyUp(key);
+			}
+		});
 
-    return () => {
-      dispose();
-    };
-  }, []);
+		return () => {
+			dispose();
+		};
+	}, []);
 
-  return null;
+	return null;
 }

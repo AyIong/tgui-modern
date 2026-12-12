@@ -17,21 +17,21 @@
  * ```
  */
 export function createSearch<TObj>(
-  searchText: string,
-  stringifier = (obj: TObj) => JSON.stringify(obj),
+	searchText: string,
+	stringifier = (obj: TObj) => JSON.stringify(obj),
 ): (obj: TObj) => boolean {
-  const preparedSearchText = searchText.toLowerCase().trim();
+	const preparedSearchText = searchText.toLowerCase().trim();
 
-  return (obj) => {
-    if (!preparedSearchText) {
-      return true;
-    }
-    const str = stringifier(obj);
-    if (!str) {
-      return false;
-    }
-    return str.toLowerCase().includes(preparedSearchText);
-  };
+	return (obj) => {
+		if (!preparedSearchText) {
+			return true;
+		}
+		const str = stringifier(obj);
+		if (!str) {
+			return false;
+		}
+		return str.toLowerCase().includes(preparedSearchText);
+	};
 }
 
 export const VOWELS = ['a', 'e', 'i', 'o', 'u'];
@@ -51,25 +51,25 @@ export const VOWELS = ['a', 'e', 'i', 'o', 'u'];
  * ```
  */
 export function pluralize(str: string, n: number, override?: string) {
-  if (n === 1) {
-    return str;
-  }
-  if (override) {
-    return str + override;
-  }
-  if (
-    str.endsWith('s') ||
-    str.endsWith('x') ||
-    str.endsWith('z') ||
-    str.endsWith('ch') ||
-    str.endsWith('sh')
-  ) {
-    return `${str}es`;
-  }
-  if (str.endsWith('y') && !VOWELS.includes(str.charAt(str.length - 2))) {
-    return `${str.slice(0, -1)}ies`;
-  }
-  return `${str}s`;
+	if (n === 1) {
+		return str;
+	}
+	if (override) {
+		return str + override;
+	}
+	if (
+		str.endsWith('s') ||
+		str.endsWith('x') ||
+		str.endsWith('z') ||
+		str.endsWith('ch') ||
+		str.endsWith('sh')
+	) {
+		return `${str}es`;
+	}
+	if (str.endsWith('y') && !VOWELS.includes(str.charAt(str.length - 2))) {
+		return `${str.slice(0, -1)}ies`;
+	}
+	return `${str}s`;
 }
 
 /**
@@ -82,7 +82,7 @@ export function pluralize(str: string, n: number, override?: string) {
  * ```
  */
 export function capitalize(str: string): string {
-  return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+	return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
 }
 
 /**
@@ -96,7 +96,7 @@ export function capitalize(str: string): string {
  * ```
  */
 export function capitalizeAll(str: string): string {
-  return str.replace(/(^\w{1})|(\s+\w{1})/g, (letter) => letter.toUpperCase());
+	return str.replace(/(^\w{1})|(\s+\w{1})/g, (letter) => letter.toUpperCase());
 }
 
 /**
@@ -109,33 +109,33 @@ export function capitalizeAll(str: string): string {
  * ```
  */
 export function capitalizeFirst(str: string): string {
-  return str.replace(/^\w/, (letter) => letter.toUpperCase());
+	return str.replace(/^\w/, (letter) => letter.toUpperCase());
 }
 
 const WORDS_UPPER = ['Id', 'Tv'] as const;
 
 const WORDS_LOWER = [
-  'A',
-  'An',
-  'And',
-  'As',
-  'At',
-  'But',
-  'By',
-  'For',
-  'For',
-  'From',
-  'In',
-  'Into',
-  'Near',
-  'Nor',
-  'Of',
-  'On',
-  'Onto',
-  'Or',
-  'The',
-  'To',
-  'With',
+	'A',
+	'An',
+	'And',
+	'As',
+	'At',
+	'But',
+	'By',
+	'For',
+	'For',
+	'From',
+	'In',
+	'Into',
+	'Near',
+	'Nor',
+	'Of',
+	'On',
+	'Onto',
+	'Or',
+	'The',
+	'To',
+	'With',
 ] as const;
 
 /**
@@ -148,35 +148,35 @@ const WORDS_LOWER = [
  * ```
  */
 export function toTitleCase(str: string): string {
-  if (!str) return str;
+	if (!str) return str;
 
-  let currentStr = str.replace(/([^\W_]+[^\s-]*) */g, (str) => {
-    return capitalize(str);
-  });
+	let currentStr = str.replace(/([^\W_]+[^\s-]*) */g, (str) => {
+		return capitalize(str);
+	});
 
-  for (const word of WORDS_LOWER) {
-    const regex = new RegExp(`\\s${word}\\s`, 'g');
-    currentStr = currentStr.replace(regex, (str) => str.toLowerCase());
-  }
+	for (const word of WORDS_LOWER) {
+		const regex = new RegExp(`\\s${word}\\s`, 'g');
+		currentStr = currentStr.replace(regex, (str) => str.toLowerCase());
+	}
 
-  for (const word of WORDS_UPPER) {
-    const regex = new RegExp(`\\b${word}\\b`, 'g');
-    currentStr = currentStr.replace(regex, (str) => str.toLowerCase());
-  }
+	for (const word of WORDS_UPPER) {
+		const regex = new RegExp(`\\b${word}\\b`, 'g');
+		currentStr = currentStr.replace(regex, (str) => str.toLowerCase());
+	}
 
-  return currentStr;
+	return currentStr;
 }
 
 const TRANSLATE_REGEX = /&(nbsp|amp|quot|lt|gt|apos|trade|copy);/g;
 const TRANSLATIONS = {
-  amp: '&',
-  apos: "'",
-  cops: '©',
-  gt: '>',
-  lt: '<',
-  nbsp: ' ',
-  quot: '"',
-  trade: '™',
+	amp: '&',
+	apos: "'",
+	cops: '©',
+	gt: '>',
+	lt: '<',
+	nbsp: ' ',
+	quot: '"',
+	trade: '™',
 } as const;
 
 /**
@@ -190,24 +190,24 @@ const TRANSLATIONS = {
  * ```
  */
 export function decodeHtmlEntities(str: string): string {
-  if (!str) return str;
+	if (!str) return str;
 
-  return (
-    str
-      // Newline tags
-      .replace(/<br>/gi, '\n')
-      .replace(/<\/?[a-z0-9-_]+[^>]*>/gi, '')
-      // Basic entities
-      .replace(TRANSLATE_REGEX, (_match, entity) => TRANSLATIONS[entity])
-      // Decimal entities
-      .replace(/&#?([0-9]+);/gi, (_match, numStr) => {
-        const num = Number.parseInt(numStr, 10);
-        return String.fromCharCode(num);
-      })
-      // Hex entities
-      .replace(/&#x?([0-9a-f]+);/gi, (_match, numStr) => {
-        const num = Number.parseInt(numStr, 16);
-        return String.fromCharCode(num);
-      })
-  );
+	return (
+		str
+			// Newline tags
+			.replace(/<br>/gi, '\n')
+			.replace(/<\/?[a-z0-9-_]+[^>]*>/gi, '')
+			// Basic entities
+			.replace(TRANSLATE_REGEX, (_match, entity) => TRANSLATIONS[entity])
+			// Decimal entities
+			.replace(/&#?([0-9]+);/gi, (_match, numStr) => {
+				const num = Number.parseInt(numStr, 10);
+				return String.fromCharCode(num);
+			})
+			// Hex entities
+			.replace(/&#x?([0-9a-f]+);/gi, (_match, numStr) => {
+				const num = Number.parseInt(numStr, 16);
+				return String.fromCharCode(num);
+			})
+	);
 }

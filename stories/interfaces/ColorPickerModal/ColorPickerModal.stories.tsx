@@ -5,9 +5,9 @@ import { ColorPickerModal } from './ui';
 type StoryProps = ComponentProps<typeof ColorPickerModal>;
 
 export default {
-  component: ColorPickerModal,
-  title: 'Interfaces/ColorPickerModal',
-  tags: ['!autodocs'],
+	component: ColorPickerModal,
+	title: 'Interfaces/ColorPickerModal',
+	tags: ['!autodocs'],
 } satisfies Meta<StoryProps>;
 
 export const Default = {};

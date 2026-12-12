@@ -56,28 +56,28 @@
  *
  */
 export class EventBus<TListeners extends ListenerMap> {
-  private listeners: TListeners;
+	private listeners: TListeners;
 
-  constructor(initialListeners: TListeners) {
-    this.listeners = initialListeners;
-  }
+	constructor(initialListeners: TListeners) {
+		this.listeners = initialListeners;
+	}
 
-  /** Dispatch a message to the appropriate listener. */
-  dispatch(message: Message): void {
-    const listener = this.listeners[message.type];
-    if (!listener) return;
+	/** Dispatch a message to the appropriate listener. */
+	dispatch(message: Message): void {
+		const listener = this.listeners[message.type];
+		if (!listener) return;
 
-    if ('payload' in message) {
-      listener(message.payload);
-    } else {
-      listener();
-    }
-  }
+		if ('payload' in message) {
+			listener(message.payload);
+		} else {
+			listener();
+		}
+	}
 }
 
 export type ListenerMap = Record<string, (payload?: unknown) => void>;
 
 export type Message = {
-  type: string;
-  payload?: unknown;
+	type: string;
+	payload?: unknown;
 };

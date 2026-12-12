@@ -6,68 +6,68 @@ import { Tooltip } from '../Tooltip';
 import type { LabeledListItemProps } from './types';
 
 export function LabeledList(props: PropsWithChildren) {
-  const { children } = props;
-  return <div className={'labeledlist'}>{children}</div>;
+	const { children } = props;
+	return <div className={'labeledlist'}>{children}</div>;
 }
 
 function LabeledListItem(props: LabeledListItemProps) {
-  const {
-    className,
-    label,
-    labelColor,
-    labelWrap,
-    color,
-    textAlign,
-    buttons,
-    children,
-    verticalAlign = 'baseline',
-    preserveWhitespace,
-    tooltip,
-  } = props;
+	const {
+		className,
+		label,
+		labelColor,
+		labelWrap,
+		color,
+		textAlign,
+		buttons,
+		children,
+		verticalAlign = 'baseline',
+		preserveWhitespace,
+		tooltip,
+	} = props;
 
-  let innerLabel: ReactNode;
-  if (label) {
-    innerLabel = label;
-    if (typeof label === 'string') innerLabel += ':';
-  }
+	let innerLabel: ReactNode;
+	if (label) {
+		innerLabel = label;
+		if (typeof label === 'string') innerLabel += ':';
+	}
 
-  if (tooltip) {
-    innerLabel = (
-      <Tooltip content={tooltip.content} position={tooltip.position}>
-        <span>{innerLabel}</span>
-      </Tooltip>
-    );
-  }
+	if (tooltip) {
+		innerLabel = (
+			<Tooltip content={tooltip.content} position={tooltip.position}>
+				<span>{innerLabel}</span>
+			</Tooltip>
+		);
+	}
 
-  const labelChild = (
-    <Box
-      className={classes(
-        'labeledlist-cell label',
-        tooltip && 'tooltiped',
-        // Kinda flipped because we want nowrap as default. Cleaner CSS this way though.
-        !labelWrap && 'nowrap',
-        colorClassName(labelColor || 'label'),
-      )}
-      verticalAlign={verticalAlign}
-      preserveWhitespace={preserveWhitespace}
-    >
-      {innerLabel}
-    </Box>
-  );
+	const labelChild = (
+		<Box
+			className={classes(
+				'labeledlist-cell label',
+				tooltip && 'tooltiped',
+				// Kinda flipped because we want nowrap as default. Cleaner CSS this way though.
+				!labelWrap && 'nowrap',
+				colorClassName(labelColor || 'label'),
+			)}
+			verticalAlign={verticalAlign}
+			preserveWhitespace={preserveWhitespace}
+		>
+			{innerLabel}
+		</Box>
+	);
 
-  return (
-    <div className={classes('labeledlist-row', className)}>
-      {labelChild}
-      <Box
-        className={classes('labeledlist-cell', colorClassName(color || 'text'))}
-        textAlign={textAlign}
-        verticalAlign={verticalAlign}
-      >
-        {children}
-      </Box>
-      {buttons && <td className="labeledlist-buttons">{buttons}</td>}
-    </div>
-  );
+	return (
+		<div className={classes('labeledlist-row', className)}>
+			{labelChild}
+			<Box
+				className={classes('labeledlist-cell', colorClassName(color || 'text'))}
+				textAlign={textAlign}
+				verticalAlign={verticalAlign}
+			>
+				{children}
+			</Box>
+			{buttons && <td className="labeledlist-buttons">{buttons}</td>}
+		</div>
+	);
 }
 
 /**
@@ -101,5 +101,5 @@ function LabeledListItem(props: LabeledListItemProps) {
  * ```
  */
 export namespace LabeledList {
-  export const Item = LabeledListItem;
+	export const Item = LabeledListItem;
 }

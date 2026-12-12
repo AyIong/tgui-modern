@@ -1,86 +1,86 @@
 @use "@styles/functions" as fn;
 
 .modal {
-  --max-size: calc(100% - var(--space-xxl));
+	--max-size: calc(100% - var(--space-xxl));
 
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  max-width: var(--max-size);
-  max-height: var(--max-size);
-  border: var(--border-width-1) solid var(--border-color);
-  border-radius: var(--border-radius-2);
-  box-shadow: var(--shadow-medium) var(--shadow-color);
-  transition-duration: var(--transition-time-medium);
-  transition-delay: var(--transition-time-fast);
-  transition-property: transform, opacity;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	max-width: var(--max-size);
+	max-height: var(--max-size);
+	border: var(--border-width-1) solid var(--border-color);
+	border-radius: var(--border-radius-2);
+	box-shadow: var(--shadow-medium) var(--shadow-color);
+	transition-duration: var(--transition-time-medium);
+	transition-delay: var(--transition-time-fast);
+	transition-property: transform, opacity;
 
-  &-wrapper {
-    border-radius: var(--layout-border-radius);
-    transition-duration: var(--transition-time-medium);
-    transition-property: backdrop-filter, background-color, box-shadow;
-  }
+	&-wrapper {
+		border-radius: var(--layout-border-radius);
+		transition-duration: var(--transition-time-medium);
+		transition-property: backdrop-filter, background-color, box-shadow;
+	}
 
-  &-header {
-    display: flex;
-    align-items: center;
-    gap: var(--space-m);
-    padding: var(--space-s);
-    background-color: var(--surface-color);
-    box-shadow: var(--shadow-small) var(--primary-color);
+	&-header {
+		display: flex;
+		align-items: center;
+		gap: var(--space-m);
+		padding: var(--space-s);
+		background-color: var(--surface-color);
+		box-shadow: var(--shadow-small) var(--primary-color);
 
-    &--title {
-      flex: 1;
-      font-weight: bold;
-      font-size: fn.em(14px);
-      align-content: center;
-      min-height: var(--base-height);
-      margin: 0 var(--space-s);
-    }
-  }
+		&--title {
+			flex: 1;
+			font-weight: bold;
+			font-size: fn.em(14px);
+			align-content: center;
+			min-height: var(--base-height);
+			margin: 0 var(--space-s);
+		}
+	}
 
-  &-content {
-    user-select: text;
-    position: relative;
-    flex: 1;
-    padding: var(--space-m);
-    background-color: fn.oklch-from(background-color, $a: 0.85);
-    z-index: -1;
-  }
+	&-content {
+		user-select: text;
+		position: relative;
+		flex: 1;
+		padding: var(--space-m);
+		background-color: fn.oklch-from(background-color, $a: 0.85);
+		z-index: -1;
+	}
 
-  // React Animations
-  &-enter,
-  &-appear,
-  &-exit-active {
-    background-color: transparent;
-    box-shadow: none;
-    backdrop-filter: blur(0) saturate(100%);
+	// React Animations
+	&-enter,
+	&-appear,
+	&-exit-active {
+		background-color: transparent;
+		box-shadow: none;
+		backdrop-filter: blur(0) saturate(100%);
 
-    .modal {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-  }
+		.modal {
+			opacity: 0;
+			transform: translateY(30px);
+		}
+	}
 
-  &-enter-active,
-  &-enter-done,
-  &-appear-done {
-    background-color: var(--dimmer-background);
-    box-shadow: inset var(--shadow-medium) #{fn.oklch-from(shadow-color, $a: 0.33)};
-    backdrop-filter: var(--blur-small) saturate(150%);
+	&-enter-active,
+	&-enter-done,
+	&-appear-done {
+		background-color: var(--dimmer-background);
+		box-shadow: inset var(--shadow-medium) #{fn.oklch-from(shadow-color, $a: 0.33)};
+		backdrop-filter: var(--blur-small) saturate(150%);
 
-    .modal {
-      opacity: 1;
-      transform: translateY(0px);
-    }
-  }
+		.modal {
+			opacity: 1;
+			transform: translateY(0px);
+		}
+	}
 
-  &-exit {
-    pointer-events: none;
+	&-exit {
+		pointer-events: none;
 
-    .modal {
-      transition-duration: var(--transition-time-fast);
-      transition-delay: 0s;
-    }
-  }
+		.modal {
+			transition-duration: var(--transition-time-fast);
+			transition-delay: 0s;
+		}
+	}
 }

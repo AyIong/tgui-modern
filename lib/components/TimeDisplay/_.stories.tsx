@@ -5,15 +5,15 @@ import { TimeDisplay } from '.';
 type StoryProps = ComponentProps<typeof TimeDisplay>;
 
 export default {
-  component: TimeDisplay,
-  title: 'Components/TimeDisplay',
+	component: TimeDisplay,
+	title: 'Components/TimeDisplay',
 } satisfies Meta<StoryProps>;
 
 type Story = StoryObj<StoryProps>;
 
 export const Default: Story = {
-  args: {
-    auto: true,
-    value: 6000,
-  },
+	args: {
+		auto: true,
+		value: 6000,
+	},
 };

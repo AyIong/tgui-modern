@@ -3,23 +3,23 @@
 @include meta.load-css("./animations.scss");
 
 .icon {
-  --icon-width: #{fn.em(16px)};
-  --fa-width: var(--icon-width);
+	--icon-width: #{fn.em(16px)};
+	--fa-width: var(--icon-width);
 }
 
 .icon-stack {
-  position: relative;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
+	position: relative;
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
 
-  .icon {
-    &:before {
-      vertical-align: middle;
-    }
+	.icon {
+		&:before {
+			vertical-align: middle;
+		}
 
-    &:not(:first-child) {
-      position: absolute;
-    }
-  }
+		&:not(:first-child) {
+			position: absolute;
+		}
+	}
 }

@@ -1,18 +1,18 @@
 {
-  "compilerOptions": {
-    "declaration": true,
-    "declarationDir": "dist",
-    "emitDeclarationOnly": true,
-    "outDir": "dist",
-    "rootDir": "lib"
-  },
-  "extends": "./tsconfig.json",
-  "include": ["lib", "global.d.ts", "react.d.ts"],
-  "exclude": [
-    "node_modules",
-    "dist",
-    "lib/**/*.test.ts",
-    "lib/**/*.test.tsx",
-    "lib/**/*.stories.tsx"
-  ]
+	"compilerOptions": {
+		"declaration": true,
+		"declarationDir": "dist",
+		"emitDeclarationOnly": true,
+		"outDir": "dist",
+		"rootDir": "lib"
+	},
+	"extends": "./tsconfig.json",
+	"include": ["lib", "global.d.ts", "react.d.ts"],
+	"exclude": [
+		"node_modules",
+		"dist",
+		"lib/**/*.test.ts",
+		"lib/**/*.test.tsx",
+		"lib/**/*.stories.tsx"
+	]
 }

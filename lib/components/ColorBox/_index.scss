@@ -1,13 +1,13 @@
 @use "@styles/functions" as fn;
 
 .colorbox {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  width: fn.em(14px);
-  height: fn.em(14px);
-  font-weight: bold;
-  font-family: var(--font-family-mono);
-  background-color: var(--colorbox-bg);
-  color: fn.color-contrast(colorbox-bg);
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	width: fn.em(14px);
+	height: fn.em(14px);
+	font-weight: bold;
+	font-family: var(--font-family-mono);
+	background-color: var(--colorbox-bg);
+	color: fn.color-contrast(colorbox-bg);
 }

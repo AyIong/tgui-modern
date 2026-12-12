@@ -11,109 +11,109 @@
 @use "functions" as fn;
 
 :root {
-  // MARK: Fonts
-  --font-size-unit: 12;
-  --font-family: Inter, sans-serif;
-  --font-family-mono: "JetBrains Mono", monospace;
-  --line-height: #{fn.em(16px)};
+	// MARK: Fonts
+	--font-size-unit: 12;
+	--font-family: Inter, sans-serif;
+	--font-family-mono: "JetBrains Mono", monospace;
+	--line-height: #{fn.em(16px)};
 
-  // MARK: Border width
-  --border-width-unit: #{fn.em(1px)};
-  /* 1px */
-  --border-width-1: var(--border-width-unit);
-  /* 2px */
-  --border-width-2: calc(var(--border-width-unit) * 2);
-  /* 3px */
-  --border-width-3: calc(var(--border-width-unit) * 3);
-  /* 4px */
-  --border-width-4: calc(var(--border-width-unit) * 4);
-  /* 6px */
-  --border-width-5: calc(var(--border-width-unit) * 6);
+	// MARK: Border width
+	--border-width-unit: #{fn.em(1px)};
+	/* 1px */
+	--border-width-1: var(--border-width-unit);
+	/* 2px */
+	--border-width-2: calc(var(--border-width-unit) * 2);
+	/* 3px */
+	--border-width-3: calc(var(--border-width-unit) * 3);
+	/* 4px */
+	--border-width-4: calc(var(--border-width-unit) * 4);
+	/* 6px */
+	--border-width-5: calc(var(--border-width-unit) * 6);
 
-  // MARK: Border radius
-  --border-radius-unit: #{fn.em(2px)};
-  /* 2px */
-  --border-radius-1: var(--border-radius-unit);
-  /* 4px */
-  --border-radius-2: calc(var(--border-radius-unit) * 2);
-  /* 6px */
-  --border-radius-3: calc(var(--border-radius-unit) * 3);
-  /* 12px */
-  --border-radius-4: calc(var(--border-radius-unit) * 6);
-  /* 24px */
-  --border-radius-5: calc(var(--border-radius-unit) * 12);
-  /* Maximum border radius. Makes perfect circles */
-  --border-radius-c: 99999px;
+	// MARK: Border radius
+	--border-radius-unit: #{fn.em(2px)};
+	/* 2px */
+	--border-radius-1: var(--border-radius-unit);
+	/* 4px */
+	--border-radius-2: calc(var(--border-radius-unit) * 2);
+	/* 6px */
+	--border-radius-3: calc(var(--border-radius-unit) * 3);
+	/* 12px */
+	--border-radius-4: calc(var(--border-radius-unit) * 6);
+	/* 24px */
+	--border-radius-5: calc(var(--border-radius-unit) * 12);
+	/* Maximum border radius. Makes perfect circles */
+	--border-radius-c: 99999px;
 
-  // MARK: Spacing
-  --space-unit: #{fn.em(1px)};
-  /* 1px */
-  --space-xxs: var(--space-unit);
-  /* 2px */
-  --space-xs: calc(var(--space-unit) * 2);
-  /* 3px */
-  --space-s: calc(var(--space-unit) * 3);
-  /* 4px */
-  --space-sm: calc(var(--space-unit) * 4);
-  /* 6px */
-  --space-m: calc(var(--space-unit) * 6);
-  /* 9px */
-  --space-ml: calc(var(--space-unit) * 9);
-  /* 12px */
-  --space-l: calc(var(--space-unit) * 12);
-  /* 15px */
-  --space-xl: calc(var(--space-unit) * 15);
-  /* 21px */
-  --space-xxl: calc(var(--space-unit) * 21);
+	// MARK: Spacing
+	--space-unit: #{fn.em(1px)};
+	/* 1px */
+	--space-xxs: var(--space-unit);
+	/* 2px */
+	--space-xs: calc(var(--space-unit) * 2);
+	/* 3px */
+	--space-s: calc(var(--space-unit) * 3);
+	/* 4px */
+	--space-sm: calc(var(--space-unit) * 4);
+	/* 6px */
+	--space-m: calc(var(--space-unit) * 6);
+	/* 9px */
+	--space-ml: calc(var(--space-unit) * 9);
+	/* 12px */
+	--space-l: calc(var(--space-unit) * 12);
+	/* 15px */
+	--space-xl: calc(var(--space-unit) * 15);
+	/* 21px */
+	--space-xxl: calc(var(--space-unit) * 21);
 
-  // MARK: Sizes
-  --base-height: #{fn.em(20px)};
-  --base-input-width: #{fn.em(125px)};
+	// MARK: Sizes
+	--base-height: #{fn.em(20px)};
+	--base-input-width: #{fn.em(125px)};
 
-  // MARK: Transition times
-  --transition-time-unit: 1s;
-  /* 0.1s | 100ms */
-  --transition-time-fast: calc(var(--transition-time-unit) * 0.1);
-  /* 0.2s | 200ms */
-  --transition-time-medium: calc(var(--transition-time-unit) * 0.2);
-  /* 0.4s | 400ms */
-  --transition-time-slow: calc(var(--transition-time-unit) * 0.4);
-  /* 1s | 1000ms */
-  --transition-time-slowest: var(--transition-time-unit);
+	// MARK: Transition times
+	--transition-time-unit: 1s;
+	/* 0.1s | 100ms */
+	--transition-time-fast: calc(var(--transition-time-unit) * 0.1);
+	/* 0.2s | 200ms */
+	--transition-time-medium: calc(var(--transition-time-unit) * 0.2);
+	/* 0.4s | 400ms */
+	--transition-time-slow: calc(var(--transition-time-unit) * 0.4);
+	/* 1s | 1000ms */
+	--transition-time-slowest: var(--transition-time-unit);
 
-  // MARK: Shadows
-  --shadow-small: 0 #{fn.em(2px)} #{fn.em(3px)} #{fn.em(-1px)};
-  --shadow-medium: 0 #{fn.em(3px)} #{fn.em(4px)} #{fn.em(-1px)};
-  --shadow-large: 0 #{fn.em(4px)} #{fn.em(5px)} 0;
+	// MARK: Shadows
+	--shadow-small: 0 #{fn.em(2px)} #{fn.em(3px)} #{fn.em(-1px)};
+	--shadow-medium: 0 #{fn.em(3px)} #{fn.em(4px)} #{fn.em(-1px)};
+	--shadow-large: 0 #{fn.em(4px)} #{fn.em(5px)} 0;
 
-  // MARK: Blur
-  --blur-small: blur(3px);
-  --blur-medium: blur(6px);
-  --blur-large: blur(12px);
+	// MARK: Blur
+	--blur-small: blur(3px);
+	--blur-medium: blur(6px);
+	--blur-large: blur(12px);
 
-  // MARK: Color adjustment
-  /* Color lightness multiplier. + for FG - for BG */
-  --adjust-color: 0.125;
-  /* Color lightness multiplier when hovered */
-  --adjust-hover: 0.1;
-  /* Color lightness multiplier when active (clicked) */
-  --adjust-active: 0.05;
+	// MARK: Color adjustment
+	/* Color lightness multiplier. + for FG - for BG */
+	--adjust-color: 0.125;
+	/* Color lightness multiplier when hovered */
+	--adjust-hover: 0.1;
+	/* Color lightness multiplier when active (clicked) */
+	--adjust-active: 0.05;
 
-  // MARK: Opacity
-  --opacity-disabled: 0.66;
+	// MARK: Opacity
+	--opacity-disabled: 0.66;
 
-  /* Cursors */
-  --cursor-default: default;
-  --cursor-pointer: pointer;
-  --cursor-grab: grab;
-  --cursor-grabbing: grabbing;
-  --cursor-text: text;
-  --cursor-disabled: var(--cursor-default);
-  --cursor-resize-vertical: ns-resize;
-  --cursor-resize-horizontal: ew-resize;
-  --cursor-resize-diagonal: nwse-resize;
-  --cursor-resize-diagonal-r: nesw-resize;
+	/* Cursors */
+	--cursor-default: default;
+	--cursor-pointer: pointer;
+	--cursor-grab: grab;
+	--cursor-grabbing: grabbing;
+	--cursor-text: text;
+	--cursor-disabled: var(--cursor-default);
+	--cursor-resize-vertical: ns-resize;
+	--cursor-resize-horizontal: ew-resize;
+	--cursor-resize-diagonal: nwse-resize;
+	--cursor-resize-diagonal-r: nesw-resize;
 
-  /* Other */
-  --pi: 3.1416;
+	/* Other */
+	--pi: 3.1416;
 }

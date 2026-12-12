@@ -1,49 +1,49 @@
 @use "@styles/functions" as fn;
 
 .input {
-  --input-background-color: var(--background-color);
-  --input-color: var(--text-color);
-  --input-placeholder-color: #{fn.oklch-from(input-color, $a: 0.33)};
-  --input-border-color: var(--border-color);
-  --input-border-color-focus: var(--primary-color);
-  --input-border-radius: var(--border-radius-2);
+	--input-background-color: var(--background-color);
+	--input-color: var(--text-color);
+	--input-placeholder-color: #{fn.oklch-from(input-color, $a: 0.33)};
+	--input-border-color: var(--border-color);
+	--input-border-color-focus: var(--primary-color);
+	--input-border-radius: var(--border-radius-2);
 
-  cursor: var(--cursor-text);
-  box-sizing: border-box; // Respect padding
-  caret-color: var(--secondary-color);
-  width: var(--base-input-width);
-  height: var(--base-height);
-  padding: var(--space-m);
-  background-color: var(--input-background-color);
-  color: var(--input-color);
-  outline: var(--border-width-1) solid #{fn.oklch-from(input-border-color, $l: 0.05)};
-  border-radius: var(--input-border-radius);
-  transition-property: color, outline-color;
-  transition-duration: var(--transition-time-fast);
-  transition-timing-function: ease-out;
+	cursor: var(--cursor-text);
+	box-sizing: border-box; // Respect padding
+	caret-color: var(--secondary-color);
+	width: var(--base-input-width);
+	height: var(--base-height);
+	padding: var(--space-m);
+	background-color: var(--input-background-color);
+	color: var(--input-color);
+	outline: var(--border-width-1) solid #{fn.oklch-from(input-border-color, $l: 0.05)};
+	border-radius: var(--input-border-radius);
+	transition-property: color, outline-color;
+	transition-duration: var(--transition-time-fast);
+	transition-timing-function: ease-out;
 
-  &:hover:not(.disabled) {
-    outline-color: fn.oklch-from(input-border-color-focus, $a: 0.75);
-  }
+	&:hover:not(.disabled) {
+		outline-color: fn.oklch-from(input-border-color-focus, $a: 0.75);
+	}
 
-  &:focus-within:not(.disabled) {
-    outline-color: fn.oklch-from(input-border-color-focus, $l: var(--adjust-active));
-  }
+	&:focus-within:not(.disabled) {
+		outline-color: fn.oklch-from(input-border-color-focus, $l: var(--adjust-active));
+	}
 
-  &::placeholder {
-    color: var(--input-placeholder-color);
-    transition: color var(--transition-time-medium) ease-out;
-  }
+	&::placeholder {
+		color: var(--input-placeholder-color);
+		transition: color var(--transition-time-medium) ease-out;
+	}
 
-  &.disabled {
-    --disabled-color: color-mix(var(--color-bad) 50%, var(--input-background-color));
-    --input-color: #{fn.fg(var(--disabled-color))};
-    --input-placeholder-color: var(--disabled-color);
-    --input-border-color: var(--disabled-color);
-    cursor: var(--cursor-disabled);
-  }
+	&.disabled {
+		--disabled-color: color-mix(var(--color-bad) 50%, var(--input-background-color));
+		--input-color: #{fn.fg(var(--disabled-color))};
+		--input-placeholder-color: var(--disabled-color);
+		--input-border-color: var(--disabled-color);
+		cursor: var(--cursor-disabled);
+	}
 
-  &.monospace {
-    font-family: var(--font-family-mono);
-  }
+	&.monospace {
+		font-family: var(--font-family-mono);
+	}
 }

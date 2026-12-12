@@ -1,144 +1,144 @@
 @use "@styles/functions" as fn;
 
 .dropdown {
-  --chevron-translate: 37.5%;
+	--chevron-translate: 37.5%;
 
-  display: flex;
-  gap: var(--space-m);
+	display: flex;
+	gap: var(--space-m);
 
-  &-handler {
-    flex: 1;
-  }
+	&-handler {
+		flex: 1;
+	}
 
-  &-text {
-    border-right: var(--border-width-2) solid var(--border-color-dark);
-  }
+	&-text {
+		border-right: var(--border-width-2) solid var(--border-color-dark);
+	}
 
-  &-chevrons {
-    display: grid;
+	&-chevrons {
+		display: grid;
 
-    * {
-      grid-area: 1 / 1;
-    }
-  }
+		* {
+			grid-area: 1 / 1;
+		}
+	}
 
-  &-chevron {
-    --chevron-scale: 0.8;
-    transition: transform var(--transition-time-medium);
+	&-chevron {
+		--chevron-scale: 0.8;
+		transition: transform var(--transition-time-medium);
 
-    &.up {
-      transform: scale(var(--chevron-scale)) translateY(calc(-1 * var(--chevron-translate)));
-    }
+		&.up {
+			transform: scale(var(--chevron-scale)) translateY(calc(-1 * var(--chevron-translate)));
+		}
 
-    &.down {
-      transform: scale(var(--chevron-scale)) translateY(var(--chevron-translate));
-    }
-  }
+		&.down {
+			transform: scale(var(--chevron-scale)) translateY(var(--chevron-translate));
+		}
+	}
 
-  &-open {
-    --chevron-translate: -37.5%;
-  }
+	&-open {
+		--chevron-translate: -37.5%;
+	}
 
-  // Hide everything except icon. EVERYTHING!
-  &.icon-only {
-    .dropdown {
-      &-handler {
-        flex: 0;
-      }
+	// Hide everything except icon. EVERYTHING!
+	&.icon-only {
+		.dropdown {
+			&-handler {
+				flex: 0;
+			}
 
-      &-text,
-      &-chevron {
-        display: none;
-      }
-    }
-  }
+			&-text,
+			&-chevron {
+				display: none;
+			}
+		}
+	}
 }
 
 .dropdown-menu {
-  --indent: var(--space-sm);
-  --border-width: var(--border-width-2);
-  --menu-bg: color-mix(var(--bg-color), var(--background-color) 85%);
+	--indent: var(--space-sm);
+	--border-width: var(--border-width-2);
+	--menu-bg: color-mix(var(--bg-color), var(--background-color) 85%);
 
-  display: flex;
-  flex-direction: column;
-  background-color: fn.oklch-from(menu-bg, $a: 0.9);
-  border: var(--border-width) solid var(--bg-color);
-  border-radius: var(--border-radius-3);
-  backdrop-filter: var(--blur-large);
+	display: flex;
+	flex-direction: column;
+	background-color: fn.oklch-from(menu-bg, $a: 0.9);
+	border: var(--border-width) solid var(--bg-color);
+	border-radius: var(--border-radius-3);
+	backdrop-filter: var(--blur-large);
 
-  &-wrapper {
-    box-shadow: var(--shadow-medium) var(--shadow-color);
+	&-wrapper {
+		box-shadow: var(--shadow-medium) var(--shadow-color);
 
-    &[data-transition="open"] {
-      .dropdown-menu-entry {
-        opacity: 1;
-        transform: none;
-      }
-    }
+		&[data-transition="open"] {
+			.dropdown-menu-entry {
+				opacity: 1;
+				transform: none;
+			}
+		}
 
-    &[data-position="top"] .dropdown-menu {
-      flex-direction: column-reverse;
+		&[data-position="top"] .dropdown-menu {
+			flex-direction: column-reverse;
 
-      &-input {
-        border-bottom: none;
-        border-top: var(--border-width) solid var(--bg-color);
-      }
-    }
-  }
+			&-input {
+				border-bottom: none;
+				border-top: var(--border-width) solid var(--bg-color);
+			}
+		}
+	}
 
-  /* biome-ignore lint/style/noDescendingSpecificity: <Dropdown position overrides border> */
-  &-input {
-    padding: var(--space-sm);
-    background: fn.oklch-from(bg-color, $a: 0.33);
-    border-bottom: var(--border-width) solid var(--bg-color);
+	/* biome-ignore lint/style/noDescendingSpecificity: <Dropdown position overrides border> */
+	&-input {
+		padding: var(--space-sm);
+		background: fn.oklch-from(bg-color, $a: 0.33);
+		border-bottom: var(--border-width) solid var(--bg-color);
 
-    .input {
-      outline: none;
-      background-color: transparent;
-      transition-property: background-color;
+		.input {
+			outline: none;
+			background-color: transparent;
+			transition-property: background-color;
 
-      &:hover {
-        background-color: fn.oklch-from(input-background-color, $a: 0.5);
-      }
+			&:hover {
+				background-color: fn.oklch-from(input-background-color, $a: 0.5);
+			}
 
-      &:focus {
-        background-color: var(--input-background-color);
-      }
-    }
-  }
+			&:focus {
+				background-color: var(--input-background-color);
+			}
+		}
+	}
 
-  &-entries {
-    padding: var(--indent);
-  }
+	&-entries {
+		padding: var(--indent);
+	}
 
-  &-entry {
-    --appear-delay: calc(30ms * var(--index));
+	&-entry {
+		--appear-delay: calc(30ms * var(--index));
 
-    cursor: var(--cursor-pointer);
-    user-select: none;
-    opacity: 0;
-    padding: var(--space-xs) var(--space-m);
-    border-radius: var(--border-radius-2);
-    transform: translateX(calc(-1 * var(--space-m)));
-    transition-delay: var(--appear-delay), var(--appear-delay), 0s;
-    transition-duration: var(--transition-time-medium);
-    transition-property: transform, opacity, background-color;
+		cursor: var(--cursor-pointer);
+		user-select: none;
+		opacity: 0;
+		padding: var(--space-xs) var(--space-m);
+		border-radius: var(--border-radius-2);
+		transform: translateX(calc(-1 * var(--space-m)));
+		transition-delay: var(--appear-delay), var(--appear-delay), 0s;
+		transition-duration: var(--transition-time-medium);
+		transition-property: transform, opacity, background-color;
 
-    &:hover {
-      background-color: fn.oklch-from(bg-color, $a: 0.25);
-      transition-duration: 0s;
-    }
+		&:hover {
+			background-color: fn.oklch-from(bg-color, $a: 0.25);
+			transition-duration: 0s;
+		}
 
-    &.highlighted {
-      background-color: fn.oklch-from(bg-color, $a: 0.25);
-      transition: none;
-    }
+		&.highlighted {
+			background-color: fn.oklch-from(bg-color, $a: 0.25);
+			transition: none;
+		}
 
-    &.selected {
-      pointer-events: none;
-      opacity: 1;
-      background-color: fn.oklch-from(bg-color, $a: 0.5);
-      transform: none;
-    }
-  }
+		&.selected {
+			pointer-events: none;
+			opacity: 1;
+			background-color: fn.oklch-from(bg-color, $a: 0.5);
+			transform: none;
+		}
+	}
 }

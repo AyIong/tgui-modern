@@ -23,26 +23,26 @@ import type { LabeledControlsItemProps } from './types';
  * ```
  */
 export function LabeledControls(props: StackProps) {
-  const { children, ...rest } = props;
-  return (
-    <Stack className="labeledcontrols" {...rest}>
-      {children}
-    </Stack>
-  );
+	const { children, ...rest } = props;
+	return (
+		<Stack className="labeledcontrols" {...rest}>
+			{children}
+		</Stack>
+	);
 }
 
 export function LabeledControlsItem(props: LabeledControlsItemProps) {
-  const { label, children, ...rest } = props;
+	const { label, children, ...rest } = props;
 
-  return (
-    <Stack g={0} vertical className="labeledcontrols-item" {...rest}>
-      <Stack.Item />
-      <Stack.Item>{children}</Stack.Item>
-      <Stack.Item className={classes('labeledcontrols-item--label', colorClassName('label'))}>
-        {label}
-      </Stack.Item>
-    </Stack>
-  );
+	return (
+		<Stack g={0} vertical className="labeledcontrols-item" {...rest}>
+			<Stack.Item />
+			<Stack.Item>{children}</Stack.Item>
+			<Stack.Item className={classes('labeledcontrols-item--label', colorClassName('label'))}>
+				{label}
+			</Stack.Item>
+		</Stack>
+	);
 }
 
 LabeledControls.Item = LabeledControlsItem;

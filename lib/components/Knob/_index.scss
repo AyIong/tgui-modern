@@ -1,118 +1,118 @@
 @use "@styles/functions" as fn;
 
 @function scale($value) {
-  @return calc($value * var(--size));
+	@return calc($value * var(--size));
 }
 
 // NOTE: Math done by AI, may be some inaccuracies, but my math even worse...
 .knob {
-  --radius: 46;
-  --gap: 90;
-  --sweep: calc(360 - var(--gap));
-  --circumference: calc(2 * var(--radius) * var(--pi));
-  --cursor-size: #{scale(var(--border-width-1))};
-  --circle-indent: #{scale(var(--space-sm))};
-  --transition-duration: var(--transition-time-medium);
+	--radius: 46;
+	--gap: 90;
+	--sweep: calc(360 - var(--gap));
+	--circumference: calc(2 * var(--radius) * var(--pi));
+	--cursor-size: #{scale(var(--border-width-1))};
+	--circle-indent: #{scale(var(--space-sm))};
+	--transition-duration: var(--transition-time-medium);
 
-  cursor: var(--cursor-resize-horizontal);
-  aspect-ratio: 1;
-  display: grid;
+	cursor: var(--cursor-resize-horizontal);
+	aspect-ratio: 1;
+	display: grid;
 
-  * {
-    grid-area: 1 / 1;
-    align-items: center;
-    border-radius: var(--border-radius-c);
-  }
+	* {
+		grid-area: 1 / 1;
+		align-items: center;
+		border-radius: var(--border-radius-c);
+	}
 
-  &-circle {
-    aspect-ratio: 1;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    margin: var(--circle-indent);
-    padding: calc(var(--circle-indent) * 2 + var(--cursor-size));
-    background:
-      repeating-conic-gradient(
-        transparent 0deg,
-        fn.oklch-from(bg-color, $l: 0.15, $a: 0.15),
-        transparent 75deg 180deg
-      ),
-      repeating-radial-gradient(
-        oklch(0.235 0 0) 0px fn.rem(0.75px),
-        oklch(0.265 0 0) fn.rem(0.75px) fn.rem(1.5px)
-      );
-    border: scale(var(--border-width-1)) solid color-mix(oklch(0.3 0 0), var(--bg-color) 5%);
-    box-shadow:
-      var(--shadow-medium) var(--shadow-color),
-      inset 0 scale(fn.rem(0.75px)) scale(fn.rem(0.5px)) var(--shadow-color);
-    z-index: 1;
-  }
+	&-circle {
+		aspect-ratio: 1;
+		position: relative;
+		display: flex;
+		justify-content: center;
+		margin: var(--circle-indent);
+		padding: calc(var(--circle-indent) * 2 + var(--cursor-size));
+		background:
+			repeating-conic-gradient(
+				transparent 0deg,
+				fn.oklch-from(bg-color, $l: 0.15, $a: 0.15),
+				transparent 75deg 180deg
+			),
+			repeating-radial-gradient(
+				oklch(0.235 0 0) 0px fn.rem(0.75px),
+				oklch(0.265 0 0) fn.rem(0.75px) fn.rem(1.5px)
+			);
+		border: scale(var(--border-width-1)) solid color-mix(oklch(0.3 0 0), var(--bg-color) 5%);
+		box-shadow:
+			var(--shadow-medium) var(--shadow-color),
+			inset 0 scale(fn.rem(0.75px)) scale(fn.rem(0.5px)) var(--shadow-color);
+		z-index: 1;
+	}
 
-  &-cursor {
-    height: 50%;
-    width: var(--cursor-size);
-    background-color: fn.oklch-from(bg-color, $l: 0.1);
-    transform: translateY(var(--border-width-1));
+	&-cursor {
+		height: 50%;
+		width: var(--cursor-size);
+		background-color: fn.oklch-from(bg-color, $l: 0.1);
+		transform: translateY(var(--border-width-1));
 
-    &--wrapper {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      transform: rotate(calc((var(--scaled-value) * var(--sweep) - var(--sweep) / 2) * 1deg));
-      transition: transform var(--transition-duration);
-    }
-  }
+		&--wrapper {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			align-items: flex-start;
+			justify-content: center;
+			transform: rotate(calc((var(--scaled-value) * var(--sweep) - var(--sweep) / 2) * 1deg));
+			transition: transform var(--transition-duration);
+		}
+	}
 
-  &-ring {
-    transform: rotate(calc((90 + var(--gap) / 2) * 1deg));
-    z-index: 0;
+	&-ring {
+		transform: rotate(calc((90 + var(--gap) / 2) * 1deg));
+		z-index: 0;
 
-    circle {
-      cx: 50;
-      cy: 50;
-      r: var(--radius);
-      fill: transparent;
-      stroke-linecap: round;
-      stroke-width: var(--border-width-5);
-      stroke-dasharray: var(--circumference);
-    }
+		circle {
+			cx: 50;
+			cy: 50;
+			r: var(--radius);
+			fill: transparent;
+			stroke-linecap: round;
+			stroke-width: var(--border-width-5);
+			stroke-dasharray: var(--circumference);
+		}
 
-    &--fill {
-      stroke: var(--bg-color);
-      stroke-dashoffset: calc(
-        var(--circumference) - var(--scaled-value) * var(--circumference) * var(--sweep) / 360
-      );
-      transition: stroke-dashoffset calc(var(--transition-duration) * 2);
-    }
+		&--fill {
+			stroke: var(--bg-color);
+			stroke-dashoffset: calc(
+				var(--circumference) - var(--scaled-value) * var(--circumference) * var(--sweep) / 360
+			);
+			transition: stroke-dashoffset calc(var(--transition-duration) * 2);
+		}
 
-    &--placeholder {
-      stroke: fn.oklch-from(bg-color, $a: 0.33);
-      stroke-dashoffset: calc(var(--circumference) * var(--gap) / 360);
-    }
-  }
+		&--placeholder {
+			stroke: fn.oklch-from(bg-color, $a: 0.33);
+			stroke-dashoffset: calc(var(--circumference) * var(--gap) / 360);
+		}
+	}
 
-  &.bipolar {
-    --positive-len: calc(
-      max(0, var(--scaled-value) - 0.5) * var(--sweep) * var(--circumference) / 360
-    );
-    --negative-len: calc(
-      max(0, 0.5 - var(--scaled-value)) * var(--sweep) * var(--circumference) / 360
-    );
+	&.bipolar {
+		--positive-len: calc(
+			max(0, var(--scaled-value) - 0.5) * var(--sweep) * var(--circumference) / 360
+		);
+		--negative-len: calc(
+			max(0, 0.5 - var(--scaled-value)) * var(--sweep) * var(--circumference) / 360
+		);
 
-    .knob-ring--fill {
-      stroke-dashoffset: 0;
-      stroke-dasharray:
-        var(--positive-len),
-        calc(var(--circumference) - var(--positive-len) - var(--negative-len)),
-        var(--negative-len);
-      transform: rotate(calc((180 - var(--gap) / 2) * 1deg));
-      transform-origin: center;
-    }
-  }
+		.knob-ring--fill {
+			stroke-dashoffset: 0;
+			stroke-dasharray:
+				var(--positive-len),
+				calc(var(--circumference) - var(--positive-len) - var(--negative-len)),
+				var(--negative-len);
+			transform: rotate(calc((180 - var(--gap) / 2) * 1deg));
+			transform-origin: center;
+		}
+	}
 
-  &.dragging {
-    --transition-duration: 0s;
-  }
+	&.dragging {
+		--transition-duration: 0s;
+	}
 }

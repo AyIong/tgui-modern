@@ -1,77 +1,77 @@
 @use "@styles/functions" as fn;
 
 .menubar {
-  display: flex;
-  gap: var(--space-s);
+	display: flex;
+	gap: var(--space-s);
 
-  &-item {
-    --indent-x: var(--space-m);
+	&-item {
+		--indent-x: var(--space-m);
 
-    cursor: var(--cursor-pointer);
-    user-select: none;
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: var(--indent-x);
-    padding: var(--space-s) var(--indent-x);
-    color: var(--text-color-translucent-light);
-    border-radius: var(--border-radius-2);
+		cursor: var(--cursor-pointer);
+		user-select: none;
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: var(--indent-x);
+		padding: var(--space-s) var(--indent-x);
+		color: var(--text-color-translucent-light);
+		border-radius: var(--border-radius-2);
 
-    &:hover,
-    &.selected {
-      background-color: var(--subtle-color);
-      color: var(--text-color);
-    }
+		&:hover,
+		&.selected {
+			background-color: var(--subtle-color);
+			color: var(--text-color);
+		}
 
-    &.disabled {
-      opacity: var(--opacity-disabled);
-      color: var(--text-color-translucent);
-    }
+		&.disabled {
+			opacity: var(--opacity-disabled);
+			color: var(--text-color-translucent);
+		}
 
-    &:not(.checked):not(.nested) > .icon {
-      color: transparent;
-    }
-  }
+		&:not(.checked):not(.nested) > .icon {
+			color: transparent;
+		}
+	}
 
-  &-dropdown {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-m);
+	&-dropdown {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-m);
 
-    &:not(.nested) {
-      padding: var(--space-s) var(--space-m);
-    }
+		&:not(.nested) {
+			padding: var(--space-s) var(--space-m);
+		}
 
-    &-display {
-      flex: 1;
-    }
+		&-display {
+			flex: 1;
+		}
 
-    &-content {
-      --padding: var(--space-m);
-      --border-width: var(--border-width-1);
+		&-content {
+			--padding: var(--space-m);
+			--border-width: var(--border-width-1);
 
-      text-wrap: balance;
-      margin: var(--space-s) 0;
-      padding: var(--padding);
-      background-color: fn.oklch-from(background-color, $a: 0.85);
-      border: var(--border-width) solid var(--border-color);
-      border-radius: var(--border-radius-2);
-      box-shadow: var(--shadow-medium) var(--shadow-color);
-      backdrop-filter: var(--blur-medium);
+			text-wrap: balance;
+			margin: var(--space-s) 0;
+			padding: var(--padding);
+			background-color: fn.oklch-from(background-color, $a: 0.85);
+			border: var(--border-width) solid var(--border-color);
+			border-radius: var(--border-radius-2);
+			box-shadow: var(--shadow-medium) var(--shadow-color);
+			backdrop-filter: var(--blur-medium);
 
-      &.nested:not([data-placement="bottom-start"]) {
-        margin-top: calc(-1 * var(--padding) - var(--border-width));
+			&.nested:not([data-placement="bottom-start"]) {
+				margin-top: calc(-1 * var(--padding) - var(--border-width));
 
-        &[data-placement="right-start"] {
-          margin-left: var(--padding);
-        }
-      }
-    }
+				&[data-placement="right-start"] {
+					margin-left: var(--padding);
+				}
+			}
+		}
 
-    &.nested {
-      cursor: var(--cursor-default);
-      display: flex;
-      padding-right: var(--space-m);
-    }
-  }
+		&.nested {
+			cursor: var(--cursor-default);
+			display: flex;
+			padding-right: var(--space-m);
+		}
+	}
 }

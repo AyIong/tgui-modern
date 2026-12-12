@@ -1,83 +1,83 @@
 @use "@styles/functions" as fn;
 
 @property --confirm-progress {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 0%;
+	syntax: "<percentage>";
+	inherits: true;
+	initial-value: 0%;
 }
 
 @keyframes confirm-progress {
-  to {
-    --confirm-progress: 100%;
-  }
+	to {
+		--confirm-progress: 100%;
+	}
 }
 
 @keyframes confirmed {
-  0%,
-  50% {
-    background-color: var(--color-good);
-  }
-  25% {
-    background-color: fn.fg(var(--color-good));
-  }
+	0%,
+	50% {
+		background-color: var(--color-good);
+	}
+	25% {
+		background-color: fn.fg(var(--color-good));
+	}
 }
 
 @keyframes confirm-canceled {
-  0%,
-  25% {
-    background-color: var(--color-bad);
-  }
-  25%,
-  100% {
-    background-color: transparent;
-  }
+	0%,
+	25% {
+		background-color: var(--color-bad);
+	}
+	25%,
+	100% {
+		background-color: transparent;
+	}
 }
 
 .button-confirm {
-  overflow: hidden;
-  position: relative;
-  display: inline-grid;
+	overflow: hidden;
+	position: relative;
+	display: inline-grid;
 
-  &-content {
-    opacity: 0;
-    grid-area: 1 / 1;
-    display: inline-flex;
-    align-items: center;
-    transform: translateY(50%);
-    transition: transform var(--transition-time-medium), opacity var(--transition-time-medium);
-    z-index: 1;
+	&-content {
+		opacity: 0;
+		grid-area: 1 / 1;
+		display: inline-flex;
+		align-items: center;
+		transform: translateY(50%);
+		transition: transform var(--transition-time-medium), opacity var(--transition-time-medium);
+		z-index: 1;
 
-    &.visible {
-      opacity: 1;
-      transform: translateY(0%);
-      transition-delay: var(--transition-time-fast);
-    }
-  }
+		&.visible {
+			opacity: 1;
+			transform: translateY(0%);
+			transition-delay: var(--transition-time-fast);
+		}
+	}
 
-  &--fill {
-    pointer-events: none;
-    position: absolute;
-    inset: 0;
-    width: var(--confirm-progress);
-    background-color: var(--color-good);
-    z-index: 0;
+	&--fill {
+		pointer-events: none;
+		position: absolute;
+		inset: 0;
+		width: var(--confirm-progress);
+		background-color: var(--color-good);
+		z-index: 0;
 
-    &.holding {
-      animation: var(--confirm-delay) ease-in 1 confirm-progress;
-    }
+		&.holding {
+			animation: var(--confirm-delay) ease-in 1 confirm-progress;
+		}
 
-    &.confirmed {
-      width: 100%;
-      animation: 1s 1 forwards confirmed;
-    }
+		&.confirmed {
+			width: 100%;
+			animation: 1s 1 forwards confirmed;
+		}
 
-    &.canceled {
-      width: 100%;
-      animation: 1s ease-in-out 1 confirm-canceled;
-    }
-  }
+		&.canceled {
+			width: 100%;
+			animation: 1s ease-in-out 1 confirm-canceled;
+		}
+	}
 
-  &.confirmed {
-    --bg-color: var(--color-good);
-  }
+	&.confirmed {
+		--bg-color: var(--color-good);
+	}
 }

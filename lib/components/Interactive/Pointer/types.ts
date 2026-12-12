@@ -1,7 +1,7 @@
 export type PointerProps = {
-  left: number;
-  color: string;
+	left: number;
+	color: string;
 } & Partial<{
-  className?: string;
-  top?: number;
+	className?: string;
+	top?: number;
 }>;

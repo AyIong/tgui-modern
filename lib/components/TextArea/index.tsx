@@ -12,70 +12,70 @@ import type { TextAreaProps } from './types';
  * than one row.
  */
 export function TextArea(props: TextAreaProps) {
-  const {
-    autoFocus,
-    autoSelect,
-    className,
-    disabled,
-    dontUseTabForIndent,
-    expensive,
-    fluid,
-    maxLength,
-    monospace,
-    onBlur,
-    onChange,
-    onEnter,
-    onEscape,
-    onKeyDown,
-    placeholder,
-    ref,
-    selfClear,
-    spellcheck = false,
-    userMarkup,
-    value,
-    ...rest
-  } = props;
+	const {
+		autoFocus,
+		autoSelect,
+		className,
+		disabled,
+		dontUseTabForIndent,
+		expensive,
+		fluid,
+		maxLength,
+		monospace,
+		onBlur,
+		onChange,
+		onEnter,
+		onEscape,
+		onKeyDown,
+		placeholder,
+		ref,
+		selfClear,
+		spellcheck = false,
+		userMarkup,
+		value,
+		...rest
+	} = props;
 
-  const ourRef = useRef<HTMLTextAreaElement>(null);
-  const textareaRef = (ref || ourRef) as RefObject<HTMLTextAreaElement>;
+	const ourRef = useRef<HTMLTextAreaElement>(null);
+	const textareaRef = (ref || ourRef) as RefObject<HTMLTextAreaElement>;
 
-  useAutofocus(textareaRef, { autoFocus, autoSelect });
-  const { innerValue, ...interactions } = useInput<HTMLTextAreaElement, string>(textareaRef, {
-    userMarkup,
-    dontUseTabForIndent,
-    disabled,
-    expensive,
-    selfClear,
-    value,
-    onBlur,
-    onChange,
-    onKeyDown,
-    onEnter,
-    onEscape,
-  });
+	useAutofocus(textareaRef, { autoFocus, autoSelect });
+	const { innerValue, ...interactions } = useInput<HTMLTextAreaElement, string>(textareaRef, {
+		userMarkup,
+		dontUseTabForIndent,
+		disabled,
+		expensive,
+		selfClear,
+		value,
+		onBlur,
+		onChange,
+		onKeyDown,
+		onEnter,
+		onEscape,
+	});
 
-  const boxProps = computeBoxProps(rest);
-  const classNames = classes(
-    'input',
-    'input-textarea',
-    fluid && 'fluid',
-    monospace && 'monospace',
-    disabled && 'disabled',
-    computeBoxClassName<HTMLTextAreaElement>(rest),
-    className,
-  );
+	const boxProps = computeBoxProps(rest);
+	const classNames = classes(
+		'input',
+		'input-textarea',
+		fluid && 'fluid',
+		monospace && 'monospace',
+		disabled && 'disabled',
+		computeBoxClassName<HTMLTextAreaElement>(rest),
+		className,
+	);
 
-  return (
-    <textarea
-      {...boxProps}
-      autoComplete="off"
-      className={classNames}
-      maxLength={maxLength}
-      placeholder={placeholder}
-      ref={textareaRef}
-      spellCheck={spellcheck}
-      value={innerValue}
-      {...interactions}
-    />
-  );
+	return (
+		<textarea
+			{...boxProps}
+			autoComplete="off"
+			className={classNames}
+			maxLength={maxLength}
+			placeholder={placeholder}
+			ref={textareaRef}
+			spellCheck={spellcheck}
+			value={innerValue}
+			{...interactions}
+		/>
+	);
 }

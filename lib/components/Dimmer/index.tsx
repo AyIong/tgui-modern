@@ -10,11 +10,11 @@ import type { BoxProps } from '../Box/types';
  * Content is automatically centered inside the dimmer.
  */
 export function Dimmer(props: BoxProps) {
-  const { className, children, ...rest } = props;
+	const { className, children, ...rest } = props;
 
-  return (
-    <Box className={classes('dimmer', className)} {...rest}>
-      {children}
-    </Box>
-  );
+	return (
+		<Box className={classes('dimmer', className)} {...rest}>
+			{children}
+		</Box>
+	);
 }

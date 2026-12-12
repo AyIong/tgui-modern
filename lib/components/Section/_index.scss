@@ -1,132 +1,132 @@
 @use "@styles/functions" as fn;
 
 .section {
-  --section-padding: var(--space-m);
-  --section-title-color: var(--text-color);
-  --section-title-border-color: var(--primary-color);
+	--section-padding: var(--space-m);
+	--section-title-color: var(--text-color);
+	--section-title-border-color: var(--primary-color);
 
-  overflow: hidden;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  background-color: var(--section-background);
+	overflow: hidden;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	flex-shrink: 0;
+	background-color: var(--section-background);
 
-  &-border {
-    border: var(--border-width-1) solid var(--section-border-color);
-    border-top-color: fn.oklch-from(section-border-color, $l: 0.05);
-    border-bottom-color: fn.oklch-from(section-border-color, $l: -0.025);
-    border-radius: var(--section-border-radius);
-    box-shadow: var(--shadow-small) var(--section-shadow-color);
-  }
+	&-border {
+		border: var(--border-width-1) solid var(--section-border-color);
+		border-top-color: fn.oklch-from(section-border-color, $l: 0.05);
+		border-bottom-color: fn.oklch-from(section-border-color, $l: -0.025);
+		border-radius: var(--section-border-radius);
+		box-shadow: var(--shadow-small) var(--section-shadow-color);
+	}
 
-  &.fill {
-    height: 100%;
-  }
+	&.fill {
+		height: 100%;
+	}
 
-  &-title {
-    display: flex;
-    align-items: center;
-    gap: var(--space-m);
-    padding: var(--space-m);
-    min-height: var(--base-height);
-    border-bottom: var(--border-width-2) solid var(--section-title-border-color);
+	&-title {
+		display: flex;
+		align-items: center;
+		gap: var(--space-m);
+		padding: var(--space-m);
+		min-height: var(--base-height);
+		border-bottom: var(--border-width-2) solid var(--section-title-border-color);
 
-    > .left-side {
-      flex: 1;
-      width: 0;
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      align-content: center;
-      font-weight: bold;
-      font-size: fn.rem(16px);
-      margin-left: var(--space-s);
-      color: var(--section-title-color);
-    }
+		> .left-side {
+			flex: 1;
+			width: 0;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			align-content: center;
+			font-weight: bold;
+			font-size: fn.rem(16px);
+			margin-left: var(--space-s);
+			color: var(--section-title-color);
+		}
 
-    > .right-side {
-      display: inline-flex;
-      gap: var(--space-m);
-      // Protect from affecting fontSize prop on it
-      font-size: 1rem;
-    }
-  }
+		> .right-side {
+			display: inline-flex;
+			gap: var(--space-m);
+			// Protect from affecting fontSize prop on it
+			font-size: 1rem;
+		}
+	}
 
-  &-content {
-    inset: 0;
-    padding: var(--section-padding);
+	&-content {
+		inset: 0;
+		padding: var(--section-padding);
 
-    &-wrapper {
-      --wrapper-br: var(--border-radius-3);
+		&-wrapper {
+			--wrapper-br: var(--border-radius-3);
 
-      flex: 1;
-      position: relative;
-    }
+			flex: 1;
+			position: relative;
+		}
 
-    &.fitted {
-      padding: 0;
-    }
+		&.fitted {
+			padding: 0;
+		}
 
-    &.no-top-padding {
-      padding-top: 0;
-    }
-  }
+		&.no-top-padding {
+			padding-top: 0;
+		}
+	}
 
-  &.scrollable {
-    flex-shrink: 1;
+	&.scrollable {
+		flex-shrink: 1;
 
-    > .section-content-wrapper > .section-content {
-      position: absolute;
-      padding: 0;
+		> .section-content-wrapper > .section-content {
+			position: absolute;
+			padding: 0;
 
-      // Force scrollbar to respect padding
-      // Prevents last element to be "sticked" to bottom
-      // When scrolled down
-      [data-overlayscrollbars-content] {
-        padding: var(--section-padding);
-      }
+			// Force scrollbar to respect padding
+			// Prevents last element to be "sticked" to bottom
+			// When scrolled down
+			[data-overlayscrollbars-content] {
+				padding: var(--section-padding);
+			}
 
-      > .os-scrollbar {
-        // Allow to change it only for section
-        --os-handle-bg: var(--section-scrollbar-color, var(--scrollbar-color));
-      }
-    }
-  }
+			> .os-scrollbar {
+				// Allow to change it only for section
+				--os-handle-bg: var(--section-scrollbar-color, var(--scrollbar-color));
+			}
+		}
+	}
 
-  // Nested sections
-  .section {
-    background-color: transparent;
-    border: none;
-    box-shadow: none;
-    // Compensate section-content padding
-    margin-inline: calc(-1 * var(--section-padding));
-    margin-bottom: calc(-1 * var(--section-padding));
+	// Nested sections
+	.section {
+		background-color: transparent;
+		border: none;
+		box-shadow: none;
+		// Compensate section-content padding
+		margin-inline: calc(-1 * var(--section-padding));
+		margin-bottom: calc(-1 * var(--section-padding));
 
-    .section-title > .left-side {
-      font-size: fn.rem(14px);
-    }
-  }
+		.section-title > .left-side {
+			font-size: fn.rem(14px);
+		}
+	}
 }
 
 // Reset styles if section styleable
 @mixin reset {
-  font-weight: unset;
-  font-size: unset;
-  background-color: unset;
-  color: unset;
-  border: unset;
-  border-radius: unset;
-  box-shadow: unset;
+	font-weight: unset;
+	font-size: unset;
+	background-color: unset;
+	color: unset;
+	border: unset;
+	border-radius: unset;
+	box-shadow: unset;
 }
 
 .styleable:not(.section .section) {
-  @include reset();
+	@include reset();
 
-  > .section-title,
-  > .section-title .left-side,
-  > .section-content-wrapper,
-  > .section-content-wrapper .section-content {
-    @include reset();
-  }
+	> .section-title,
+	> .section-title .left-side,
+	> .section-content-wrapper,
+	> .section-content-wrapper .section-content {
+		@include reset();
+	}
 }

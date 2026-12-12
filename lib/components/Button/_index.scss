@@ -1,117 +1,117 @@
 @use "@styles/functions" as fn;
 
 .button {
-  --bg-color-final: var(--bg-color);
-  --button-fg: contrast-color(#{fn.oklch-from(bg-color-final, $l: -0.1)});
-  --button-disabled-opacity: 0.5;
-  --button-border-radius: var(--border-radius-2);
-  --button-content-padding: var(--space-s);
+	--bg-color-final: var(--bg-color);
+	--button-fg: contrast-color(#{fn.oklch-from(bg-color-final, $l: -0.1)});
+	--button-disabled-opacity: 0.5;
+	--button-border-radius: var(--border-radius-2);
+	--button-content-padding: var(--space-s);
 
-  cursor: var(--cursor-pointer);
-  user-select: none;
-  position: relative;
-  box-sizing: border-box; // Include padding in size calculations
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  min-height: var(--base-height);
-  padding: var(--space-xs) var(--space-s);
-  border-radius: var(--button-border-radius);
-  transition-duration: var(--transition-time-fast);
-  transition-property: background-color, color, opacity;
-  transition-timing-function: ease-out;
+	cursor: var(--cursor-pointer);
+	user-select: none;
+	position: relative;
+	box-sizing: border-box; // Include padding in size calculations
+	display: inline-flex;
+	align-items: center;
+	white-space: nowrap;
+	min-height: var(--base-height);
+	padding: var(--space-xs) var(--space-s);
+	border-radius: var(--button-border-radius);
+	transition-duration: var(--transition-time-fast);
+	transition-property: background-color, color, opacity;
+	transition-timing-function: ease-out;
 
-  &-content {
-    flex: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    line-height: fn.em(14px);
-    margin: 0 var(--button-content-padding);
-    z-index: 1;
-  }
+	&-content {
+		flex: 1;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		line-height: fn.em(14px);
+		margin: 0 var(--button-content-padding);
+		z-index: 1;
+	}
 
-  // Make icon-only buttons simmetrical
-  .icon {
-    --fa-width: #{fn.em(14px)};
-    z-index: 1;
-  }
+	// Make icon-only buttons simmetrical
+	.icon {
+		--fa-width: #{fn.em(14px)};
+		z-index: 1;
+	}
 
-  // Reset icon width if we have content
-  // :not(:has(.button-content)) pretty heavy
-  &:has(.button-content) .icon {
-    --fa-width: var(--icon-width);
-  }
+	// Reset icon width if we have content
+	// :not(:has(.button-content)) pretty heavy
+	&:has(.button-content) .icon {
+		--fa-width: var(--icon-width);
+	}
 }
 
 // MARK: Variants: Filled
 .button.filled {
-  background-color: var(--bg-color-final);
-  color: var(--button-fg);
+	background-color: var(--bg-color-final);
+	color: var(--button-fg);
 
-  &:hover {
-    background-color: fn.oklch-from(bg-color-final, $l: var(--adjust-hover));
-  }
+	&:hover {
+		background-color: fn.oklch-from(bg-color-final, $l: var(--adjust-hover));
+	}
 
-  &:active {
-    background-color: fn.oklch-from(bg-color-final, $l: var(--adjust-active));
-    transition: none;
-  }
+	&:active {
+		background-color: fn.oklch-from(bg-color-final, $l: var(--adjust-active));
+		transition: none;
+	}
 }
 
 // MARK: Variants: Transparent
 .button.transparent {
-  --button-disabled-opacity: 0.75;
-  color: var(--fg-color);
+	--button-disabled-opacity: 0.75;
+	color: var(--fg-color);
 
-  &:hover {
-    background-color: fn.oklch-from(bg-color, $a: 0.33);
-    transition-duration: 0s;
-  }
+	&:hover {
+		background-color: fn.oklch-from(bg-color, $a: 0.33);
+		transition-duration: 0s;
+	}
 
-  &:active {
-    color: fn.oklch-from(fg-color, $l: 0.1);
-  }
+	&:active {
+		color: fn.oklch-from(fg-color, $l: 0.1);
+	}
 
-  &.disabled {
-    background-color: fn.oklch-from(color-bad, $a: 0.2, $c: 0.05);
-    color: fn.oklch-from(color-bad, $l: 0.125, $c: 0.033);
-  }
+	&.disabled {
+		background-color: fn.oklch-from(color-bad, $a: 0.2, $c: 0.05);
+		color: fn.oklch-from(color-bad, $l: 0.125, $c: 0.033);
+	}
 }
 
 // MARK: Variants: Outlined
 .button.outlined {
-  background-color: var(--background-color);
-  color: fn.oklch-from(fg-color, $a: 0.66);
-  outline: var(--border-width-1) solid var(--border-color);
-  transition-property: outline-color, background-color, color;
+	background-color: var(--background-color);
+	color: fn.oklch-from(fg-color, $a: 0.66);
+	outline: var(--border-width-1) solid var(--border-color);
+	transition-property: outline-color, background-color, color;
 
-  &:hover {
-    background-color: color-mix(var(--background-color) 85%, var(--bg-color-final));
-    color: var(--fg-color);
-    outline-color: fn.oklch-from(bg-color-final, $a: 0.66);
-  }
+	&:hover {
+		background-color: color-mix(var(--background-color) 85%, var(--bg-color-final));
+		color: var(--fg-color);
+		outline-color: fn.oklch-from(bg-color-final, $a: 0.66);
+	}
 
-  &:active {
-    background-color: var(--background-color);
-    transition: none;
-  }
+	&:active {
+		background-color: var(--background-color);
+		transition: none;
+	}
 }
 
 // MARK: States
 .button {
-  &.disabled {
-    // Allow downstreams to override disabled color
-    --bg-color-final: var(--bg-color-disabled, var(--bg-color));
+	&.disabled {
+		// Allow downstreams to override disabled color
+		--bg-color-final: var(--bg-color-disabled, var(--bg-color));
 
-    pointer-events: none;
-    opacity: var(--button-disabled-opacity);
-  }
+		pointer-events: none;
+		opacity: var(--button-disabled-opacity);
+	}
 
-  &.circular {
-    --button-border-radius: var(--border-radius-c);
+	&.circular {
+		--button-border-radius: var(--border-radius-c);
 
-    aspect-ratio: 1 / 1;
-    white-space: normal;
-    text-align: center;
-  }
+		aspect-ratio: 1 / 1;
+		white-space: normal;
+		text-align: center;
+	}
 }

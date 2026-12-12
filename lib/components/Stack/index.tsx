@@ -52,74 +52,74 @@ import type { StackDividerProps, StackItemProps, StackProps } from './types';
  * ```
  */
 export function Stack(props: StackProps) {
-  const { className, fill, vertical, reverse, inlineFlex, zebra, direction, ...rest } = props;
+	const { className, fill, vertical, reverse, inlineFlex, zebra, direction, ...rest } = props;
 
-  return (
-    <div
-      className={classes(
-        className,
-        'stack',
-        fill && 'fill',
-        vertical && 'vertical',
-        reverse && 'reverse',
-        inlineFlex && 'inline',
-        zebra && 'zebra',
-        computeBoxClassName(props),
-      )}
-      {...computeStackProps(rest)}
-    />
-  );
+	return (
+		<div
+			className={classes(
+				className,
+				'stack',
+				fill && 'fill',
+				vertical && 'vertical',
+				reverse && 'reverse',
+				inlineFlex && 'inline',
+				zebra && 'zebra',
+				computeBoxClassName(props),
+			)}
+			{...computeStackProps(rest)}
+		/>
+	);
 }
 
 function computeStackProps(props: StackProps) {
-  const { direction, wrap, align, justify, style, ...rest } = props;
-  return computeBoxProps({
-    style: {
-      alignItems: align,
-      flexDirection: direction,
-      flexWrap: wrap === true ? 'wrap' : wrap,
-      justifyContent: justify,
-      ...style,
-    },
-    ...rest,
-  });
+	const { direction, wrap, align, justify, style, ...rest } = props;
+	return computeBoxProps({
+		style: {
+			alignItems: align,
+			flexDirection: direction,
+			flexWrap: wrap === true ? 'wrap' : wrap,
+			justifyContent: justify,
+			...style,
+		},
+		...rest,
+	});
 }
 
 function computeStackItemProps(props: StackItemProps) {
-  const { style, grow, order, shrink, basis, align, ...rest } = props;
-  return computeBoxProps({
-    style: {
-      alignSelf: align,
-      flexBasis: basis,
-      flexGrow: grow !== undefined && Number(grow),
-      flexShrink: shrink !== undefined && Number(shrink),
-      order: order,
-      ...style,
-    },
-    ...rest,
-  });
+	const { style, grow, order, shrink, basis, align, ...rest } = props;
+	return computeBoxProps({
+		style: {
+			alignSelf: align,
+			flexBasis: basis,
+			flexGrow: grow !== undefined && Number(grow),
+			flexShrink: shrink !== undefined && Number(shrink),
+			order: order,
+			...style,
+		},
+		...rest,
+	});
 }
 
 function StackItem(props: StackItemProps) {
-  const { className, innerRef, ...rest } = props;
-  const ref = useRef<HTMLDivElement>(innerRef?.current || null);
-  return (
-    <div
-      ref={ref}
-      className={classes(className, 'stack-item', computeBoxClassName(rest))}
-      {...computeStackItemProps(rest)}
-    />
-  );
+	const { className, innerRef, ...rest } = props;
+	const ref = useRef<HTMLDivElement>(innerRef?.current || null);
+	return (
+		<div
+			ref={ref}
+			className={classes(className, 'stack-item', computeBoxClassName(rest))}
+			{...computeStackItemProps(rest)}
+		/>
+	);
 }
 Stack.Item = StackItem;
 
 function StackDivider(props: StackDividerProps) {
-  const { className, hidden, ...rest } = props;
-  return (
-    <div
-      className={classes('stack-divider', hidden && 'hidden', className, computeBoxClassName(rest))}
-      {...computeStackItemProps(rest)}
-    />
-  );
+	const { className, hidden, ...rest } = props;
+	return (
+		<div
+			className={classes('stack-divider', hidden && 'hidden', className, computeBoxClassName(rest))}
+			{...computeStackItemProps(rest)}
+		/>
+	);
 }
 Stack.Divider = StackDivider;

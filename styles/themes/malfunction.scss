@@ -4,24 +4,24 @@
  */
 
 .theme-malfunction:root {
-  // Base
-  --color-base: hsl(205, 42.5%, 20%);
-  --color-primary: hsl(0, 100%, 30%);
-  --border-color-primary: hsl(from var(--color-primary) h s l / 0.75);
-  --secondary-saturation: 55;
-  --secondary-lightness-adjustment: 3;
-  --base-gradient-spread: 6;
+	// Base
+	--color-base: hsl(205, 42.5%, 20%);
+	--color-primary: hsl(0, 100%, 30%);
+	--border-color-primary: hsl(from var(--color-primary) h s l / 0.75);
+	--secondary-saturation: 55;
+	--secondary-lightness-adjustment: 3;
+	--base-gradient-spread: 6;
 
-  // Components
-  --button-background-selected: hsl(205, 60%, 30%);
-  --button-background-caution: hsl(30, 70%, 40%);
-  --button-background-danger: hsl(62.5, 100%, 30%);
-  --notice-box-background: hsl(205, 55%, 22.5%);
-  --notice-box-color: var(--color-text-fixed-white);
-  --progress-bar-background: hsla(0, 0%, 0%, 0.5);
-  --tooltip-background-lightness: 25;
+	// Components
+	--button-background-selected: hsl(205, 60%, 30%);
+	--button-background-caution: hsl(30, 70%, 40%);
+	--button-background-danger: hsl(62.5, 100%, 30%);
+	--notice-box-background: hsl(205, 55%, 22.5%);
+	--notice-box-color: var(--color-text-fixed-white);
+	--progress-bar-background: hsla(0, 0%, 0%, 0.5);
+	--tooltip-background-lightness: 25;
 
-  .layout-content {
-    background-image: none;
-  }
+	.layout-content {
+		background-image: none;
+	}
 }

@@ -10,13 +10,13 @@ import type { BoxProps } from '../Box/types';
  * > Here's an example of a block quote.
  */
 export function BlockQuote(props: BoxProps) {
-  const { className, color, ...rest } = props;
+	const { className, color, ...rest } = props;
 
-  return (
-    <Box
-      as="blockquote"
-      className={classes('blockquote', className, colorClassName(color || 'label'))}
-      {...rest}
-    />
-  );
+	return (
+		<Box
+			as="blockquote"
+			className={classes('blockquote', className, colorClassName(color || 'label'))}
+			{...rest}
+		/>
+	);
 }

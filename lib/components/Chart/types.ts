@@ -2,21 +2,21 @@ import type { CssColors } from 'tgui-modern/common/constants';
 import type { BoxProps } from '../Box/types';
 
 export type ChartProps = Partial<{
-  // Make Chart container flexible and allow it to fill all available width
-  fluid: boolean;
+	// Make Chart container flexible and allow it to fill all available width
+	fluid: boolean;
 }> &
-  BoxProps;
+	BoxProps;
 
 export type ChartLineProps = {
-  data: number[][];
+	data: number[][];
 } & Partial<{
-  /** Chages component color palette */
-  color: CssColors;
-  rangeX: [number, number];
-  rangeY: [number, number];
-  strokeWidth: number;
+	/** Chages component color palette */
+	color: CssColors;
+	rangeX: [number, number];
+	rangeY: [number, number];
+	strokeWidth: number;
 }> &
-  BoxProps;
+	BoxProps;
 
 export type Point = number[];
 export type Range = [number, number];

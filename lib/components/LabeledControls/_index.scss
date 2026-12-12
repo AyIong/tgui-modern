@@ -1,10 +1,10 @@
 .labeledcontrols {
-  &-item {
-    justify-content: space-between;
+	&-item {
+		justify-content: space-between;
 
-    &--label {
-      align-self: center;
-      color: var(--fg-color);
-    }
-  }
+		&--label {
+			align-self: center;
+			color: var(--fg-color);
+		}
+	}
 }

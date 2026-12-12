@@ -19,79 +19,79 @@ const Q = 0.8333;
  * provided function, and animates it towards its target value.
  */
 export function AnimatedNumber(props: AnimatedNumberProps) {
-  const { format, initial, value } = props;
+	const { format, initial, value } = props;
 
-  const tickHandle = useRef<number | null>(null);
-  const lastTickTime = useRef<number | null>(null);
+	const tickHandle = useRef<number | null>(null);
+	const lastTickTime = useRef<number | null>(null);
 
-  const isSafe = initial !== undefined && isSafeNumber(initial);
-  const [currentValue, setCurrentValue] = useState(
-    isSafe ? initial : isSafeNumber(value) ? value : 0,
-  );
+	const isSafe = initial !== undefined && isSafeNumber(initial);
+	const [currentValue, setCurrentValue] = useState(
+		isSafe ? initial : isSafeNumber(value) ? value : 0,
+	);
 
-  const targetPrecision = useMemo((): number => {
-    if (!isSafeNumber(value)) return 0;
-    const fraction = String(value).split('.')[1];
-    const precision = fraction ? fraction.length : 0;
-    return clamp(precision, 0, 8);
-  }, [value]);
+	const targetPrecision = useMemo((): number => {
+		if (!isSafeNumber(value)) return 0;
+		const fraction = String(value).split('.')[1];
+		const precision = fraction ? fraction.length : 0;
+		return clamp(precision, 0, 8);
+	}, [value]);
 
-  /** Start ticking if value changes */
-  useEffect(() => {
-    if (currentValue !== value) {
-      startTicking();
-    }
-    return () => stopTicking();
-  }, [value]);
+	/** Start ticking if value changes */
+	useEffect(() => {
+		if (currentValue !== value) {
+			startTicking();
+		}
+		return () => stopTicking();
+	}, [value]);
 
-  const displayText = !isSafeNumber(value)
-    ? String(value)
-    : format
-      ? format(currentValue)
-      : toFixed(currentValue, targetPrecision);
+	const displayText = !isSafeNumber(value)
+		? String(value)
+		: format
+			? format(currentValue)
+			: toFixed(currentValue, targetPrecision);
 
-  function startTicking(): void {
-    if (tickHandle.current !== null) return;
-    lastTickTime.current = null;
-    tickHandle.current = requestAnimationFrame(tick);
-  }
+	function startTicking(): void {
+		if (tickHandle.current !== null) return;
+		lastTickTime.current = null;
+		tickHandle.current = requestAnimationFrame(tick);
+	}
 
-  function stopTicking(): void {
-    if (tickHandle.current === null) return;
-    cancelAnimationFrame(tickHandle.current);
-    tickHandle.current = null;
-    lastTickTime.current = null;
-  }
+	function stopTicking(): void {
+		if (tickHandle.current === null) return;
+		cancelAnimationFrame(tickHandle.current);
+		tickHandle.current = null;
+		lastTickTime.current = null;
+	}
 
-  function tick(timestamp: number): void {
-    tickHandle.current = null;
+	function tick(timestamp: number): void {
+		tickHandle.current = null;
 
-    if (!isSafeNumber(value)) {
-      stopTicking();
-      return;
-    }
+		if (!isSafeNumber(value)) {
+			stopTicking();
+			return;
+		}
 
-    const dt = lastTickTime.current === null ? SIXTY_HZ : timestamp - lastTickTime.current;
-    lastTickTime.current = timestamp;
+		const dt = lastTickTime.current === null ? SIXTY_HZ : timestamp - lastTickTime.current;
+		lastTickTime.current = timestamp;
 
-    const q = Q ** (dt / SIXTY_HZ);
-    let shouldContinue = true;
+		const q = Q ** (dt / SIXTY_HZ);
+		let shouldContinue = true;
 
-    setCurrentValue((prev) => {
-      const next = prev * q + value * (1 - q);
+		setCurrentValue((prev) => {
+			const next = prev * q + value * (1 - q);
 
-      if (Math.abs(value - next) < Math.max(EPSILON, EPSILON * value)) {
-        shouldContinue = false;
-        return value;
-      }
+			if (Math.abs(value - next) < Math.max(EPSILON, EPSILON * value)) {
+				shouldContinue = false;
+				return value;
+			}
 
-      return next;
-    });
+			return next;
+		});
 
-    if (shouldContinue) {
-      startTicking();
-    }
-  }
+		if (shouldContinue) {
+			startTicking();
+		}
+	}
 
-  return <span className="animated-number">{displayText}</span>;
+	return <span className="animated-number">{displayText}</span>;
 }

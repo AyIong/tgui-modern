@@ -17,17 +17,17 @@ import type { Fn } from './types';
  *
  */
 export const flow =
-  (...funcs: Array<Fn | Fn[]>) =>
-  (input: any, ...rest: any[]): any => {
-    let output = input;
+	(...funcs: Array<Fn | Fn[]>) =>
+	(input: any, ...rest: any[]): any => {
+		let output = input;
 
-    for (const func of funcs) {
-      // Recurse into the array of functions
-      if (Array.isArray(func)) {
-        output = flow(...func)(output, ...rest);
-      } else if (func) {
-        output = func(output, ...rest);
-      }
-    }
-    return output;
-  };
+		for (const func of funcs) {
+			// Recurse into the array of functions
+			if (Array.isArray(func)) {
+				output = flow(...func)(output, ...rest);
+			} else if (func) {
+				output = func(output, ...rest);
+			}
+		}
+		return output;
+	};

@@ -1,10 +1,10 @@
 import { type ReactElement, useEffect, useRef } from 'react';
 
 type Props = {
-  /** The excluded element that CAN be clicked */
-  children: ReactElement<HTMLElement>;
-  /** Callback that fires whenever the user clicks something else */
-  onOutsideClick: () => void;
+	/** The excluded element that CAN be clicked */
+	children: ReactElement<HTMLElement>;
+	/** Callback that fires whenever the user clicks something else */
+	onOutsideClick: () => void;
 };
 
 /**
@@ -31,30 +31,30 @@ type Props = {
  * ```
  */
 export function TrackOutsideClicks(props: Props) {
-  const { children, onOutsideClick } = props;
-  const ref = useRef<HTMLDivElement>(null);
+	const { children, onOutsideClick } = props;
+	const ref = useRef<HTMLDivElement>(null);
 
-  function handleOutsideClick(event: MouseEvent): void {
-    if (!(event.target instanceof Node)) {
-      return;
-    }
+	function handleOutsideClick(event: MouseEvent): void {
+		if (!(event.target instanceof Node)) {
+			return;
+		}
 
-    if (ref.current && !ref.current.contains(event.target)) {
-      onOutsideClick();
-    }
-  }
+		if (ref.current && !ref.current.contains(event.target)) {
+			onOutsideClick();
+		}
+	}
 
-  useEffect(() => {
-    document.addEventListener('click', handleOutsideClick);
+	useEffect(() => {
+		document.addEventListener('click', handleOutsideClick);
 
-    return () => {
-      document.removeEventListener('click', handleOutsideClick);
-    };
-  }, [onOutsideClick]);
+		return () => {
+			document.removeEventListener('click', handleOutsideClick);
+		};
+	}, [onOutsideClick]);
 
-  return (
-    <div ref={ref} style={{ userSelect: 'none' }}>
-      {children}
-    </div>
-  );
+	return (
+		<div ref={ref} style={{ userSelect: 'none' }}>
+			{children}
+		</div>
+	);
 }

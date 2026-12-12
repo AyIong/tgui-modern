@@ -1,79 +1,79 @@
 @use "../Section" as section;
 
 .tabs {
-  --tabs-gap: var(--space-sm);
-  --tab-padding: var(--space-m);
-  --indicator-size: var(--border-width-2);
+	--tabs-gap: var(--space-sm);
+	--tab-padding: var(--space-m);
+	--indicator-size: var(--border-width-2);
 
-  overflow: hidden;
-  position: relative;
-  display: grid;
-  background-color: var(--section-background);
+	overflow: hidden;
+	position: relative;
+	display: grid;
+	background-color: var(--section-background);
 
-  &-content {
-    display: flex;
-    flex-direction: var(--flex-direction);
-    gap: var(--tabs-gap);
-    padding: var(--tabs-padding);
-  }
+	&-content {
+		display: flex;
+		flex-direction: var(--flex-direction);
+		gap: var(--tabs-gap);
+		padding: var(--tabs-padding);
+	}
 
-  &.wrap .tabs-content {
-    flex-wrap: wrap;
-  }
+	&.wrap .tabs-content {
+		flex-wrap: wrap;
+	}
 
-  &.vertical.fill {
-    height: 100%;
-  }
+	&.vertical.fill {
+		height: 100%;
+	}
 
-  // Interoperability with sections
-  .section & {
-    background-color: transparent;
-    border: none;
-    border-radius: unset;
-    box-shadow: unset;
-  }
+	// Interoperability with sections
+	.section & {
+		background-color: transparent;
+		border: none;
+		border-radius: unset;
+		box-shadow: unset;
+	}
 
-  /**
-   * MARK: Orientation
-   * Everything that differs between orientations is defined here.
-   */
-  &:not(.vertical) {
-    --flex-direction: row;
-    --tabs-padding: var(--tabs-gap) var(--tabs-gap) 0;
-    // Tab
-    --tab-border-radius-tr: var(--border-radius-2);
-    --tab-border-radius-bl: 0;
-    --tab-border-radius-br: 0;
-    --indicator-hidden: 0, 100%;
-    --indicator-right: auto;
-    --indicator-bottom: 0;
-    --indicator-width: calc(100% - var(--space-l));
-    --indicator-height: var(--indicator-size);
-    --content-shift: 0, calc(-0.5 * var(--indicator-size));
-    // Category
-    --category-border-right: var(--border-width-1);
-    --category-border-bottom: 0;
-    --divider-width: var(--border-width-2);
-    --divider-height: calc(100% - var(--tabs-gap) * 2);
-  }
+	/**
+	 * MARK: Orientation
+	 * Everything that differs between orientations is defined here.
+	 */
+	&:not(.vertical) {
+		--flex-direction: row;
+		--tabs-padding: var(--tabs-gap) var(--tabs-gap) 0;
+		// Tab
+		--tab-border-radius-tr: var(--border-radius-2);
+		--tab-border-radius-bl: 0;
+		--tab-border-radius-br: 0;
+		--indicator-hidden: 0, 100%;
+		--indicator-right: auto;
+		--indicator-bottom: 0;
+		--indicator-width: calc(100% - var(--space-l));
+		--indicator-height: var(--indicator-size);
+		--content-shift: 0, calc(-0.5 * var(--indicator-size));
+		// Category
+		--category-border-right: var(--border-width-1);
+		--category-border-bottom: 0;
+		--divider-width: var(--border-width-2);
+		--divider-height: calc(100% - var(--tabs-gap) * 2);
+	}
 
-  &.vertical {
-    --flex-direction: column;
-    --tabs-padding: var(--tabs-gap) 0 var(--tabs-gap) var(--tabs-gap);
-    // Tab
-    --tab-border-radius-tr: 0;
-    --tab-border-radius-bl: 0;
-    --tab-border-radius-br: var(--border-radius-2);
-    --indicator-hidden: 100%, 0;
-    --indicator-right: 0;
-    --indicator-bottom: auto;
-    --indicator-width: var(--indicator-size);
-    --indicator-height: calc(100% - var(--space-s));
-    --content-shift: calc(-0.5 * var(--indicator-size)), 0;
-    // Category
-    --category-border-right: 0;
-    --category-border-bottom: var(--border-width-1);
-    --divider-width: calc(100% - var(--tabs-gap) * 2);
-    --divider-height: var(--border-width-2);
-  }
+	&.vertical {
+		--flex-direction: column;
+		--tabs-padding: var(--tabs-gap) 0 var(--tabs-gap) var(--tabs-gap);
+		// Tab
+		--tab-border-radius-tr: 0;
+		--tab-border-radius-bl: 0;
+		--tab-border-radius-br: var(--border-radius-2);
+		--indicator-hidden: 100%, 0;
+		--indicator-right: 0;
+		--indicator-bottom: auto;
+		--indicator-width: var(--indicator-size);
+		--indicator-height: calc(100% - var(--space-s));
+		--content-shift: calc(-0.5 * var(--indicator-size)), 0;
+		// Category
+		--category-border-right: 0;
+		--category-border-bottom: var(--border-width-1);
+		--divider-width: calc(100% - var(--tabs-gap) * 2);
+		--divider-height: var(--border-width-2);
+	}
 }

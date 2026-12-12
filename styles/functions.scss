@@ -2,56 +2,56 @@
 
 /* Type-casting: Get a unit-less numeric value */
 @function num($value) {
-  @if meta.type-of($value) != number {
-    @error "Could not convert `#{$value}` - must be `type-of number`";
-    @return null;
-  }
-  @if math.unit($value) == "%" {
-    @return math.div($value, 100%);
-  }
-  @return math.div($value, $value * 0 + 1);
+	@if meta.type-of($value) != number {
+		@error "Could not convert `#{$value}` - must be `type-of number`";
+		@return null;
+	}
+	@if math.unit($value) == "%" {
+		@return math.div($value, 100%);
+	}
+	@return math.div($value, $value * 0 + 1);
 }
 
 /* Darken color, to make it more readable if used as a background */
 @function bg($color) {
-  @return oklch(from $color calc(l - var(--adjust-color)) c h);
+	@return oklch(from $color calc(l - var(--adjust-color)) c h);
 }
 
 /* Lighten color, to make it more readable if used as a text */
 @function fg($color) {
-  @return oklch(from $color calc(l + var(--adjust-color)) c h);
+	@return oklch(from $color calc(l + var(--adjust-color)) c h);
 }
 
 /* Increases perceptual color lightness. */
 @function lighten($color, $amount) {
-  @return color.adjust($color, $lightness: $amount * 1%, $space: hsl);
+	@return color.adjust($color, $lightness: $amount * 1%, $space: hsl);
 }
 
 /* Decreases perceptual color lightness. */
 @function darken($color, $amount) {
-  @return color.adjust($color, $lightness: -$amount * 1%, $space: hsl);
+	@return color.adjust($color, $lightness: -$amount * 1%, $space: hsl);
 }
 
 /* Converts px to em. Relies on the font-size-unit variable. */
 @function em($px) {
-  $unitless: math.div($px, 1px);
-  @return calc($unitless / var(--font-size-unit) * 1em);
+	$unitless: math.div($px, 1px);
+	@return calc($unitless / var(--font-size-unit) * 1em);
 }
 
 /* Converts px to rem. Relies on the font-size-unit variable. */
 @function rem($px) {
-  $unitless: math.div($px, 1px);
-  @return calc($unitless / var(--font-size-unit) * 1rem);
+	$unitless: math.div($px, 1px);
+	@return calc($unitless / var(--font-size-unit) * 1rem);
 }
 
 /* Shortcut for relative colors, accept only css variables names */
 @function oklch-from($variable, $l: 0, $c: 0, $h: 0, $a: null) {
-  $l-part: if(sass($l == 0): l; else: calc(l + $l));
-  $c-part: if(sass($c == 0): c; else: calc(c + $c));
-  $h-part: if(sass($h == 0): h; else: calc(h + $h));
-  $a-part: if(not sass($a == null): "/ #{$a}");
+	$l-part: if(sass($l == 0): l; else: calc(l + $l));
+	$c-part: if(sass($c == 0): c; else: calc(c + $c));
+	$h-part: if(sass($h == 0): h; else: calc(h + $h));
+	$a-part: if(not sass($a == null): "/ #{$a}");
 
-  @return oklch(from var(--#{$variable}) #{$l-part} #{$c-part} #{$h-part} #{$a-part});
+	@return oklch(from var(--#{$variable}) #{$l-part} #{$c-part} #{$h-part} #{$a-part});
 }
 
 /**
@@ -61,5 +61,5 @@
  * By default, it uses bg-color, width little shift to darker tone
  */
 @function color-contrast($color: bg-color, $shift: -0.1) {
-  @return contrast-color(#{oklch-from($color, $l: $shift)});
+	@return contrast-color(#{oklch-from($color, $l: $shift)});
 }

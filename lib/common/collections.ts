@@ -1,5 +1,5 @@
 type Zip<T extends unknown[][]> = {
-  [K in keyof T]: T[K] extends (infer U)[] ? U : never;
+	[K in keyof T]: T[K] extends (infer U)[] ? U : never;
 }[];
 
 /**
@@ -8,7 +8,7 @@ type Zip<T extends unknown[][]> = {
  * the second elements of the given arrays, and so on.
  */
 export function zip<T extends unknown[][]>(...arr: T): Zip<T> {
-  return Array(Math.max(...arr.map((a) => a.length)))
-    .fill(undefined)
-    .map((_, i) => arr.map((a) => a[i])) as Zip<T>;
+	return Array(Math.max(...arr.map((a) => a.length)))
+		.fill(undefined)
+		.map((_, i) => arr.map((a) => a[i])) as Zip<T>;
 }

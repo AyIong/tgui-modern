@@ -8,25 +8,25 @@ $map-keys: colors.$color-map !default;
 
 // Foreground colors
 @each $color-name, $color-value in $map-keys {
-  .color-#{$color-name} {
-    /* biome-ignore lint/complexity/noImportantStyles: <Must override> */
-    color: fn.fg($color-value) !important;
-  }
+	.color-#{$color-name} {
+		/* biome-ignore lint/complexity/noImportantStyles: <Must override> */
+		color: fn.fg($color-value) !important;
+	}
 }
 
 // Background colors
 @each $color-name, $color-value in $map-keys {
-  .color-bg-#{$color-name} {
-    /* biome-ignore lint/complexity/noImportantStyles: <Must override> */
-    background-color: fn.bg($color-value) !important;
-  }
+	.color-bg-#{$color-name} {
+		/* biome-ignore lint/complexity/noImportantStyles: <Must override> */
+		background-color: fn.bg($color-value) !important;
+	}
 }
 
 // Same as previous but for both and CSS variables
 // "pal" means palette
 @each $color-name, $color-value in colors.$color-map {
-  .pal-#{$color-name} {
-    --fg-color: #{fn.fg($color-value)};
-    --bg-color: #{fn.bg($color-value)};
-  }
+	.pal-#{$color-name} {
+		--fg-color: #{fn.fg($color-value)};
+		--bg-color: #{fn.bg($color-value)};
+	}
 }

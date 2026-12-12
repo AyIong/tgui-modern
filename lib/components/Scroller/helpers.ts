@@ -8,5 +8,5 @@ export const PAGE_SCROLL_RATIO = 0.5;
 export const SCROLL_SWITCH_COOLDOWN = 400;
 
 export function getMaxScrollLeft(scrollable: HTMLElement) {
-  return scrollable.scrollWidth - scrollable.clientWidth;
+	return scrollable.scrollWidth - scrollable.clientWidth;
 }

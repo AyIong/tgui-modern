@@ -42,53 +42,53 @@ import type { ByondUiProps } from './types';
  * It supports a full set of `Box` properties for layout purposes.
  */
 export function ByondUi(props: ByondUiProps) {
-  const { params, phonehome, ...rest } = props;
+	const { params, phonehome, ...rest } = props;
 
-  const containerRef = useRef<HTMLDivElement>(null);
-  const byondUiElement = useRef(createByondUiElement(params?.id, phonehome));
+	const containerRef = useRef<HTMLDivElement>(null);
+	const byondUiElement = useRef(createByondUiElement(params?.id, phonehome));
 
-  function updateRender() {
-    const element = containerRef.current;
-    if (!element) return;
+	function updateRender() {
+		const element = containerRef.current;
+		if (!element) return;
 
-    const box = getBoundingBox(element);
-    byondUiElement.current.render({
-      parent: Byond.windowId,
-      ...params,
-      pos: `${box.pos[0]},${box.pos[1]}`,
-      size: `${box.size[0]}x${box.size[1]}`,
-    });
-  }
+		const box = getBoundingBox(element);
+		byondUiElement.current.render({
+			parent: Byond.windowId,
+			...params,
+			pos: `${box.pos[0]},${box.pos[1]}`,
+			size: `${box.size[0]}x${box.size[1]}`,
+		});
+	}
 
-  const handleResize = debounce(() => {
-    updateRender();
-  }, resizeInterval);
+	const handleResize = debounce(() => {
+		updateRender();
+	}, resizeInterval);
 
-  useEffect(() => {
-    window.addEventListener('resize', handleResize);
-    globalEvents.on('window-geometry-finished', handleResize);
+	useEffect(() => {
+		window.addEventListener('resize', handleResize);
+		globalEvents.on('window-geometry-finished', handleResize);
 
-    // This can cause a double winset, but prevents any weird cases like where
-    // this gets mounted after Window.
-    updateRender();
-    return () => {
-      window.removeEventListener('resize', handleResize);
-      globalEvents.off('window-geometry-finished', handleResize);
-      byondUiElement.current.unmount();
-    };
-  }, []);
+		// This can cause a double winset, but prevents any weird cases like where
+		// this gets mounted after Window.
+		updateRender();
+		return () => {
+			window.removeEventListener('resize', handleResize);
+			globalEvents.off('window-geometry-finished', handleResize);
+			byondUiElement.current.unmount();
+		};
+	}, []);
 
-  useLayoutEffect(() => {
-    window.addEventListener('beforeunload', unmountByondUiElements);
-    return () => {
-      window.removeEventListener('beforeunload', unmountByondUiElements);
-    };
-  }, []);
+	useLayoutEffect(() => {
+		window.addEventListener('beforeunload', unmountByondUiElements);
+		return () => {
+			window.removeEventListener('beforeunload', unmountByondUiElements);
+		};
+	}, []);
 
-  return (
-    <div ref={containerRef} {...computeBoxProps(rest)}>
-      {/* Filler */}
-      <div style={{ minHeight: '22px' }} />
-    </div>
-  );
+	return (
+		<div ref={containerRef} {...computeBoxProps(rest)}>
+			{/* Filler */}
+			<div style={{ minHeight: '22px' }} />
+		</div>
+	);
 }

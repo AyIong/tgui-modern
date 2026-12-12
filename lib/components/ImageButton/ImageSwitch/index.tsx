@@ -9,25 +9,25 @@ import type { FallbackProps, ImageButtonImagesProps } from './types';
  * Priority is: base64 -> imageSrc -> dmIcon -> asset -> question icon
  */
 export function ImageSwitch(props: ImageButtonImagesProps) {
-  const { base64, imageSrc, dmIcon, asset, fallbackIcon } = props;
+	const { base64, imageSrc, dmIcon, asset, fallbackIcon } = props;
 
-  const src = base64 ? `data:image/png;base64,${base64}` : imageSrc;
-  if (src) {
-    return <Image src={src} />;
-  }
+	const src = base64 ? `data:image/png;base64,${base64}` : imageSrc;
+	if (src) {
+		return <Image src={src} />;
+	}
 
-  if (dmIcon) {
-    return <DmIcon {...dmIcon} fallback={dmIcon.fallback || <Fallback animate icon="toolbox" />} />;
-  }
+	if (dmIcon) {
+		return <DmIcon {...dmIcon} fallback={dmIcon.fallback || <Fallback animate icon="toolbox" />} />;
+	}
 
-  if (asset) {
-    return <Image className={classes(asset)} />;
-  }
+	if (asset) {
+		return <Image className={classes(asset)} />;
+	}
 
-  return <Fallback icon={fallbackIcon || 'question'} />;
+	return <Fallback icon={fallbackIcon || 'question'} />;
 }
 
 function Fallback(props: FallbackProps) {
-  const { icon, animate } = props;
-  return <Icon className="imagebutton-fallback" name={icon} animation={animate && 'bounce'} />;
+	const { icon, animate } = props;
+	return <Icon className="imagebutton-fallback" name={icon} animation={animate && 'bounce'} />;
 }

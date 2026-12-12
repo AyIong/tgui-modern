@@ -6,30 +6,30 @@ import { VirtualList } from '.';
 type StoryProps = ComponentProps<typeof VirtualList>;
 
 export default {
-  component: VirtualList,
-  title: 'Components/VirtualList',
+	component: VirtualList,
+	title: 'Components/VirtualList',
 } satisfies Meta<StoryProps>;
 
 type Story = StoryObj<StoryProps>;
 
 export const Default: Story = {
-  render() {
-    return (
-      <Stack fill vertical>
-        <VirtualList>
-          {Array.from({ length: 10000 }).map((_, i) => (
-            <Stack.Item
-              key={i}
-              style={{
-                height: '20px',
-                borderBottom: '1px solid gray',
-              }}
-            >
-              {i}
-            </Stack.Item>
-          ))}
-        </VirtualList>
-      </Stack>
-    );
-  },
+	render() {
+		return (
+			<Stack fill vertical>
+				<VirtualList>
+					{Array.from({ length: 10000 }).map((_, i) => (
+						<Stack.Item
+							key={i}
+							style={{
+								height: '20px',
+								borderBottom: '1px solid gray',
+							}}
+						>
+							{i}
+						</Stack.Item>
+					))}
+				</VirtualList>
+			</Stack>
+		);
+	},
 };

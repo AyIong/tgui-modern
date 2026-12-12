@@ -2,73 +2,73 @@
 @use "../mixins" as mixins;
 
 .tab {
-  overflow: hidden;
-  flex-shrink: 0;
-  color: var(--text-color-translucent);
-  @include mixins.tab-base();
-  @include mixins.border-radius();
-  @include mixins.mouse-effects();
+	overflow: hidden;
+	flex-shrink: 0;
+	color: var(--text-color-translucent);
+	@include mixins.tab-base();
+	@include mixins.border-radius();
+	@include mixins.mouse-effects();
 
-  &.selected,
-  &.disabled {
-    pointer-events: none;
-  }
+	&.selected,
+	&.disabled {
+		pointer-events: none;
+	}
 
-  &.disabled {
-    opacity: var(--disabled-opacity);
-  }
+	&.disabled {
+		opacity: var(--disabled-opacity);
+	}
 
-  &.selected {
-    background-color: fn.oklch-from(bg-color, $a: 0.25);
-    color: var(--fg-color);
+	&.selected {
+		background-color: fn.oklch-from(bg-color, $a: 0.25);
+		color: var(--fg-color);
 
-    .tab-indicator {
-      transform: translate(0, 0);
-    }
+		.tab-indicator {
+			transform: translate(0, 0);
+		}
 
-    .tab-content {
-      transform: translate(var(--content-shift));
-    }
-  }
+		.tab-content {
+			transform: translate(var(--content-shift));
+		}
+	}
 
-  &-content {
-    flex: 1;
-    display: flex;
-    gap: var(--tab-padding);
-    margin: 0 var(--tab-padding);
-    transition: transform var(--transition-time-medium);
+	&-content {
+		flex: 1;
+		display: flex;
+		gap: var(--tab-padding);
+		margin: 0 var(--tab-padding);
+		transition: transform var(--transition-time-medium);
 
-    &--text {
-      flex-grow: 1;
-      white-space: nowrap;
-      min-width: 4ch;
-      text-align: center;
-    }
+		&--text {
+			flex-grow: 1;
+			white-space: nowrap;
+			min-width: 4ch;
+			text-align: center;
+		}
 
-    &--slot {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 1.5em;
-      text-align: center;
-    }
-  }
+		&--slot {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			min-width: 1.5em;
+			text-align: center;
+		}
+	}
 
-  &-indicator {
-    pointer-events: none;
-    position: absolute;
-    right: var(--indicator-right);
-    bottom: var(--indicator-bottom);
-    width: var(--indicator-width);
-    height: var(--indicator-height);
-    background-color: var(--fg-color);
-    border-radius: inherit;
-    corner-shape: bevel;
-    transform: translate(var(--indicator-hidden));
-    transition: transform var(--transition-time-medium);
-  }
+	&-indicator {
+		pointer-events: none;
+		position: absolute;
+		right: var(--indicator-right);
+		bottom: var(--indicator-bottom);
+		width: var(--indicator-width);
+		height: var(--indicator-height);
+		background-color: var(--fg-color);
+		border-radius: inherit;
+		corner-shape: bevel;
+		transform: translate(var(--indicator-hidden));
+		transition: transform var(--transition-time-medium);
+	}
 
-  .tabs.fluid & {
-    flex-grow: 1;
-  }
+	.tabs.fluid & {
+		flex-grow: 1;
+	}
 }

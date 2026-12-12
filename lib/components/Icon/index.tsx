@@ -16,32 +16,32 @@ import type { IconProps, IconStackProps } from './types';
  * Icons: https://fontawesome.com/search?ic=free-collection
  */
 export function Icon(props: IconProps) {
-  const { name, size, className, rotation, animation, ...rest } = props;
+	const { name, size, className, rotation, animation, ...rest } = props;
 
-  const customStyle = rest.style || {};
-  if (size) {
-    customStyle.fontSize = `${size * 100}%`;
-  }
-  if (rotation) {
-    customStyle.transform = `rotate(${rotation}deg)`;
-  }
-  rest.style = customStyle;
-  const boxProps = computeBoxProps(rest);
-  const animationClass = animation && `fa-anim-${animation}`;
+	const customStyle = rest.style || {};
+	if (size) {
+		customStyle.fontSize = `${size * 100}%`;
+	}
+	if (rotation) {
+		customStyle.transform = `rotate(${rotation}deg)`;
+	}
+	rest.style = customStyle;
+	const boxProps = computeBoxProps(rest);
+	const animationClass = animation && `fa-anim-${animation}`;
 
-  return (
-    <i
-      className={classes(
-        'icon',
-        'fa',
-        `fa-${name}`,
-        animationClass,
-        className,
-        computeBoxClassName(rest),
-      )}
-      {...boxProps}
-    />
-  );
+	return (
+		<i
+			className={classes(
+				'icon',
+				'fa',
+				`fa-${name}`,
+				animationClass,
+				className,
+				computeBoxClassName(rest),
+			)}
+			{...boxProps}
+		/>
+	);
 }
 
 /**
@@ -58,21 +58,21 @@ export function Icon(props: IconProps) {
  * ```
  */
 export function IconStack(props: IconStackProps) {
-  const { className, children, size, ...rest } = props;
+	const { className, children, size, ...rest } = props;
 
-  const customStyle = rest.style || {};
-  if (size) {
-    customStyle.fontSize = `${size * 100}%`;
-  }
-  rest.style = customStyle;
+	const customStyle = rest.style || {};
+	if (size) {
+		customStyle.fontSize = `${size * 100}%`;
+	}
+	rest.style = customStyle;
 
-  return (
-    <span
-      className={classes('icon-stack', className, computeBoxClassName<HTMLSpanElement>(rest))}
-      {...computeBoxProps(rest)}
-    >
-      {children}
-    </span>
-  );
+	return (
+		<span
+			className={classes('icon-stack', className, computeBoxClassName<HTMLSpanElement>(rest))}
+			{...computeBoxProps(rest)}
+		>
+			{children}
+		</span>
+	);
 }
 Icon.Stack = IconStack;

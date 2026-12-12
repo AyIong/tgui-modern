@@ -3,5 +3,5 @@ import { pluginReact } from '@rsbuild/plugin-react';
 import { pluginSass } from '@rsbuild/plugin-sass';
 
 export default defineConfig({
-  plugins: [pluginReact({ reactCompiler: false }), pluginSass()],
+	plugins: [pluginReact({ reactCompiler: false }), pluginSass()],
 });

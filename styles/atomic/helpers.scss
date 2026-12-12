@@ -1,34 +1,34 @@
 .dragging {
-  pointer-events: none;
-  user-select: none;
-  cursor: var(--cursor-grabbing);
+	pointer-events: none;
+	user-select: none;
+	cursor: var(--cursor-grabbing);
 }
 
 .moving {
-  cursor: var(--cursor-grab);
+	cursor: var(--cursor-grab);
 }
 
 .resizing-x {
-  cursor: var(--cursor-resize-horizontal);
+	cursor: var(--cursor-resize-horizontal);
 }
 
 .resizing-y {
-  cursor: var(--cursor-resize-verical);
+	cursor: var(--cursor-resize-verical);
 }
 
 .resizing-both {
-  cursor: var(--cursor-resize-diagonal);
+	cursor: var(--cursor-resize-diagonal);
 }
 
 .fluid {
-  width: 100%;
+	width: 100%;
 }
 
 .monospace {
-  font-family: var(--font-family-mono);
+	font-family: var(--font-family-mono);
 }
 
 .disabled {
-  pointer-events: none;
-  cursor: var(--cursor-disabled);
+	pointer-events: none;
+	cursor: var(--cursor-disabled);
 }
