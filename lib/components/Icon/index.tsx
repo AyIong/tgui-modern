@@ -1,6 +1,6 @@
 import { computeBoxClassName, computeBoxProps } from '@common/ui';
 import { classes } from 'tgui-modern/common/react';
-import type { IconProps, IconStackProps } from './types';
+import type { IconNamesUnion, IconProps, IconStackProps } from './types';
 
 /**
  * ## Icon
@@ -22,19 +22,27 @@ export function Icon(props: IconProps) {
 	if (size) {
 		customStyle.fontSize = `${size * 100}%`;
 	}
+
 	if (rotation) {
 		customStyle.transform = `rotate(${rotation}deg)`;
 	}
+
 	rest.style = customStyle;
 	const boxProps = computeBoxProps(rest);
 	const animationClass = animation && `fa-anim-${animation}`;
+
+	// Icon name
+	let iconName = name;
+	if (!name.startsWith('fa-') || !name.startsWith('tg-')) {
+		iconName = `fa-${name}` as IconNamesUnion;
+	}
 
 	return (
 		<i
 			className={classes(
 				'icon',
 				'fa',
-				`fa-${name}`,
+				iconName,
 				animationClass,
 				className,
 				computeBoxClassName(rest),

@@ -49,11 +49,11 @@ await generateFonts({
 	},
 	getIconId: ({ basename, relativeDirPath }) => {
 		const names = {
-			solid: basename,
-			regular: `${basename}-o`,
+			solid: `fa-${basename}`,
+			regular: `fa-${basename}-o`,
 			custom: `tg-${basename}`,
 		};
-		return `fa-${names[relativeDirPath]}`;
+		return `${names[relativeDirPath]}`;
 	},
 });
 

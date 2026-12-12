@@ -7,8 +7,8 @@
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	min-width: fn.rem(150px);
-	min-height: fn.rem(55px);
+	width: max(fn.rem(150px), 100%);
+	height: max(fn.rem(55px), 100%);
 	background-color: var(--surface-color);
 
 	&-content {
