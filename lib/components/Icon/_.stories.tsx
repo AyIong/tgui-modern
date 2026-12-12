@@ -59,7 +59,7 @@ function RandomAnimations({
 	animations: readonly AnimationName[];
 }) {
 	return (
-		<Stack p={1}>
+		<Stack p={0.5}>
 			{animations.map((animation, index) => (
 				<Tooltip key={animation} content={animation}>
 					<Icon name={icons[index]} animation={animation} size={1.5} />
