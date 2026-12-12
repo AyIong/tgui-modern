@@ -106,7 +106,7 @@
   &-background {
     position: absolute;
     inset: 0;
-    background-color: fn.oklch-from(bg-color, $a: 0.5);
+    background-color: fn.oklch-from(bg-color, $a: 0.75);
   }
 
   .minimap {
@@ -120,7 +120,7 @@
 
     > .rzpp-minimap {
       &-preview {
-        border: var(--border-width-1) solid var(--border-color) !important;
+        border: var(--border-width-1) solid var(--primary-color) !important;
         border-radius: var(--border-radius-1);
       }
 

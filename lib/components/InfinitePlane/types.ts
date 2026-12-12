@@ -26,4 +26,8 @@ export type InfinitePlaneProps = Partial<{
   buttons: ReactNode;
   /** Controls at the bottom of the side panel */
   buttonsBottom: ReactNode;
+  /** A callback function that is called when the zoom value changes. */
+  onZoomChange: (newZoomValue: number) => void;
+  /** A callback function that is called when the background image is moved. */
+  onBackgroundMoved: (newX: number, newY: number) => void;
 }>;

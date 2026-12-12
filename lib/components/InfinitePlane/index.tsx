@@ -43,6 +43,8 @@ export function InfinitePlane(props: InfinitePlaneProps) {
     minScale,
     maxScale,
     storageKey,
+    onZoomChange,
+    onBackgroundMoved,
   } = props;
 
   const viewKey = `${storageKey || defaultStorageKey}-view`;
@@ -86,7 +88,11 @@ export function InfinitePlane(props: InfinitePlaneProps) {
       wheel={{ step: minScaleFinal }}
       doubleClick={{ disabled: true }}
       panning={{ velocityDisabled: true }}
-      onTransform={(_, state) => saveView(state)}
+      onTransform={(_, state) => {
+        saveView(state);
+        onZoomChange?.(state.scale);
+        onBackgroundMoved?.(state.positionX, state.positionY);
+      }}
     >
       <div className="infiniteplane section-border">
         <div className="infiniteplane-inner">
