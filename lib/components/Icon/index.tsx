@@ -33,7 +33,7 @@ export function Icon(props: IconProps) {
 
 	// Icon name
 	let iconName = name;
-	if (!name.startsWith('fa-') || !name.startsWith('tg-')) {
+	if (!name.startsWith('fa-') && !name.startsWith('tg-')) {
 		iconName = `fa-${name}` as IconNamesUnion;
 	}
 

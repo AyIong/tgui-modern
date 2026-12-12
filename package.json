@@ -110,5 +110,8 @@
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/AyIong/tgui-modern.git"
+	},
+	"patchedDependencies": {
+		"fantasticon@4.1.0": "patches/fantasticon@4.1.0.patch"
 	}
 }

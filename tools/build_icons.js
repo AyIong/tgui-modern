@@ -67,7 +67,7 @@ const isSolid = (name) => !isCustom(name) && !isRegular(name);
 const isAnimation = (name) => name.startsWith('anim-');
 
 function collect(css, filter) {
-	const classRegex = /\.fa-([a-z0-9-]+)/g;
+	const classRegex = /\.(?:fa-|(?=tg-))([a-z0-9-]+)/g;
 	const names = new Set();
 
 	for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
@@ -90,13 +90,13 @@ const animCss = readFileSync(FA_ANIM_INPUT, 'utf8');
 
 const solidIcons = collect(faCss, isSolid); // .fa-user
 const regularIcons = collect(faCss, isRegular); // .fa-user-o
-const customIcons = collect(faCss, isCustom); // .fa-tg-logo
+const customIcons = collect(faCss, isCustom); // .tg-logo
 const animations = collect(animCss, isAnimation).map((n) => n.slice('anim-'.length)); // .fa-anim-beat -> beat
 
-const list = (array) => array.map((name) => `  '${name}',`).join('\n');
+const list = (array) => array.map((name) => `	'${name}',`).join('\n');
 
 const faContent = `// Auto-generated file. Do not change manually!
-export type AnimationName =  (typeof ANIMATION_NAMES)[number];
+export type AnimationName = (typeof ANIMATION_NAMES)[number];
 export const ANIMATION_NAMES = [
 ${list(animations)}
 ] as const;
