@@ -1,0 +1,70 @@
+# Migrations
+
+## tgui-core → tgui-modern
+
+```sh
+npx tgui-modern migrate [paths...] [options]
+```
+
+Runs a [jscodeshift](https://github.com/facebook/jscodeshift) codemod over your project.
+`paths` default to the current directory. If `jscodeshift` is not installed in the project it is
+fetched through `npx` (network required).
+
+| Option                        | Description                                                                                                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `-d`, `--dry`                 | Do not write files, only report what would change.                                                                                                                                   |
+| `--print`                     | Print the resulting source (combine with `--dry`).                                                                                                                                   |
+| `--ext <list>`                | Extensions to process. Default `ts,tsx,js,jsx`.                                                                                                                                      |
+| `--ignore <glob>`             | Extra ignore glob, repeatable. Always ignored: `node_modules`, `dist`, `build`, `.git`.                                                                                              |
+| `--component-sources <re,re>` | Regexes of local modules that re-export tgui-core components, e.g. `"^\.\.?/(.+/)?components$"`. Without this only imports straight from `tgui-core/components` are migrated in JSX. |
+| `--no-todo`                   | Do not insert `TODO(tgui-modern)` comments.                                                                                                                                          |
+| `--force`                     | Run even if the git working tree has uncommitted changes.                                                                                                                            |
+
+Recommended flow:
+
+```sh
+git commit -am "before migration"
+npx tgui-modern migrate src --dry        # look at the stats
+npx tgui-modern migrate src
+grep -rn "TODO(tgui-modern)" src         # what needs manual work
+```
+
+then replace `tgui-core` with `tgui-modern` in `package.json`, run your formatter (the codemod does
+not format its output) and `tsc`. Running the command twice is safe.
+
+### What is migrated automatically
+
+- Every `tgui-core/*` specifier (`import`, `export … from`, `require`, `import()`,
+  `jest.mock`/`vi.mock`) → `tgui-modern/*`. `tgui-core/fuzzysearch` → `tgui-modern/hooks`.
+- `Flex` → `Stack` (`Flex.Item` → `Stack.Item`; `direction="column"` → `vertical`,
+  `row-reverse` → `reverse`, …). Note: `Stack` adds spacing between items, `Flex` did not.
+- `Dialog` → `Modal` (adds `isOpen`), `Popper` → `Floating` (`isOpen` → `handleOpen`).
+- `Button` family: `icon` / `iconPosition` / `iconColor` / `iconRotation` / `iconSize` / `iconSpin`
+  → `startIcon` / `endIcon` (an `IconProps` object when needed); `content` → children.
+- `Icon spin` → `animation="spin"`; `Image fixBlur` → `allowBlur`; `Section container_id` →
+  `containerId`; `Dropdown` and `Tabs.Tab` string `icon` → `IconProps` object;
+  `Button.Confirm` `confirmContent`/`confirmIcon` → `confirmedContent`/`confirmedIcon`.
+- `Knob` / `Slider` inline `onChange={(event, value) => …}` → `(value, event?)`.
+- `CssColor` → `CssColors`.
+
+### What is left as `TODO(tgui-modern)`
+
+Removed props (`Button` `compact`/`ellipsis`, `Dropdown` `fluid`/`over`/…, `Knob`/`Slider`/
+`NumberInput` `animated`/`stepPixelSize`, …), changed APIs (`Modal`, `InfinitePlane`, `Chart.Line`,
+`DraggableControl`, `Button.Confirm` behaviour), `StyleableSection`, `ImageButton` `dm*` props and
+non-inline `onChange` handlers. See `from-tgui-core/rules.cjs` for the full list; the rules are plain
+data.
+
+### Not covered
+
+`package.json`, lock files and stylesheets (`@use "~tgui-core/styles/…"`).
+
+### Development
+
+```sh
+bun install
+bun run test:migrations      # fixtures in from-tgui-core/fixtures
+```
+
+Fixtures are `*.input.*` → `*.output.*` pairs; a fixture without an output must be left untouched
+by the codemod. After changing rules, review the regenerated outputs by eye before committing them.

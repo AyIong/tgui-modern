@@ -1,0 +1,678 @@
+'use strict';
+
+// jscodeshift transform: tgui-core -> tgui-modern.
+//
+//   npx jscodeshift -t tgui-core-to-modern.js --extensions=ts,tsx,js,jsx \
+//     --ignore-pattern="**/node_modules/**" [--dry --print] <paths>
+//
+// Options:
+//   --componentSources=<re>[,<re>...]
+//       Extra module specifiers (regexes) that re-export tgui-core components,
+//       e.g. a local barrel: --componentSources="^\.\.?/(.+/)?components$"
+//   --todo=false
+//       Do not insert TODO comments (only mechanical changes).
+//
+// Safe to run twice: files without `tgui-core` (or an extra source) are skipped.
+
+const rules = require('./rules.cjs');
+
+const TODO_PREFIX = 'TODO(tgui-modern):';
+
+module.exports = function transformer(file, api, options) {
+	const extraSources = String(options.componentSources || '')
+		.split(',')
+		.map((s) => s.trim())
+		.filter(Boolean)
+		.map((s) => new RegExp(s));
+	const withTodo = options.todo !== 'false' && options.todo !== false;
+
+	const hasCore = file.source.includes(rules.FROM_PACKAGE);
+	if (!hasCore && !importsFromExtraSource(file.source, extraSources)) return undefined;
+
+	const j = pickParser(api.jscodeshift, file.path);
+	const root = j(file.source);
+	const report = { file: file.path, auto: 0, todo: 0 };
+	let changed = false;
+
+	const quote = detectQuote(j, root);
+
+	// ---------------------------------------------------------------- helpers
+
+	function markChanged() {
+		changed = true;
+		report.auto++;
+	}
+
+	function isStringLiteral(n) {
+		return (
+			!!n && (n.type === 'StringLiteral' || (n.type === 'Literal' && typeof n.value === 'string'))
+		);
+	}
+
+	function isCoreSpecifier(value) {
+		return value === rules.FROM_PACKAGE || value.startsWith(`${rules.FROM_PACKAGE}/`);
+	}
+
+	function isComponentSource(value) {
+		return (
+			value === `${rules.FROM_PACKAGE}/components` ||
+			value === `${rules.TO_PACKAGE}/components` ||
+			extraSources.some((re) => re.test(value))
+		);
+	}
+
+	/** Nearest enclosing statement (comments are attached to it). */
+	function statementOf(path) {
+		let p = path;
+		while (p?.parent) {
+			if (j.Statement.check(p.node) && p.node.type !== 'BlockStatement') {
+				const parentNode = p.parent.node;
+				if (
+					parentNode &&
+					(parentNode.type === 'Program' ||
+						parentNode.type === 'BlockStatement' ||
+						parentNode.type === 'TSModuleBlock')
+				) {
+					return p;
+				}
+			}
+			p = p.parent;
+		}
+		return null;
+	}
+
+	function addTodo(path, message) {
+		if (!withTodo || !message) return;
+		const stmt = statementOf(path);
+		if (!stmt) return;
+		const text = ` ${TODO_PREFIX} ${message}`;
+		if (!stmt.node.comments) stmt.node.comments = [];
+		const comments = stmt.node.comments;
+		if (comments.some((c) => c.value === text)) return;
+		const comment = j.commentLine(text, true, false);
+		comments.push(comment);
+		changed = true;
+		report.todo++;
+		api.stats(`TODO ${message.slice(0, 80)}`);
+	}
+
+	// ------------------------------------------------------------ 1. imports
+
+	const bindings = new Map(); // local identifier -> exported (canonical) name
+	const renamedLocals = new Map(); // old identifier -> new identifier (named import renames)
+	const pendingRenames = []; // component renames applied after the JSX pass (Flex -> Stack, ...)
+
+	root.find(j.ImportDeclaration).forEach((path) => {
+		const decl = path.node;
+		const original = decl.source.value;
+		if (typeof original !== 'string') return;
+
+		// component bindings (before the specifier is rewritten)
+		if (isComponentSource(original) && decl.importKind !== 'type') {
+			for (const spec of decl.specifiers || []) {
+				if (spec.type !== 'ImportSpecifier' || spec.importKind === 'type') continue;
+				const imported = spec.imported.name;
+				const local = spec.local ? spec.local.name : imported;
+				bindings.set(local, imported);
+				if (rules.COMPONENT_RENAMES[imported]) {
+					pendingRenames.push({
+						decl,
+						spec,
+						to: rules.COMPONENT_RENAMES[imported],
+						from: local,
+						aliased: local !== imported,
+					});
+				}
+				if (rules.REMOVED_COMPONENTS[imported]) {
+					addTodo(path, `${imported}: ${rules.REMOVED_COMPONENTS[imported]}`);
+				}
+			}
+		}
+
+		if (!isCoreSpecifier(original)) return;
+
+		// named import renames / removals
+		const renames = rules.NAMED_IMPORT_RENAMES[original];
+		const removed = rules.REMOVED_NAMED_IMPORTS[original];
+		for (const spec of decl.specifiers || []) {
+			if (spec.type !== 'ImportSpecifier') continue;
+			const imported = spec.imported.name;
+			if (renames?.[imported]) {
+				const newName = renames[imported];
+				const aliased = spec.local && spec.local.name !== imported;
+				spec.imported = j.identifier(newName);
+				if (!aliased) {
+					spec.local = j.identifier(newName);
+					renamedLocals.set(imported, newName);
+				}
+				markChanged();
+			}
+			if (removed?.[imported]) addTodo(path, removed[imported]);
+		}
+
+		// module move or plain package rename
+		const move = rules.MODULE_REWRITES[original];
+		if (move) {
+			setSource(decl, move.to);
+			addTodo(path, move.todo);
+		} else {
+			setSource(decl, renamePackage(original));
+		}
+	});
+
+	function renamePackage(value) {
+		return rules.TO_PACKAGE + value.slice(rules.FROM_PACKAGE.length);
+	}
+
+	function setSource(node, newValue) {
+		node.source = rawString(newValue, quote);
+		markChanged();
+	}
+
+	// re-exports: export { X } from 'tgui-core/...' / export * from '...'
+	[j.ExportNamedDeclaration, j.ExportAllDeclaration].forEach((type) => {
+		root.find(type).forEach((path) => {
+			const src = path.node.source;
+			if (!src || !isStringLiteral(src) || !isCoreSpecifier(src.value)) return;
+			const move = rules.MODULE_REWRITES[src.value];
+			if (move) {
+				setSource(path.node, move.to);
+				addTodo(path, move.todo);
+			} else {
+				setSource(path.node, renamePackage(src.value));
+			}
+		});
+	});
+
+	// require('tgui-core/x'), import('tgui-core/x'), jest.mock('tgui-core/x'), vi.mock(...)
+	root.find(j.CallExpression).forEach((path) => {
+		const call = path.node;
+		const arg = call.arguments[0];
+		if (!arg || !isStringLiteral(arg) || !isCoreSpecifier(arg.value)) return;
+		const callee = call.callee;
+		const isRequire = callee.type === 'Identifier' && callee.name === 'require';
+		const isDynamicImport = callee.type === 'Import';
+		const isMock =
+			callee.type === 'MemberExpression' &&
+			callee.object.type === 'Identifier' &&
+			['jest', 'vi'].includes(callee.object.name) &&
+			callee.property.type === 'Identifier' &&
+			['mock', 'doMock', 'requireActual', 'importActual'].includes(callee.property.name);
+		if (!isRequire && !isDynamicImport && !isMock) return;
+		const move = rules.MODULE_REWRITES[arg.value];
+		const next = move ? move.to : renamePackage(arg.value);
+		call.arguments[0] = rawString(next, quote);
+		markChanged();
+		if (move) addTodo(path, move.todo);
+	});
+
+	/** Renames unaliased identifier references (CssColor -> CssColors, Flex -> Stack, ...). */
+	function renameReferences() {
+		if (!renamedLocals.size) return;
+		root.find(j.Identifier).forEach((path) => {
+			const next = renamedLocals.get(path.node.name);
+			if (!next) return;
+			const parent = path.parent.node;
+			// skip property keys / member properties / import specifiers (already handled)
+			if (parent.type === 'ImportSpecifier') return;
+			if (parent.type === 'MemberExpression' && parent.property === path.node && !parent.computed)
+				return;
+			if (
+				(parent.type === 'ObjectProperty' || parent.type === 'Property') &&
+				parent.key === path.node &&
+				!parent.computed &&
+				!parent.shorthand
+			) {
+				return;
+			}
+			path.node.name = next;
+			markChanged();
+		});
+	}
+
+	/** Applies component renames to import specifiers (dedupes if the target is already imported). */
+	function applyPendingRenames() {
+		for (const r of pendingRenames) {
+			if (r.aliased) {
+				r.spec.imported = j.identifier(r.to);
+				markChanged();
+				continue;
+			}
+			const alreadyImported = root
+				.find(j.ImportSpecifier)
+				.paths()
+				.some((p) => p.node !== r.spec && (p.node.local || p.node.imported).name === r.to);
+			if (alreadyImported) {
+				r.decl.specifiers = r.decl.specifiers.filter((x) => x !== r.spec);
+			} else {
+				r.spec.imported = j.identifier(r.to);
+				r.spec.local = j.identifier(r.to);
+			}
+			renamedLocals.set(r.from, r.to);
+			markChanged();
+		}
+	}
+
+	// ---------------------------------------------------- 2. JSX transformations
+
+	function resolveName(nameNode) {
+		if (nameNode.type === 'JSXIdentifier') return bindings.get(nameNode.name) || null;
+		if (nameNode.type === 'JSXMemberExpression' && nameNode.object.type === 'JSXIdentifier') {
+			const base = bindings.get(nameNode.object.name);
+			return base ? `${base}.${nameNode.property.name}` : null;
+		}
+		return null;
+	}
+
+	function attrName(a) {
+		return a.type === 'JSXAttribute' && a.name.type === 'JSXIdentifier' ? a.name.name : null;
+	}
+
+	function getAttr(opening, name) {
+		return (opening.attributes || []).find((a) => attrName(a) === name);
+	}
+
+	function removeAttr(opening, name) {
+		opening.attributes = (opening.attributes || []).filter((a) => attrName(a) !== name);
+	}
+
+	/** Expression node of an attribute value (`<X a />` -> true). */
+	function valueExpr(attr) {
+		if (attr.value == null) return j.booleanLiteral(true);
+		if (attr.value.type === 'JSXExpressionContainer') return attr.value.expression;
+		return attr.value; // string literal
+	}
+
+	function isTrueExpr(e) {
+		return e.type === 'BooleanLiteral' || e.type === 'Literal' ? e.value === true : false;
+	}
+	function isFalseExpr(e) {
+		return e.type === 'BooleanLiteral' || e.type === 'Literal' ? e.value === false : false;
+	}
+
+	/** String literal printed with an explicit quote style (recast ignores raw on StringLiteral). */
+	function rawString(value, q) {
+		const lit = j.literal(value);
+		const raw =
+			q === 'single'
+				? `'${value.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`
+				: JSON.stringify(value);
+		lit.extra = { raw, rawValue: value };
+		return lit;
+	}
+
+	/** JS-expression string in the file's quote style. */
+	function singleQuoted(value) {
+		return rawString(value, quote);
+	}
+
+	function jsxStringAttr(name, value) {
+		// JSX attribute strings cannot contain escapes; fall back to an expression container.
+		if (value.includes('"') || value.includes('\n')) {
+			return j.jsxAttribute(
+				j.jsxIdentifier(name),
+				j.jsxExpressionContainer(rawString(value, quote)),
+			);
+		}
+		return j.jsxAttribute(j.jsxIdentifier(name), rawString(value, 'double'));
+	}
+
+	function makeAttr(name, expr) {
+		if (isStringLiteral(expr)) return jsxStringAttr(name, expr.value);
+		return j.jsxAttribute(j.jsxIdentifier(name), j.jsxExpressionContainer(expr));
+	}
+
+	/** Re-creates string literals so they match the quote style of the new context (object property). */
+	function asJsExpr(expr) {
+		return isStringLiteral(expr) ? rawString(expr.value, quote) : expr;
+	}
+
+	function replaceAttr(opening, oldName, newAttr) {
+		const idx = opening.attributes.findIndex((a) => attrName(a) === oldName);
+		if (idx === -1) opening.attributes.push(newAttr);
+		else opening.attributes.splice(idx, 1, newAttr);
+	}
+
+	function spinExpr(expr) {
+		// <x spin={cond}> -> animation={cond ? 'spin' : undefined}
+		return j.conditionalExpression(expr, singleQuoted('spin'), j.identifier('undefined'));
+	}
+
+	function cloneName(n) {
+		if (n.type === 'JSXIdentifier') return j.jsxIdentifier(n.name);
+		if (n.type === 'JSXMemberExpression')
+			return j.jsxMemberExpression(cloneName(n.object), cloneName(n.property));
+		return n;
+	}
+
+	/** <Icon spin /> -> <Icon animation="spin" /> */
+	function migrateSpin(opening, propName, targetName) {
+		const attr = getAttr(opening, propName);
+		if (!attr) return false;
+		const expr = valueExpr(attr);
+		if (isFalseExpr(expr)) removeAttr(opening, propName);
+		else if (isTrueExpr(expr)) replaceAttr(opening, propName, jsxStringAttr(targetName, 'spin'));
+		else replaceAttr(opening, propName, makeAttr(targetName, spinExpr(expr)));
+		markChanged();
+		return true;
+	}
+
+	/** <Image fixBlur={false}> -> <Image allowBlur>, fixBlur / fixBlur={true} -> (removed, default) */
+	function migrateFixBlur(opening) {
+		const attr = getAttr(opening, 'fixBlur');
+		if (!attr) return;
+		const expr = valueExpr(attr);
+		if (isTrueExpr(expr)) removeAttr(opening, 'fixBlur');
+		else if (isFalseExpr(expr))
+			replaceAttr(opening, 'fixBlur', j.jsxAttribute(j.jsxIdentifier('allowBlur'), null));
+		else
+			replaceAttr(
+				opening,
+				'fixBlur',
+				makeAttr('allowBlur', j.unaryExpression('!', parenthesizeIfNeeded(expr))),
+			);
+		markChanged();
+	}
+
+	/** recast adds parentheses itself where the printed AST needs them. */
+	function parenthesizeIfNeeded(expr) {
+		return expr;
+	}
+
+	/** Builds `{ name, color, rotation, size, animation }` from separate icon props. */
+	function buildIconObject(nameExpr, extras) {
+		const props = [j.objectProperty(j.identifier('name'), asJsExpr(nameExpr))];
+		for (const [key, expr] of extras)
+			props.push(j.objectProperty(j.identifier(key), asJsExpr(expr)));
+		return j.objectExpression(props);
+	}
+
+	/**
+	 * Button family: icon/iconPosition/iconColor/iconRotation/iconSize/iconSpin
+	 * -> startIcon | endIcon (string, or an IconProps object when extras exist).
+	 */
+	function migrateButtonIcon(opening, canonical, path) {
+		const iconAttr = getAttr(opening, 'icon');
+		const extraNames = ['iconColor', 'iconRotation', 'iconSize', 'iconSpin', 'iconPosition'];
+		const hasExtras = extraNames.some((n) => getAttr(opening, n));
+		if (!iconAttr) {
+			if (hasExtras)
+				addTodo(
+					path,
+					`${canonical}: icon* props without \`icon\` could not be migrated automatically.`,
+				);
+			return;
+		}
+
+		// position
+		let target = 'startIcon';
+		const posAttr = getAttr(opening, 'iconPosition');
+		if (posAttr) {
+			const pe = valueExpr(posAttr);
+			if (isStringLiteral(pe) && pe.value === 'right') target = 'endIcon';
+			else if (isStringLiteral(pe) && pe.value === 'left') target = 'startIcon';
+			else {
+				addTodo(
+					path,
+					`${canonical}: dynamic \`iconPosition\` -> choose between startIcon and endIcon by hand.`,
+				);
+				return;
+			}
+		}
+		if (target === 'endIcon' && canonical === 'Button.Confirm') {
+			addTodo(
+				path,
+				'Button.Confirm does not support `endIcon`; `icon` with iconPosition="right" left as is.',
+			);
+			return;
+		}
+
+		const iconExpr = valueExpr(iconAttr);
+		if (isFalseExpr(iconExpr)) {
+			for (const n of ['icon', ...extraNames]) removeAttr(opening, n);
+			markChanged();
+			return;
+		}
+
+		const extras = [];
+		const color = getAttr(opening, 'iconColor');
+		const rotation = getAttr(opening, 'iconRotation');
+		const size = getAttr(opening, 'iconSize');
+		const spin = getAttr(opening, 'iconSpin');
+		if (color) extras.push(['color', valueExpr(color)]);
+		if (rotation) extras.push(['rotation', valueExpr(rotation)]);
+		if (size) extras.push(['size', valueExpr(size)]);
+		if (spin) {
+			const se = valueExpr(spin);
+			if (isTrueExpr(se)) extras.push(['animation', singleQuoted('spin')]);
+			else if (!isFalseExpr(se)) extras.push(['animation', spinExpr(se)]);
+		}
+
+		const finalExpr = extras.length ? buildIconObject(iconExpr, extras) : iconExpr;
+		const newAttr = makeAttr(target, finalExpr);
+		replaceAttr(opening, 'icon', newAttr);
+		for (const n of extraNames) removeAttr(opening, n);
+		markChanged();
+	}
+
+	/** Dropdown / Tabs.Tab: icon (string) + iconRotation + iconSpin -> icon={{ name, rotation, animation }} */
+	function migrateIconObject(opening) {
+		const iconAttr = getAttr(opening, 'icon');
+		const rotation = getAttr(opening, 'iconRotation');
+		const spin = getAttr(opening, 'iconSpin');
+		if (!iconAttr) return;
+		const nameExpr = valueExpr(iconAttr);
+		if (nameExpr.type === 'ObjectExpression') return; // already IconProps
+		const extras = [];
+		if (rotation) extras.push(['rotation', valueExpr(rotation)]);
+		if (spin) {
+			const se = valueExpr(spin);
+			if (isTrueExpr(se)) extras.push(['animation', singleQuoted('spin')]);
+			else if (!isFalseExpr(se)) extras.push(['animation', spinExpr(se)]);
+		}
+		replaceAttr(opening, 'icon', makeAttr('icon', buildIconObject(nameExpr, extras)));
+		removeAttr(opening, 'iconRotation');
+		removeAttr(opening, 'iconSpin');
+		markChanged();
+	}
+
+	/**
+	 * Knob/Slider: onChange (event, value) -> (value, event?). Inline handlers get
+	 * their parameters swapped; anything else is flagged.
+	 */
+	function migrateOnChangeOrder(opening, canonical, path) {
+		const attr = getAttr(opening, 'onChange');
+		if (attr.value?.type !== 'JSXExpressionContainer') return;
+		const fn = attr.value.expression;
+		const isInline = fn.type === 'ArrowFunctionExpression' || fn.type === 'FunctionExpression';
+		if (isInline && fn.params.length === 2) {
+			const [event, value] = fn.params;
+			const keepEvent = !(event.type === 'Identifier' && event.name.startsWith('_'));
+			fn.params = keepEvent ? [value, event] : [value];
+			markChanged();
+		} else {
+			addTodo(
+				path,
+				`${canonical} onChange signature changed from (event, value) to (value, event?) - check this handler.`,
+			);
+		}
+	}
+
+	/** <Dropdown menuWidth="..."> - modern accepts only numbers. */
+	function checkDropdownMenuWidth(opening, path) {
+		const attr = getAttr(opening, 'menuWidth');
+		if (attr && isStringLiteral(attr.value))
+			addTodo(path, 'Dropdown `menuWidth` is number-only now (was string | number).');
+	}
+
+	/** <Flex direction="column"> -> <Stack vertical>, row-reverse -> reverse, ... */
+	function migrateFlexDirection(opening, path) {
+		const attr = getAttr(opening, 'direction');
+		if (!attr) return;
+		const expr = valueExpr(attr);
+		const flagsByDirection = {
+			row: [],
+			'row-reverse': ['reverse'],
+			column: ['vertical'],
+			'column-reverse': ['vertical', 'reverse'],
+		};
+		const flags = isStringLiteral(expr) ? flagsByDirection[expr.value] : undefined;
+		if (!flags) {
+			addTodo(path, 'Flex `direction` is dynamic; Stack prefers the `vertical` / `reverse` props.');
+			return;
+		}
+		const idx = opening.attributes.indexOf(attr);
+		const newAttrs = flags
+			.filter((f) => !getAttr(opening, f))
+			.map((f) => j.jsxAttribute(j.jsxIdentifier(f), null));
+		opening.attributes.splice(idx, 1, ...newAttrs);
+		markChanged();
+	}
+
+	/** <Dialog> is always visible while mounted -> <Modal isOpen>. */
+	function migrateDialog(opening) {
+		if (getAttr(opening, 'isOpen')) return;
+		opening.attributes.unshift(j.jsxAttribute(j.jsxIdentifier('isOpen'), null));
+		markChanged();
+	}
+
+	/** Renames the JSX tag of a component that is replaced (Flex -> Stack, Flex.Item -> Stack.Item). */
+	function renameTag(el, canonical) {
+		const base = canonical.split('.')[0];
+		const to = rules.COMPONENT_RENAMES[base];
+		if (!to) return;
+		const rename = (name) => {
+			if (name.type === 'JSXIdentifier' && name.name === bindingLocal(base)) name.name = to;
+			else if (
+				name.type === 'JSXMemberExpression' &&
+				name.object.type === 'JSXIdentifier' &&
+				name.object.name === bindingLocal(base)
+			) {
+				name.object.name = to;
+			}
+		};
+		rename(el.openingElement.name);
+		if (el.closingElement) rename(el.closingElement.name);
+		markChanged();
+	}
+
+	/** Local name an (unaliased) component is imported under, or null when it is aliased. */
+	function bindingLocal(base) {
+		return bindings.has(base) && bindings.get(base) === base ? base : null;
+	}
+
+	/** <Button content="x" /> -> <Button>x</Button> */
+	function migrateContent(path, canonical) {
+		const el = path.node;
+		const opening = el.openingElement;
+		const attr = getAttr(opening, 'content');
+		if (!attr) return;
+		const hasChildren = (el.children || []).some((c) => !(c.type === 'JSXText' && !c.value.trim()));
+		if (hasChildren) {
+			addTodo(path, `${canonical}: \`content\` was removed, but the element already has children.`);
+			return;
+		}
+		const expr = valueExpr(attr);
+		removeAttr(opening, 'content');
+		let child;
+		if (isStringLiteral(expr) && !/[{}<>&]|^\s|\s$|\n/.test(expr.value))
+			child = j.jsxText(expr.value);
+		else child = j.jsxExpressionContainer(asJsExpr(expr));
+		opening.selfClosing = false;
+		el.closingElement = j.jsxClosingElement(cloneName(opening.name));
+		el.children = [child];
+		markChanged();
+	}
+
+	root.find(j.JSXElement).forEach((path) => {
+		const el = path.node;
+		const opening = el.openingElement;
+		const canonical = resolveName(opening.name);
+		if (!canonical) return;
+		const base = canonical.split('.')[0];
+
+		// removed components used in JSX
+		if (rules.REMOVED_COMPONENTS[base]) {
+			addTodo(path, `${base}: ${rules.REMOVED_COMPONENTS[base]}`);
+		}
+
+		// whole-element notes
+		if (rules.ELEMENT_TODOS[canonical]) addTodo(path, rules.ELEMENT_TODOS[canonical]);
+
+		// simple renames
+		const renames = rules.PROP_RENAMES[canonical];
+		if (renames) {
+			for (const [from, to] of Object.entries(renames)) {
+				const attr = getAttr(opening, from);
+				if (attr) {
+					attr.name = j.jsxIdentifier(to);
+					markChanged();
+				}
+			}
+		}
+
+		// component specific migrations
+		if (canonical === 'Icon') migrateSpin(opening, 'spin', 'animation');
+		if (canonical === 'Image') migrateFixBlur(opening);
+		if (rules.BUTTON_FAMILY.includes(canonical)) {
+			migrateButtonIcon(opening, canonical, path);
+			migrateContent(path, canonical);
+		}
+		if (canonical === 'Flex') migrateFlexDirection(opening, path);
+		if (canonical === 'Dialog') migrateDialog(opening);
+		if (canonical === 'Tabs.Tab') migrateIconObject(opening);
+		if (canonical === 'Dropdown') {
+			migrateIconObject(opening);
+			checkDropdownMenuWidth(opening, path);
+		}
+		if (canonical === 'Knob' || canonical === 'Slider')
+			migrateOnChangeOrder(opening, canonical, path);
+
+		// props we cannot migrate -> TODO
+		const todos =
+			rules.PROP_TODOS[canonical] ||
+			(rules.BUTTON_FAMILY.includes(canonical) ? rules.PROP_TODOS.Button : null);
+		if (todos) {
+			for (const [prop, message] of Object.entries(todos)) {
+				if (message && getAttr(opening, prop)) addTodo(path, message);
+			}
+		}
+
+		renameTag(el, canonical);
+	});
+
+	applyPendingRenames();
+	renameReferences();
+
+	if (!changed) return undefined;
+	api.report(`${file.path}: ${report.auto} change(s), ${report.todo} TODO(s)`);
+	return root.toSource({ quote });
+};
+
+/** Cheap pre-check: does any import/require specifier match an extra component source? */
+function importsFromExtraSource(source, extraSources) {
+	if (!extraSources.length) return false;
+	const re = /(?:\bfrom|\bimport|\brequire\()\s*\(?\s*['"]([^'"]+)['"]/g;
+	for (const match of source.matchAll(re)) {
+		if (extraSources.some((x) => x.test(match[1]))) return true;
+	}
+	return false;
+}
+
+function pickParser(jscodeshift, filePath) {
+	if (/\.tsx$/.test(filePath)) return jscodeshift.withParser('tsx');
+	if (/\.ts$/.test(filePath)) return jscodeshift.withParser('ts');
+	return jscodeshift.withParser('babel');
+}
+
+/** Quote style used by the file's own imports (TGUI code is single-quoted). */
+function detectQuote(j, root) {
+	let q = 'single';
+	const first = root.find(j.ImportDeclaration).paths()[0];
+	const src = first?.node.source;
+	const raw = src && (src.extra?.raw || src.raw);
+	if (raw && raw[0] === '"') q = 'double';
+	return q;
+}
+
+module.exports.parser = 'tsx';
