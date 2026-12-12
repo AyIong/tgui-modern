@@ -13,8 +13,7 @@ export function Replaced() {
   // TODO(tgui-modern): Popper -> Floating: `onClickOutside` -> `onOpenChange={(open) => !open && ...}`; check behaviour.
   // TODO(tgui-modern): Popper -> Floating: `baseZIndex` was removed.
   // TODO(tgui-modern): Tabs `scrollable` was removed (tabs scroll by default; see `wrap`).
-  // TODO(tgui-modern): ImageButton `dmIconState` was removed.
-  // TODO(tgui-modern): ImageButton `title` was removed.
+  // TODO(tgui-modern): ImageButton: dm* props are now `dmIcon={{ icon, icon_state, direction, fallback }}` (both icon and state are required).
   return (
     <Stack vertical align="center" wrap>
       <Stack.Item grow>a</Stack.Item>
@@ -47,7 +46,7 @@ export function Replaced() {
           One
         </Tabs.Tab>
       </Tabs>
-      <ImageButton title="x" dmIconState="s" imageSrc="a.png" />
+      <ImageButton dmIconState="s" imageSrc="a.png" />
       <Wrapper />
     </Stack>
   );

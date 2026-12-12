@@ -14,6 +14,7 @@ import {
   Modal,
   Slider,
   Tabs,
+  Divider,
 } from 'tgui-modern/components';
 
 export * from 'tgui-modern/components';
@@ -43,7 +44,6 @@ export function Edge() {
   // TODO(tgui-modern): Collapsible `sideIcon` was removed; maybe `endIcon` - semantics differ, check visually.
   // TODO(tgui-modern): Chart.Line `strokeColor` -> `color` (CssColors, not an arbitrary string).
   // TODO(tgui-modern): Chart.Line `fillColor` was removed.
-  // TODO(tgui-modern): LabeledList.Divider was removed.
   // TODO(tgui-modern): Modal API changed: now <Modal isOpen title onClose>; `onEscape` and Box props were removed.
   // TODO(tgui-modern): InfinitePlane API changed completely (minScale/maxScale/background/planeImage/storageKey/buttons...); migrate by hand.
   return (
@@ -78,7 +78,7 @@ export function Edge() {
       <Chart.Line data={[[0, 0]]} strokeColor="red" fillColor="blue" />
       <LabeledList>
         <LabeledList.Item label="a">b</LabeledList.Item>
-        <LabeledList.Divider />
+        <Divider />
       </LabeledList>
       <Stack vertical>
         <Stack.Item grow>a</Stack.Item>

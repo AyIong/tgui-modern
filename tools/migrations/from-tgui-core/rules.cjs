@@ -125,13 +125,6 @@ const PROP_TODOS = {
 	Tabs: {
 		scrollable: 'Tabs `scrollable` was removed (tabs scroll by default; see `wrap`).',
 	},
-	ImageButton: {
-		assetSize: 'ImageButton `assetSize` was removed.',
-		dmFallback: 'ImageButton `dmFallback` was removed.',
-		dmIconState: 'ImageButton `dmIconState` was removed.',
-		dmDirection: 'ImageButton `dmDirection` was removed.',
-		title: 'ImageButton `title` was removed.',
-	},
 };
 
 /** Elements that need attention regardless of props. */
@@ -140,7 +133,6 @@ const ELEMENT_TODOS = {
 		'Modal API changed: now <Modal isOpen title onClose>; `onEscape` and Box props were removed.',
 	InfinitePlane:
 		'InfinitePlane API changed completely (minScale/maxScale/background/planeImage/storageKey/buttons...); migrate by hand.',
-	'LabeledList.Divider': 'LabeledList.Divider was removed.',
 	'Dialog.Button': 'Dialog.Button has no equivalent in Modal; use <Button>.',
 	'Button.Confirm':
 		'Button.Confirm now confirms by holding the button (confirmDelay) instead of clicking twice - check UX.',

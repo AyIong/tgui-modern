@@ -39,6 +39,13 @@ not format its output) and `tsc`. Running the command twice is safe.
 - `Flex` → `Stack` (`Flex.Item` → `Stack.Item`; `direction="column"` → `vertical`,
   `row-reverse` → `reverse`, …). Note: `Stack` adds spacing between items, `Flex` did not.
 - `Dialog` → `Modal` (adds `isOpen`), `Popper` → `Floating` (`isOpen` → `handleOpen`).
+- `LabeledList.Divider` → `<Divider />` (the import is added; `size` is dropped with a TODO because it
+  meant spacing, not thickness).
+- `<Button color="transparent">` → `variant="transparent"` (`Button`, `.Confirm`, `.Input`, `.File`;
+  `Button.Checkbox` has no `variant`, so it gets a TODO).
+- `ImageButton`: `dmIcon` + `dmIconState` (+ `dmDirection`, `dmFallback`) → `dmIcon={{ icon, icon_state, … }}`,
+  `asset` + `assetSize` → `asset={{ src, size }}`, `title` + children → children + `description`
+  (fluid mode). Ambiguous shapes (mixed children, dynamic `fluid`, complex expressions) get a TODO.
 - `Button` family: `icon` / `iconPosition` / `iconColor` / `iconRotation` / `iconSize` / `iconSpin`
   → `startIcon` / `endIcon` (an `IconProps` object when needed); `content` → children.
 - `Icon spin` → `animation="spin"`; `Image fixBlur` → `allowBlur`; `Section container_id` →
@@ -51,8 +58,7 @@ not format its output) and `tsc`. Running the command twice is safe.
 
 Removed props (`Button` `compact`/`ellipsis`, `Dropdown` `fluid`/`over`/…, `Knob`/`Slider`/
 `NumberInput` `animated`/`stepPixelSize`, …), changed APIs (`Modal`, `InfinitePlane`, `Chart.Line`,
-`DraggableControl`, `Button.Confirm` behaviour), `StyleableSection`, `ImageButton` `dm*` props and
-non-inline `onChange` handlers. See `from-tgui-core/rules.cjs` for the full list; the rules are plain
+`DraggableControl`, `Button.Confirm` behaviour), `StyleableSection` and non-inline `onChange` handlers. See `from-tgui-core/rules.cjs` for the full list; the rules are plain
 data.
 
 ### Not covered

@@ -99,6 +99,7 @@ module.exports = function transformer(file, api, options) {
 	// ------------------------------------------------------------ 1. imports
 
 	const bindings = new Map(); // local identifier -> exported (canonical) name
+	const bindingDecls = new Map(); // local identifier -> ImportDeclaration it came from
 	const renamedLocals = new Map(); // old identifier -> new identifier (named import renames)
 	const pendingRenames = []; // component renames applied after the JSX pass (Flex -> Stack, ...)
 
@@ -114,6 +115,7 @@ module.exports = function transformer(file, api, options) {
 				const imported = spec.imported.name;
 				const local = spec.local ? spec.local.name : imported;
 				bindings.set(local, imported);
+				bindingDecls.set(local, decl);
 				if (rules.COMPONENT_RENAMES[imported]) {
 					pendingRenames.push({
 						decl,
@@ -574,6 +576,12 @@ module.exports = function transformer(file, api, options) {
 		}
 		const expr = valueExpr(attr);
 		removeAttr(opening, 'content');
+		setSingleChild(el, opening, expr);
+		markChanged();
+	}
+
+	/** Replaces the children of an element with a single child (text when it is safe, else `{expr}`). */
+	function setSingleChild(el, opening, expr) {
 		let child;
 		if (isStringLiteral(expr) && !/[{}<>&]|^\s|\s$|\n/.test(expr.value))
 			child = j.jsxText(expr.value);
@@ -581,6 +589,279 @@ module.exports = function transformer(file, api, options) {
 		opening.selfClosing = false;
 		el.closingElement = j.jsxClosingElement(cloneName(opening.name));
 		el.children = [child];
+	}
+
+	/** Identifiers, literals and member chains: cheap and side-effect free, so safe to evaluate twice. */
+	function isSimpleExpr(e) {
+		if (!e) return false;
+		if (e.type === 'Identifier' || e.type === 'ThisExpression') return true;
+		if (
+			isStringLiteral(e) ||
+			e.type === 'NumericLiteral' ||
+			e.type === 'BooleanLiteral' ||
+			e.type === 'NullLiteral'
+		) {
+			return true;
+		}
+		if (e.type === 'MemberExpression' || e.type === 'OptionalMemberExpression') {
+			const propertyOk = e.computed ? isSimpleExpr(e.property) : e.property.type === 'Identifier';
+			return propertyOk && isSimpleExpr(e.object);
+		}
+		return false;
+	}
+
+	/** Fresh copy of a simple expression, so a node is never shared between two places of the AST. */
+	function cloneSimple(e) {
+		switch (e.type) {
+			case 'Identifier':
+				return j.identifier(e.name);
+			case 'ThisExpression':
+				return j.thisExpression();
+			case 'NumericLiteral':
+				return j.numericLiteral(e.value);
+			case 'BooleanLiteral':
+				return j.booleanLiteral(e.value);
+			case 'NullLiteral':
+				return j.nullLiteral();
+			case 'MemberExpression':
+				return j.memberExpression(cloneSimple(e.object), cloneSimple(e.property), e.computed);
+			case 'OptionalMemberExpression':
+				return j.optionalMemberExpression(
+					cloneSimple(e.object),
+					cloneSimple(e.property),
+					e.computed,
+					e.optional,
+				);
+			default:
+				return isStringLiteral(e) ? rawString(e.value, quote) : e;
+		}
+	}
+
+	function objectOf(entries) {
+		return j.objectExpression(
+			entries.map(([key, expr]) => j.objectProperty(j.identifier(key), asJsExpr(expr))),
+		);
+	}
+
+	/** `test ? value : undefined` */
+	function orUndefined(test, value) {
+		return j.conditionalExpression(test, value, j.identifier('undefined'));
+	}
+
+	/** <Button color="transparent"> -> <Button variant="transparent"> */
+	function migrateTransparent(opening, canonical, path) {
+		const attr = getAttr(opening, 'color');
+		if (!attr) return;
+		const expr = valueExpr(attr);
+		if (isStringLiteral(expr)) {
+			if (expr.value !== 'transparent') return;
+			if (canonical === 'Button.Checkbox') {
+				addTodo(path, 'Button.Checkbox has no `variant`; color="transparent" is not supported.');
+				return;
+			}
+			if (getAttr(opening, 'variant')) {
+				addTodo(path, `${canonical}: has color="transparent" and a \`variant\`; merge by hand.`);
+				return;
+			}
+			replaceAttr(opening, 'color', jsxStringAttr('variant', 'transparent'));
+			markChanged();
+			return;
+		}
+		const mentionsTransparent =
+			j(expr).find(j.StringLiteral, { value: 'transparent' }).size() > 0 ||
+			j(expr).find(j.Literal, { value: 'transparent' }).size() > 0;
+		if (mentionsTransparent) {
+			addTodo(
+				path,
+				`${canonical}: dynamic \`color\` contains "transparent"; use variant="transparent" instead.`,
+			);
+		}
+	}
+
+	/** <LabeledList.Divider /> -> <Divider /> (adds the import when needed). */
+	function migrateLabeledListDivider(path, el, opening) {
+		const owner = opening.name.object.name; // local name of LabeledList
+		let local = null;
+		for (const [name, imported] of bindings) {
+			if (imported === 'Divider') local = name;
+		}
+		if (!local) {
+			const isMemberProperty = (p) => {
+				const parent = p.parent.node;
+				return (
+					['JSXMemberExpression', 'MemberExpression', 'OptionalMemberExpression'].includes(
+						parent.type,
+					) &&
+					parent.property === p.node &&
+					!parent.computed
+				);
+			};
+			const taken = [
+				...root.find(j.Identifier, { name: 'Divider' }).paths(),
+				...root.find(j.JSXIdentifier, { name: 'Divider' }).paths(),
+			].some((p) => !isMemberProperty(p) && p.parent.node.type !== 'ImportSpecifier');
+			const decl = bindingDecls.get(owner);
+			if (taken || !decl) {
+				addTodo(
+					path,
+					'LabeledList.Divider -> <Divider />: could not add the import automatically.',
+				);
+				return;
+			}
+			decl.specifiers.push(j.importSpecifier(j.identifier('Divider')));
+			bindings.set('Divider', 'Divider');
+			bindingDecls.set('Divider', decl);
+			local = 'Divider';
+		}
+		opening.name = j.jsxIdentifier(local);
+		if (el.closingElement) el.closingElement.name = j.jsxIdentifier(local);
+		if (getAttr(opening, 'size')) {
+			removeAttr(opening, 'size');
+			addTodo(
+				path,
+				'LabeledList.Divider `size` was spacing around the line; Divider `size` is line thickness. Re-add spacing if needed.',
+			);
+		}
+		markChanged();
+	}
+
+	/** ImageButton: dm* props, asset/assetSize and title/children. */
+	function migrateImageButton(path, el, opening) {
+		migrateImageButtonDm(path, opening);
+		migrateImageButtonAsset(path, opening);
+		migrateImageButtonTitle(path, el, opening);
+	}
+
+	/** dmIcon + dmIconState + dmDirection + dmFallback -> dmIcon={{ icon, icon_state, direction, fallback }} */
+	function migrateImageButtonDm(path, opening) {
+		const names = ['dmIcon', 'dmIconState', 'dmDirection', 'dmFallback'];
+		if (!names.some((n) => getAttr(opening, n))) return;
+		const iconAttr = getAttr(opening, 'dmIcon');
+		const stateAttr = getAttr(opening, 'dmIconState');
+		if (!iconAttr || !stateAttr) {
+			addTodo(
+				path,
+				'ImageButton: dm* props are now `dmIcon={{ icon, icon_state, direction, fallback }}` (both icon and state are required).',
+			);
+			return;
+		}
+		const icon = valueExpr(iconAttr);
+		const state = valueExpr(stateAttr);
+		if (icon.type === 'ObjectExpression') return; // already migrated
+		const literals = isStringLiteral(icon) && isStringLiteral(state);
+		if (!literals && !(isSimpleExpr(icon) && isSimpleExpr(state))) {
+			addTodo(
+				path,
+				'ImageButton: complex dm* expressions; migrate to `dmIcon={{ icon, icon_state }}` by hand.',
+			);
+			return;
+		}
+		const entries = [
+			['icon', icon],
+			['icon_state', state],
+		];
+		const direction = getAttr(opening, 'dmDirection');
+		const fallback = getAttr(opening, 'dmFallback');
+		if (direction) entries.push(['direction', valueExpr(direction)]);
+		if (fallback) entries.push(['fallback', valueExpr(fallback)]);
+		const object = objectOf(entries);
+		// core only rendered DmIcon when both values were truthy; keep that for dynamic values
+		const value = literals
+			? object
+			: orUndefined(j.logicalExpression('&&', cloneSimple(icon), cloneSimple(state)), object);
+		replaceAttr(opening, 'dmIcon', makeAttr('dmIcon', value));
+		for (const n of names.slice(1)) removeAttr(opening, n);
+		markChanged();
+	}
+
+	/** asset + assetSize -> asset={{ src, size }} */
+	function migrateImageButtonAsset(path, opening) {
+		const assetAttr = getAttr(opening, 'asset');
+		const sizeAttr = getAttr(opening, 'assetSize');
+		if (!assetAttr) {
+			if (sizeAttr) {
+				removeAttr(opening, 'assetSize');
+				markChanged();
+			}
+			return;
+		}
+		const asset = valueExpr(assetAttr);
+		if (asset.type === 'ObjectExpression') return; // already migrated
+		const entries = [['src', asset]];
+		if (sizeAttr) entries.push(['size', valueExpr(sizeAttr)]);
+		let value;
+		if (asset.type === 'ArrayExpression') value = objectOf(entries);
+		else if (isSimpleExpr(asset)) value = orUndefined(cloneSimple(asset), objectOf(entries));
+		else {
+			addTodo(
+				path,
+				'ImageButton: complex `asset` expression; migrate to `asset={{ src, size }}` by hand.',
+			);
+			return;
+		}
+		replaceAttr(opening, 'asset', makeAttr('asset', value));
+		removeAttr(opening, 'assetSize');
+		markChanged();
+	}
+
+	/**
+	 * Fluid ImageButton: `title` + children -> children (the bold title) + `description`
+	 * (the former children). Without `fluid` the title was never rendered.
+	 */
+	function migrateImageButtonTitle(path, el, opening) {
+		const titleAttr = getAttr(opening, 'title');
+		if (!titleAttr) return;
+		const fluidAttr = getAttr(opening, 'fluid');
+		const fluidValue = fluidAttr ? valueExpr(fluidAttr) : null;
+		if (fluidValue && !isTrueExpr(fluidValue) && !isFalseExpr(fluidValue)) {
+			addTodo(
+				path,
+				'ImageButton: `title` with dynamic `fluid`; in fluid mode title is now the children and the old children are `description`.',
+			);
+			return;
+		}
+		const title = valueExpr(titleAttr);
+		if (!fluidValue || isFalseExpr(fluidValue)) {
+			removeAttr(opening, 'title'); // without fluid the title was never rendered
+			markChanged();
+			return;
+		}
+
+		// the former children become `description`; only unambiguous shapes are moved
+		// (recast does not preserve whitespace in moved mixed text/element content)
+		const meaningful = (el.children || []).filter(
+			(c) => !(c.type === 'JSXText' && !c.value.trim()),
+		);
+		let description = null;
+		if (meaningful.length > 1) {
+			addTodo(
+				path,
+				'ImageButton: `title` + mixed children; title is now the children, old children go to `description`.',
+			);
+			return;
+		}
+		if (meaningful.length === 1) {
+			const only = meaningful[0];
+			if (only.type === 'JSXText' && !/&/.test(only.value)) {
+				description = j.stringLiteral(only.value.replace(/\s+/g, ' ').trim());
+			} else if (
+				only.type === 'JSXExpressionContainer' &&
+				only.expression.type !== 'JSXEmptyExpression'
+			) {
+				description = only.expression;
+			} else if (only.type === 'JSXElement' || only.type === 'JSXFragment') {
+				description = only;
+			} else {
+				addTodo(
+					path,
+					'ImageButton: `title` + children; title is now the children, old children go to `description`.',
+				);
+				return;
+			}
+		}
+		removeAttr(opening, 'title');
+		if (description) opening.attributes.push(makeAttr('description', description));
+		setSingleChild(el, opening, title);
 		markChanged();
 	}
 
@@ -617,7 +898,10 @@ module.exports = function transformer(file, api, options) {
 		if (rules.BUTTON_FAMILY.includes(canonical)) {
 			migrateButtonIcon(opening, canonical, path);
 			migrateContent(path, canonical);
+			migrateTransparent(opening, canonical, path);
 		}
+		if (canonical === 'ImageButton') migrateImageButton(path, el, opening);
+		if (canonical === 'LabeledList.Divider') migrateLabeledListDivider(path, el, opening);
 		if (canonical === 'Flex') migrateFlexDirection(opening, path);
 		if (canonical === 'Dialog') migrateDialog(opening);
 		if (canonical === 'Tabs.Tab') migrateIconObject(opening);
