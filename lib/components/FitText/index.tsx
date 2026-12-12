@@ -27,7 +27,7 @@ export function FitText(props: FitTextProps) {
 
 			const containerWidth = container.clientWidth;
 			text.style.whiteSpace = 'nowrap';
-			text.style.fontSize = unit(maxFontSize || getCssVariableValue('font-size')) as string;
+			text.style.fontSize = unit(maxFontSize || `${getCssVariableValue('font-size')}px`) as string;
 
 			const textWidth = text.scrollWidth;
 			text.style.whiteSpace = '';

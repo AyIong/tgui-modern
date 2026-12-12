@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { colorClassName } from 'tgui-modern/common/color';
 import { classes } from 'tgui-modern/common/react';
 import { computeBoxProps } from 'tgui-modern/common/ui';
@@ -45,7 +46,7 @@ export function ImageButton(props: ImageButtonProps) {
 		onRightClick,
 	});
 
-	const button = (
+	let button = (
 		<div
 			className={classes([
 				'imagebutton',
@@ -74,11 +75,9 @@ export function ImageButton(props: ImageButtonProps) {
 						fallbackIcon={fallbackIcon}
 					/>
 				</div>
-				<div className="imagebutton-inner--content">
-					<Content fluid={fluid} description={description}>
-						{children}
-					</Content>
-				</div>
+				<Content fluid={fluid} description={description}>
+					{children}
+				</Content>
 			</div>
 			{buttons && <div className="imagebutton-buttons">{buttons}</div>}
 			{buttonsAlt && <div className="imagebutton-buttons alternative">{buttonsAlt}</div>}
@@ -86,9 +85,11 @@ export function ImageButton(props: ImageButtonProps) {
 	);
 
 	if (tooltip) {
-		<Tooltip content="tooltip" position={tooltipPosition || 'bottom'}>
-			{button}
-		</Tooltip>;
+		button = (
+			<Tooltip content={tooltip} position={tooltipPosition || 'bottom'}>
+				{button}
+			</Tooltip>
+		);
 	}
 
 	return button;
@@ -100,14 +101,17 @@ function Content(props: ImageButtonContentProps) {
 		return; // No children no content. Sounds weird
 	}
 
+	let content: ReactNode;
 	if (fluid) {
-		return (
+		content = (
 			<>
 				<span className={classes(['title', description && 'has-description'])}>{children}</span>
 				{description && <span className="description">{description}</span>}
 			</>
 		);
+	} else {
+		content = <FitText ellipsis>{children}</FitText>;
 	}
 
-	return <FitText ellipsis>{children}</FitText>;
+	return <div className="imagebutton-inner--content">{content}</div>;
 }

@@ -32,7 +32,7 @@ step(2, 'Generating font (fantasticon)');
 await generateFonts({
 	name: 'FontAwesome',
 	prefix: 'fa',
-	fontsUrl: '.',
+	fontsUrl: '~tgui-modern/styles/fonts/fontawesome',
 	assetTypes: [OtherAssetType.CSS],
 	fontTypes: [FontAssetType.WOFF2],
 	normalize: true,
