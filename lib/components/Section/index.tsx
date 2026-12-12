@@ -58,29 +58,16 @@ export function Section(props: SectionProps) {
 	const ourRef = useRef<HTMLDivElement>(null);
 	const [initialize, instance] = useOverlayScrollbars({ ...osOptions });
 
-	function isScrollbarInitialized() {
-		const osInstance = instance();
-		return !!osInstance && !osInstance.state().destroyed;
-	}
-
 	useEffect(() => {
-		// Kill scrollbar, scrollable false now
-		if (!scrollable) {
-			if (isScrollbarInitialized()) {
-				instance()?.destroy();
-			}
-
-			if (ref) {
-				ref.current = ourRef.current;
-			}
+		const host = ourRef.current;
+		if (!host) {
 			return;
 		}
 
-		if (!isScrollbarInitialized() && ourRef.current) {
-			// Initialize OS with prepared containers, if we don't do that,
-			// UI will instanly crash if you try to change they content...
+		if (scrollable) {
+			// Initialize OS with prepared containers, so it doesn't move React nodes
 			initialize({
-				target: ourRef.current,
+				target: host,
 				elements: {
 					viewport: (host) => host.querySelector('[data-os-viewport]') as HTMLDivElement,
 					content: (viewport) => viewport.querySelector('[data-os-content]') as HTMLDivElement,
@@ -88,22 +75,17 @@ export function Section(props: SectionProps) {
 			});
 		}
 
-		// Forward real scrollable container ref, if section scrollable (OS is initialized)
-		// Or just send ref created by useRef
 		if (ref) {
-			ref.current = (instance()?.elements().viewport as HTMLDivElement) || ourRef.current;
+			ref.current = (instance()?.elements().viewport as HTMLDivElement) ?? host;
 		}
 
 		return () => {
-			if (isScrollbarInitialized()) {
-				instance()?.destroy();
-			}
-
+			instance()?.destroy();
 			if (ref) {
-				ref.current = ourRef.current;
+				ref.current = host;
 			}
 		};
-	}, [children, scrollable, ref]);
+	}, [scrollable, ref, initialize, instance]);
 
 	return (
 		<section
