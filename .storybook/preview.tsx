@@ -6,8 +6,9 @@ import previewTheme from './previewTheme.ts';
 import '../styles/main.scss';
 // Components styles
 import '../lib/components/main.scss';
-// Storybook specific
-import '../styles/storybook.scss';
+// Fonts
+import '../styles/fonts/main.scss';
+import '../styles/fonts/fontawesome/FontAwesome.css';
 
 import { Controls, Description, Primary, Subtitle } from '@storybook/addon-docs/blocks';
 

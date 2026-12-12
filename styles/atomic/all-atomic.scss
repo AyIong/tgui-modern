@@ -1,12 +1,10 @@
-@use "sass:meta";
-
 // Loads in all atomic styles
-@include meta.load-css("./candystripe.scss");
-@include meta.load-css("./centered-image.scss");
-@include meta.load-css("./color.scss");
-@include meta.load-css("./debug-layout.scss");
-@include meta.load-css("./fit-text.scss");
-@include meta.load-css("./helpers.scss");
-@include meta.load-css("./links.scss");
-@include meta.load-css("./outline.scss");
-@include meta.load-css("./text.scss");
+@use "./candystripe.scss";
+@use "./centered-image.scss";
+@use "./color.scss";
+@use "./debug-layout.scss";
+@use "./fit-text.scss";
+@use "./helpers.scss";
+@use "./links.scss";
+@use "./outline.scss";
+@use "./text.scss";

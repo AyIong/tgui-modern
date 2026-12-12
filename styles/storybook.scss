@@ -1,7 +1,0 @@
-@use "sass:meta";
-
-// Inter and JetBrains fonts
-@include meta.load-css("./fonts/index.scss");
-
-// FontAwesome
-@include meta.load-css("./fonts/fontawesome/FontAwesome.css");

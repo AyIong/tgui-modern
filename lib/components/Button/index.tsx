@@ -85,7 +85,7 @@ export function ButtonContainer(props: ButtonBaseProps) {
   );
 
   if (tooltip) {
-    <Tooltip content={tooltip} position={tooltipPosition}>
+    <Tooltip content={tooltip} position={tooltipPosition || 'top'}>
       {finalButtonContainer}
     </Tooltip>;
   }

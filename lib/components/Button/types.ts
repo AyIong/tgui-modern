@@ -28,6 +28,7 @@ export type ButtonBaseProps = Partial<{
   variant: 'filled' | 'outlined' | 'transparent';
   /** A fancy, boxy tooltip, which appears when hovering over the button */
   tooltip: ReactNode;
+  /** And his position */
   tooltipPosition: Placement;
 }> &
   ButtonInteractionProps &

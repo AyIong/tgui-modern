@@ -27,6 +27,7 @@ export function ImageButton(props: ImageButtonProps) {
     disabled,
     description,
     tooltip,
+    tooltipPosition,
     asset,
     base64,
     dmIcon,
@@ -44,7 +45,7 @@ export function ImageButton(props: ImageButtonProps) {
     onRightClick,
   });
 
-  let button = (
+  const button = (
     <div
       className={classes([
         'imagebutton',
@@ -84,10 +85,10 @@ export function ImageButton(props: ImageButtonProps) {
     </div>
   );
 
-  const tooltipProps =
-    typeof tooltip === 'string' ? { content: tooltip, placement: 'bottom' } : tooltip;
-  if (tooltipProps) {
-    button = <Tooltip {...tooltipProps}>{button}</Tooltip>;
+  if (tooltip) {
+    <Tooltip content="tooltip" position={tooltipPosition || 'bottom'}>
+      {button}
+    </Tooltip>;
   }
 
   return button;

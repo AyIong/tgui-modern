@@ -114,13 +114,7 @@ export const Default: Story = {
           <Section
             key={title}
             title={title}
-            buttons={
-              <Button
-                tooltip={{ content: 'Refresh', position: 'top' }}
-                startIcon={{ name: 'arrows-rotate' }}
-                onClick={refresh}
-              />
-            }
+            buttons={<Button tooltip="Refresh" startIcon="arrows-rotate" onClick={refresh} />}
           >
             {content}
           </Section>

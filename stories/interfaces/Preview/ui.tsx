@@ -54,7 +54,7 @@ function Content() {
             </Modal>
             <Button
               startIcon={{ animation: 'fade', name: 'gamepad' }}
-              tooltip={{ content: 'This is a tooltip' }}
+              tooltip="This is a tooltip"
               onClick={() => setModalOpen(true)}
             >
               Button
@@ -143,10 +143,7 @@ function Content() {
               >
                 Do nothing
               </Button>
-              <Button
-                startIcon={{ name: 'times' }}
-                tooltip={{ content: 'This button do nothing.' }}
-              />
+              <Button startIcon={{ name: 'times' }} tooltip="This button do nothing." />
             </>
           }
         >

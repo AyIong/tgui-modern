@@ -78,7 +78,7 @@
       "default": "./styles/*"
     },
     "./fonts": {
-      "default": "./styles/fonts/index.scss"
+      "default": "./styles/fonts/main.scss"
     },
     "./fonts/fontawesome": {
       "default": "./styles/fonts/fontawesome/FontAwesome.css"
@@ -87,7 +87,8 @@
   "files": [
     "assets",
     "dist",
-    "styles"
+    "styles",
+    "tools/migrations"
   ],
   "keywords": [
     "TGUI",
@@ -98,6 +99,6 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tgstation/tgui-modern.git"
+    "url": "git+https://github.com/AyIong/tgui-modern.git"
   }
 }

@@ -54,10 +54,7 @@ export const FilledDefault: Story = {
         onClick={() => setSelected(!selected)}
         onRightClick={() => setDisabled(!disabled)}
         selected={selected}
-        tooltip={{
-          content: 'Also, you can Right Click on it',
-          position: 'bottom',
-        }}
+        tooltip="Also, you can Right Click on it"
       >
         Hover me
       </ImageButton>
@@ -70,7 +67,7 @@ export const FilledFluid: Story = {
     fluid: true,
     children: 'ImageButton',
     base64: soulFishImage,
-    tooltip: { content: 'Also, you can Right Click on it', position: 'bottom' },
+    tooltip: 'Also, you can Right Click on it',
   },
 
   render: (args) => {
@@ -157,7 +154,7 @@ export const Mixed: Story = {
         onRightClick={() => setDisabled(!disabled)}
         selected={selected}
         description={info}
-        tooltip={{ content: compact && info, position: 'bottom' }}
+        tooltip="Also, you can Right Click on it"
       >
         {'ImageButton'}
       </ImageButton>

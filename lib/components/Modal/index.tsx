@@ -68,7 +68,7 @@ export function Modal(props: ModalProps) {
                     className="modal-header--button"
                     variant="transparent"
                     startIcon="times"
-                    tooltip={{ content: 'Close', position: 'top' }}
+                    tooltip="Close"
                     onClick={onClose}
                   />
                 )}
