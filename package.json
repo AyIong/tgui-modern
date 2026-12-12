@@ -68,6 +68,9 @@
 		"./components": {
 			"import": "./dist/components/index.js"
 		},
+		"./hooks": {
+			"import": "./dist/hooks/index.js"
+		},
 		"./styles": {
 			"default": "./styles/main.scss"
 		},
