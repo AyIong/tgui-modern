@@ -1,16 +1,7 @@
 import type { ReactNode } from 'react';
-import type { CssColors } from 'tgui-modern/common/constants';
+import type { BackgroundProps } from './Background/types';
 
 export type ViewProps = { scale: number; positionX: number; positionY: number };
-
-export type BackgroundProps = {
-  /** URL of an infinitely tiled background that follows pan and zoom */
-  src: string;
-  /** Background tile size in px at scale 1 */
-  tileSize?: number;
-  /** Background color. Best looking if SVG used. */
-  color?: CssColors;
-};
 
 export type InfinitePlaneProps = Partial<{
   minScale: number;
@@ -35,18 +26,4 @@ export type InfinitePlaneProps = Partial<{
   buttons: ReactNode;
   /** Controls at the bottom of the side panel */
   buttonsBottom: ReactNode;
-}>;
-
-export type ItemProps = {
-  children: ReactNode;
-  /** Hotizontal position in px or any CSS length */
-  x: number | string;
-  /** Vertical position in px or any CSS length */
-  y: number | string;
-} & Partial<{
-  className: string;
-  /** Keeps the view centered on this item */
-  tracked: boolean;
-  /** Hides item via CSS */
-  hidden: boolean;
 }>;

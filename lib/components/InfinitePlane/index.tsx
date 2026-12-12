@@ -1,21 +1,15 @@
 import { useLocalStorage } from '@uidotdev/usehooks';
-import { useEffect, useRef, useState } from 'react';
-import {
-  KeepScale,
-  MiniMap,
-  TransformComponent,
-  TransformWrapper,
-  useControls,
-  useTransformComponent,
-} from 'react-zoom-pan-pinch';
-import { colorClassName } from 'tgui-modern/common/color';
-import { clamp01 } from 'tgui-modern/common/math';
+import { useState } from 'react';
+import { MiniMap, TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
 import { classes } from 'tgui-modern/common/react';
 import { debounce } from 'tgui-modern/common/timer';
 import { Button } from '../Button';
 import { Image } from '../Image';
+import { Background } from './Background';
+import { Controls } from './Controls';
 import { defaultStorageKey, loadView } from './helpers';
-import type { BackgroundProps, InfinitePlaneProps, ItemProps, ViewProps } from './types';
+import { Item } from './Item';
+import type { InfinitePlaneProps, ViewProps } from './types';
 
 /**
  * ## InfinitePlane
@@ -133,86 +127,6 @@ export function InfinitePlane(props: InfinitePlaneProps) {
         </div>
       </div>
     </TransformWrapper>
-  );
-}
-
-function Background(props: BackgroundProps) {
-  const { src, tileSize, color } = props;
-
-  // The hook only re-evaluates on transform, so take a copy of the state
-  // and render outside of it to react to prop changes too.
-  const view = useTransformComponent(({ state }) => ({ ...state }));
-  const tileSizeFinal = tileSize || 64;
-
-  return (
-    <div
-      className={classes('infiniteplane-background', colorClassName(color || 'gray'))}
-      style={{
-        maskImage: `url(${src})`,
-        maskSize: `${tileSizeFinal * view.scale}px`,
-        maskPosition: `${view.positionX}px ${view.positionY}px`,
-      }}
-    />
-  );
-}
-
-function Controls(props) {
-  const { maxScale } = props;
-
-  const { zoomIn, zoomOut, centerView } = useControls();
-  const scale = useTransformComponent(({ state }) => state.scale);
-
-  return (
-    <div className="infiniteplane-controls">
-      <Button startIcon="minus" variant="outlined" onClick={() => zoomOut(maxScale)} />
-      <Button
-        fluid
-        variant="outlined"
-        overflow="hidden"
-        textAlign="center"
-        onClick={() => centerView()}
-      >
-        <div
-          className="infiniteplane-controls--zoom"
-          style={{ width: `${clamp01(scale / maxScale) * 100}%` }}
-        />
-        Center
-      </Button>
-      <Button variant="outlined" startIcon="plus" onClick={() => zoomIn(maxScale)} />
-    </div>
-  );
-}
-
-function Item(props: ItemProps) {
-  const { x, y, tracked, hidden, className, children } = props;
-
-  const elementRef = useRef<HTMLDivElement>(null);
-  const { zoomToElement, instance } = useControls();
-
-  function toLength(value: number | string) {
-    return typeof value === 'number' ? `${value}px` : value;
-  }
-
-  useEffect(() => {
-    if (tracked && !hidden && elementRef.current) {
-      const { scale } = instance.state;
-      zoomToElement(elementRef.current, scale, 1000, 'linear');
-    }
-  }, [x, y, tracked, hidden]);
-
-  return (
-    <div
-      ref={elementRef}
-      className={classes(['infiniteplane-item', className])}
-      style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        transform: `translate(${toLength(x)}, ${toLength(y)}) scale(var(--map-button-scale, 1))`,
-      }}
-    >
-      <KeepScale>{children}</KeepScale>
-    </div>
   );
 }
 
