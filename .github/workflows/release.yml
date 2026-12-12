@@ -38,7 +38,7 @@ jobs:
         run: npm pkg set version="${{ steps.meta.outputs.version }}"
 
       - name: Build project
-        run: bun build-rslib
+        run: bun build:rslib
 
       - name: Publish to npm
         uses: JS-DevTools/npm-publish@v3
