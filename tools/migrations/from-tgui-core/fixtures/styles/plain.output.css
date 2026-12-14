@@ -1,0 +1,16 @@
+@import "tgui-modern/styles/main.scss";
+
+.button.selected {
+  background: var(--color-green);
+}
+
+/* TODO(tgui-modern): ".Button--compact" has no equivalent in tgui-modern */
+.Button--compact {
+  padding: 0;
+}
+
+.table-cell.collapsing,
+.table-row {
+  color: var(--border-color-primary);
+  background: var(--section-background);
+}

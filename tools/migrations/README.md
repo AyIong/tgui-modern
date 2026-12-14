@@ -74,3 +74,22 @@ bun run test:migrations      # fixtures in from-tgui-core/fixtures
 
 Fixtures are `*.input.*` → `*.output.*` pairs; a fixture without an output must be left untouched
 by the codemod. After changing rules, review the regenerated outputs by eye before committing them.
+
+## Stylesheets (`.scss` / `.css`)
+
+`tgui-modern migrate` also rewrites stylesheets (disable with `--no-styles`, only styles with `--styles-only`, extensions via `--style-ext`).
+
+| What                                 | Example                                                                                                                                                                                                                 |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Component classes                    | `.Button` -> `.button`, `.Button__content` -> `.button-content`, `.Section__title` -> `.section-title`                                                                                                                  |
+| Nested BEM                           | `.Button { &__content {} }` -> `.button { &-content {} }`                                                                                                                                                               |
+| Modifiers become state classes       | `.Button--fluid` -> `.button.fluid`, `&--fluid` -> `&.fluid`                                                                                                                                                            |
+| Colors                               | `.Button--color--good` -> `.button.pal-good` (also in `@each` loops with `#{...}`)                                                                                                                                      |
+| Renamed blocks                       | `.Flex` -> `.stack`, `.RestrictedInput` -> `.input-restricted`, `.TextArea` -> `.input-textarea`, `.Layout__content` -> `.layout-content`                                                                               |
+| CSS variables                        | `--color-text` -> `--text-color`, `--color-primary` -> `--primary-color`, `--color-base` -> `--background-color`, `--border-radius-small` -> `--border-radius-2`, `--border-thickness-small` -> `--border-width-2`, ... |
+| Style imports                        | `@use "~tgui-core/styles/functions"` -> `tgui-modern/styles/functions`, `vars-components` -> `components`, `all-atomic` -> `atomic/all-atomic`, `url("tgui-core/assets/...")`                                           |
+| `@extend`, `:not(.Button--disabled)` | `@extend .button`, `:not(.disabled)`                                                                                                                                                                                    |
+
+SCSS functions (`fn.em`, `fn.rem`, `fn.bg`, `fn.fg`, `fn.lighten`, `fn.darken`, `fn.num`) have the same names in both packages, so only the `@use` path changes. Their results differ (OKLCH instead of HSL), check colors visually.
+
+Things with no equivalent (removed modifiers like `Button--compact`, `Dialog*`, `MenuBar__*`, HSL variables such as `--primary-hue`, component variables like `--button-*`, `--tab-*`) are left as is and get a `TODO(tgui-modern)` comment. Limits: selectors inside `@mixin` bodies using `&__x`, class names written in JS/TSX strings (`className="Button--fluid"`) and `.sass` files are not migrated. Mapping tables: `from-tgui-core/style-rules.cjs`.

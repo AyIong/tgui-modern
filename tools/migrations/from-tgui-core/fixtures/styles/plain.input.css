@@ -1,0 +1,15 @@
+@import "tgui-core/styles/main.scss";
+
+.Button--selected {
+  background: var(--color-green);
+}
+
+.Button--compact {
+  padding: 0;
+}
+
+.Table__cell--collapsing,
+.Table__row {
+  color: var(--color-border-primary);
+  background: var(--color-section);
+}

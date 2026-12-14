@@ -1,0 +1,69 @@
+@use "~tgui-modern/styles/functions" as fn;
+@use "tgui-modern/styles/colors";
+@use "tgui-modern/styles/components";
+@use "tgui-modern/styles/atomic/color";
+
+.button {
+  color: var(--text-color);
+  background: var(--primary-color);
+  border-radius: var(--border-radius-2);
+  border: var(--border-width-2) solid var(--border-color);
+  padding: var(--space-s);
+  height: var(--base-height);
+
+  &-content {
+    margin: 0 var(--space-m);
+    width: fn.em(14px);
+  }
+
+  &.fluid {
+    width: 100%;
+  }
+
+  &.pal-good {
+    color: white;
+  }
+
+  &:hover {
+    color: var(--text-color-translucent);
+  }
+
+  .icon {
+    opacity: 0.5;
+  }
+}
+
+.section-title,
+.stack-item {
+  color: var(--color-label);
+}
+
+.button.circular:not(.disabled) {
+  border-radius: var(--border-radius-c);
+}
+
+.noticebox.type-danger .noticebox {
+  color: var(--color-bad);
+}
+
+.stack.inline {
+  display: flex;
+}
+
+.labeledlist-row .labeledlist-cell.nowrap {
+  white-space: nowrap;
+}
+
+.MyWindow {
+  &__header {
+    color: var(--color-gold);
+  }
+
+  .button {
+    margin: 0;
+  }
+}
+
+.Foo {
+  @extend .section-title;
+}

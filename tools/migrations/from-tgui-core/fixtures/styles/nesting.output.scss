@@ -1,0 +1,67 @@
+.imagebutton {
+  &-inner {
+    color: red;
+  }
+
+  &-inner--image {
+    // TODO(tgui-modern): "ImageButton__image--fallback" is .imagebutton-fallback in tgui-modern, it can not be written as "&…" under .imagebutton-inner--image; move it out of the nesting
+    &--fallback {
+      color: blue;
+    }
+  }
+
+  &.fluid {
+    &:hover {
+      color: green;
+    }
+  }
+
+  &.pal-good {
+    color: lime;
+  }
+}
+
+.section {
+  position: relative;
+
+  &-content {
+    // TODO(tgui-modern): ".Section__content--stretchContents" has no equivalent in tgui-modern
+    &--stretchContents {
+      flex: 1;
+    }
+  }
+
+  &.fill,
+  &.fitted {
+    height: 100%;
+  }
+
+  @media (max-width: 100px) {
+    &-title {
+      display: none;
+    }
+  }
+}
+
+.dropdown {
+  &-menu {
+    max-height: 10em;
+  }
+
+  // TODO(tgui-modern): ".Dropdown__input" has no equivalent in tgui-modern
+  &__input {
+    color: red;
+  }
+}
+
+.input-restricted {
+  &--invalid {
+    color: red;
+  }
+}
+
+@each $color-name, $color-value in $colors {
+  .button.pal-#{$color-name} {
+    --color: #{$color-value};
+  }
+}
