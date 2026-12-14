@@ -1040,8 +1040,8 @@ function FuzzySearchStory(props: FuzzySearchProps) {
 			<Input value={query} onChange={setQuery} placeholder="Begin writing..." />
 			<Box mt={2}>
 				{results.length === 0 && query !== '' && <div>No entries</div>}
-				{results.map((item) => (
-					<Box key={item}>{item}</Box>
+				{results.map((item, index) => (
+					<Box key={`${item}-${index}`}>{item}</Box>
 				))}
 			</Box>
 		</Box>

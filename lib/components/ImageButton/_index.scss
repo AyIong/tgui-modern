@@ -9,6 +9,7 @@
 	--imagebutton-border-radius: var(--border-radius-2);
 	// Image
 	--image-size: 64px; // Default value. Can be overriden with inline style
+	--asset-transform: scale(var(--asset-scale, 1));
 	--image-margin: var(--space-s);
 	--image-transition-duration: var(--transition-time-medium);
 	// Content
@@ -29,12 +30,12 @@
 
 		&:hover {
 			--imagebutton-bg-color: #{fn.oklch-from(bg-color, $a: 0.33)};
-			--image-transform: translateY(calc(-1 * var(--image-margin) * 0.75));
+			--image-transform: translateY(calc(-1 * var(--image-margin) * 0.75)) var(--asset-transform);
 		}
 
 		&:active {
 			/* biome-ignore lint/complexity/noImportantStyles: <I don't want to duplicate that> */
-			--image-transform: none !important;
+			--image-transform: var(--asset-transform, none) !important;
 			--image-transition-duration: 0s;
 		}
 	}
@@ -55,15 +56,16 @@
 
 			img,
 			.imagebutton-fallback {
-				aspect-ratio: 1;
 				display: flex;
 				align-items: center;
 				justify-content: center;
 				width: var(--image-size);
+				height: var(--image-size);
 				color: var(--fg-color);
 				// Used pixels cause image sizes in px
 				filter: drop-shadow(0 3px 0 oklch(0 0 0 / 0.5)) var(--image-filter, none);
-				transform: var(--image-transform, none);
+				transform: var(--image-transform, var(--asset-transform, none));
+				transform-origin: top left;
 				transition: transform var(--image-transition-duration);
 			}
 		}
@@ -130,7 +132,7 @@
 			&.alternative {
 				pointer-events: none;
 				inset: 0 0 auto 0;
-				margin-top: calc(var(--image-margin) * 0.5);
+				margin: calc(var(--image-margin) * 0.25) var(--space-sm);
 				/** Text outline. Sort of. What a mess... */
 				text-shadow:
 					0px var(--text-shadow-thickness) var(--text-shadow-blur) var(--text-shadow-color),
@@ -147,7 +149,7 @@
 // MARK: Fluid
 .imagebutton.fluid {
 	/* biome-ignore lint/complexity/noImportantStyles: <Prevent image overflow by transform> */
-	--image-transform: none !important;
+	--image-transform: var(--asset-transform, none) !important;
 
 	display: flex;
 	border: var(--imagebutton-border);

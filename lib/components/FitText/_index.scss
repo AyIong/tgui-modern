@@ -2,6 +2,7 @@
 	--max-size: var(--font-size-max, var(--font-size));
 	--scaled-size: clamp(var(--font-size-min), calc(var(--max-size) * var(--scale)), var(--max-size));
 
+	contain: inline-size;
 	width: 100%;
 	font-size: var(--scaled-size);
 

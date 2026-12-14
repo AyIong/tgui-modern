@@ -16,7 +16,7 @@ export { Dropdown } from './Dropdown';
 export { FitText } from './FitText';
 export { Floating } from './Floating';
 export { Icon } from './Icon';
-export type { IconProps } from './Icon/types';
+export type { IconNamesUnion, IconProps } from './Icon/types';
 export { Image } from './Image';
 export { ImageButton } from './ImageButton';
 export { InfinitePlane } from './InfinitePlane';

@@ -774,32 +774,11 @@ module.exports = function transformer(file, api, options) {
 		markChanged();
 	}
 
-	/** asset + assetSize -> asset={{ src, size }} */
+	/** asset + assetSize -> asset  */
 	function migrateImageButtonAsset(path, opening) {
-		const assetAttr = getAttr(opening, 'asset');
 		const sizeAttr = getAttr(opening, 'assetSize');
-		if (!assetAttr) {
-			if (sizeAttr) {
-				removeAttr(opening, 'assetSize');
-				markChanged();
-			}
-			return;
-		}
-		const asset = valueExpr(assetAttr);
-		if (asset.type === 'ObjectExpression') return; // already migrated
-		const entries = [['src', asset]];
-		if (sizeAttr) entries.push(['size', valueExpr(sizeAttr)]);
-		let value;
-		if (asset.type === 'ArrayExpression') value = objectOf(entries);
-		else if (isSimpleExpr(asset)) value = orUndefined(cloneSimple(asset), objectOf(entries));
-		else {
-			addTodo(
-				path,
-				'ImageButton: complex `asset` expression; migrate to `asset={{ src, size }}` by hand.',
-			);
-			return;
-		}
-		replaceAttr(opening, 'asset', makeAttr('asset', value));
+		if (!sizeAttr) return;
+
 		removeAttr(opening, 'assetSize');
 		markChanged();
 	}

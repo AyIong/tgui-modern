@@ -33,6 +33,14 @@
 			border-radius: var(--layout-border-radius) var(--layout-border-radius) 0 0;
 			box-shadow: inset var(--shadow-medium) var(--layout-shadow-color);
 		}
+
+		&.dimmed:after {
+			content: "";
+			pointer-events: none;
+			position: absolute;
+			inset: 0;
+			background-color: fn.oklch-from(background-color, $a: 0.5);
+		}
 	}
 
 	.resize-handler {

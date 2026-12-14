@@ -14,6 +14,7 @@
 	display: inline-flex;
 	align-items: center;
 	white-space: nowrap;
+	line-height: fn.em(14px);
 	min-height: var(--base-height);
 	padding: var(--space-xs) var(--space-s);
 	border-radius: var(--button-border-radius);
@@ -25,9 +26,12 @@
 		flex: 1;
 		overflow: hidden;
 		text-overflow: ellipsis;
-		line-height: fn.em(14px);
 		margin: 0 var(--button-content-padding);
 		z-index: 1;
+	}
+
+	&.fluid {
+		width: 100%;
 	}
 
 	// Make icon-only buttons simmetrical
@@ -61,10 +65,12 @@
 // MARK: Variants: Transparent
 .button.transparent {
 	--button-disabled-opacity: 0.75;
-	color: var(--fg-color);
+	color: oklch(from var(--fg-color) l 0.025 h / 0.9);
 
-	&:hover {
+	&:hover,
+	&.pal-good {
 		background-color: fn.oklch-from(bg-color, $a: 0.33);
+		color: var(--fg-color);
 		transition-duration: 0s;
 	}
 

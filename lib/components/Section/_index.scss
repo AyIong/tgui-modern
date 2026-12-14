@@ -58,6 +58,10 @@
 		inset: 0;
 		padding: var(--section-padding);
 
+		.fill & {
+			height: 100%;
+		}
+
 		&-wrapper {
 			--wrapper-br: var(--border-radius-3);
 

@@ -4,11 +4,13 @@
 	--stripes: oklch(0 0 0 / 0.1);
 
 	display: flex;
+	align-items: center;
 	font-weight: bold;
 	font-style: italic;
+	line-height: 1;
 	gap: var(--space-m);
 	padding: var(--space-sm) var(--space-m);
-	background-color: fn.oklch-from(bg-color, $c: -0.033);
+	background-color: fn.oklch-from(bg-color, $l: -0.035, $c: -0.033);
 	background-image: repeating-linear-gradient(
 		-45deg,
 		transparent 0 fn.rem(10px),

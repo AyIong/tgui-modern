@@ -59,7 +59,7 @@ export function Stack(props: StackProps) {
 			className={classes(
 				className,
 				'stack',
-				fill && 'fill',
+				fill && 'stack-fill',
 				vertical && 'vertical',
 				reverse && 'reverse',
 				inlineFlex && 'inline',

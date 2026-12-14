@@ -46,6 +46,11 @@ export function ImageButton(props: ImageButtonProps) {
 		onRightClick,
 	});
 
+	let assetSize: number = 1;
+	if (asset) {
+		assetSize = Number(asset[0].match(/(?<size>\d+)x\1$/)?.groups?.size);
+	}
+
 	let button = (
 		<div
 			className={classes([
@@ -60,6 +65,7 @@ export function ImageButton(props: ImageButtonProps) {
 			{...computeBoxProps({
 				style: {
 					'--image-size': imageSize && `${imageSize}px`,
+					'--asset-scale': imageSize && imageSize / assetSize,
 					...style,
 				},
 				...rest,

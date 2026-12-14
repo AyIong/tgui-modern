@@ -17,6 +17,9 @@ import type { IconNamesUnion, IconProps, IconStackProps } from './types';
  */
 export function Icon(props: IconProps) {
 	const { name, size, className, rotation, animation, ...rest } = props;
+	if (name === null) {
+		return; // Why are you doing this?
+	}
 
 	const customStyle = rest.style || {};
 	if (size) {

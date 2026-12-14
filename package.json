@@ -1,7 +1,7 @@
 {
 	"name": "tgui-modern",
 	"description": "SS13 React Component Kit",
-	"version": "0.1.4",
+	"version": "0.0.0",
 	"type": "module",
 	"license": "MIT",
 	"author": "aylong, jlsnow301, stylemistake",
@@ -10,6 +10,9 @@
 	},
 	"homepage": "https://github.com/AyIong/tgui-modern",
 	"packageManager": "bun@1.4.2",
+	"browserslist": [
+		"edge >= 143"
+	],
 	"sideEffects": false,
 	"scripts": {
 		"create-component": "bun tools/create_component.js",

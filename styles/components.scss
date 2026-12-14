@@ -31,6 +31,14 @@
 	flex-direction: column;
 }
 
+[data-os-content="true"] {
+	pointer-events: none;
+
+	> * {
+		pointer-events: all;
+	}
+}
+
 .os-scrollbar {
 	--os-size: var(--space-m);
 	--os-padding-axis: var(--space-m);

@@ -13,7 +13,7 @@
 	caret-color: var(--secondary-color);
 	width: var(--base-input-width);
 	height: var(--base-height);
-	padding: var(--space-m);
+	padding: fn.em(5px) var(--space-m);
 	background-color: var(--input-background-color);
 	color: var(--input-color);
 	outline: var(--border-width-1) solid #{fn.oklch-from(input-border-color, $l: 0.05)};
@@ -45,5 +45,9 @@
 
 	&.monospace {
 		font-family: var(--font-family-mono);
+	}
+
+	&.fluid {
+		width: 100%;
 	}
 }

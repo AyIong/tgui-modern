@@ -1,5 +1,9 @@
-import createFuzzySearch from '@nozbe/microfuzz';
-import { useCallback, useState } from 'react';
+import createFuzzySearchModule from '@nozbe/microfuzz';
+import { useMemo, useState } from 'react';
+
+const createFuzzySearch =
+	(createFuzzySearchModule as unknown as { default?: typeof createFuzzySearchModule }).default ??
+	createFuzzySearchModule;
 
 interface UseFuzzySearchProps<T> {
 	/** An input array to match */
@@ -26,12 +30,13 @@ export function useFuzzySearch<T>(options: UseFuzzySearchProps<T>) {
 	const [query, setQuery] = useState('');
 	const [results, setResults] = useState<T[]>([]);
 
-	const fuzzySearch = useCallback(
-		createFuzzySearch(searchArray, {
-			getText: (item: T) => [getSearchString(item)],
-			strategy: matchStrategy,
-		}),
-		[searchArray, getSearchString],
+	const fuzzySearch = useMemo(
+		() =>
+			createFuzzySearch(searchArray, {
+				getText: (item: T) => [getSearchString(item)],
+				strategy: matchStrategy,
+			}),
+		[searchArray, getSearchString, matchStrategy],
 	);
 
 	function handleSearch(value: string) {

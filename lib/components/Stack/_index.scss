@@ -2,12 +2,12 @@
 	display: flex;
 	gap: var(--space-m);
 
-	&.inline {
-		display: inline-flex;
+	&-fill {
+		height: 100%;
 	}
 
-	&.fill {
-		height: 100%;
+	&.inline {
+		display: inline-flex;
 	}
 
 	&.vertical {
