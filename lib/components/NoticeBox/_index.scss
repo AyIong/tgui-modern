@@ -24,6 +24,10 @@
 		font-size: fn.rem(16px);
 	}
 
+	&-content {
+		flex: 1;
+	}
+
 	// Stack uses gap, so removing internal margin
 	// Also remove it if used inside Window but outside Window.Content
 	.stack & {

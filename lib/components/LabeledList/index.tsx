@@ -65,7 +65,7 @@ function LabeledListItem(props: LabeledListItemProps) {
 			>
 				{children}
 			</Box>
-			{buttons && <td className="labeledlist-buttons">{buttons}</td>}
+			{buttons && <div className="labeledlist-buttons">{buttons}</div>}
 		</div>
 	);
 }

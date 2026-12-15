@@ -31,12 +31,12 @@
 	flex-direction: column;
 }
 
-[data-os-content="true"] {
+[data-overlayscrollbars-viewport] {
 	pointer-events: none;
+}
 
-	> * {
-		pointer-events: all;
-	}
+[data-overlayscrollbars-content] > * {
+	pointer-events: all;
 }
 
 .os-scrollbar {
