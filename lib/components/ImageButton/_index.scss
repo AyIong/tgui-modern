@@ -8,7 +8,6 @@
 	var(--imagebutton-border-color);
 	--imagebutton-border-radius: var(--border-radius-2);
 	// Image
-	--image-size: 64px; // Default value. Can be overriden with inline style
 	--asset-transform: scale(var(--asset-scale, 1));
 	--image-margin: var(--space-s);
 	--image-transition-duration: var(--transition-time-medium);

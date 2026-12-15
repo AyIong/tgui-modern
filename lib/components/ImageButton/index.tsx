@@ -45,7 +45,8 @@ export function ImageButton(props: ImageButtonProps) {
 		onRightClick,
 	});
 
-	let assetSize: number = 1;
+	const imageSizeFinal = imageSize || 64;
+	let assetSize: number = imageSizeFinal;
 	if (asset) {
 		assetSize = Number(asset[0].match(/(?<size>\d+)x\1$/)?.groups?.size);
 	}
@@ -64,8 +65,8 @@ export function ImageButton(props: ImageButtonProps) {
 			{...computeBoxProps({
 				...rest,
 				style: {
-					'--image-size': imageSize && `${imageSize}px`,
-					'--asset-scale': imageSize && imageSize / assetSize,
+					'--image-size': `${imageSizeFinal}px`,
+					'--asset-scale': imageSizeFinal / assetSize,
 					...rest.style,
 				},
 			})}

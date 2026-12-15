@@ -1,8 +1,10 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef } from 'react';
 import { getCssVariableValue } from 'tgui-modern/common/css';
 import { classes } from 'tgui-modern/common/react';
 import { unit } from 'tgui-modern/common/ui';
 import type { FitTextProps } from './types';
+
+const EPSILON = 0.001;
 
 export function FitText(props: FitTextProps) {
 	const { children, ellipsis, maxFontSize, minFontSize } = props;
@@ -10,40 +12,64 @@ export function FitText(props: FitTextProps) {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const textRef = useRef<HTMLSpanElement>(null);
 
-	const [scale, setScale] = useState(1);
+	const textWidthRef = useRef(0);
+	const scaleRef = useRef(-1);
 
-	useLayoutEffect(() => {
+	const applyScale = useCallback(() => {
 		const container = containerRef.current;
-		const text = textRef.current;
-
-		if (!container || !text) {
+		if (!container) {
 			return;
 		}
 
-		function getScale() {
-			if (!container || !text) {
-				return;
-			}
+		const textWidth = textWidthRef.current;
+		const nextScale = textWidth > 0 ? Math.min(1, container.clientWidth / textWidth) : 1;
 
-			const containerWidth = container.clientWidth;
-			text.style.whiteSpace = 'nowrap';
-			text.style.fontSize = unit(maxFontSize || `${getCssVariableValue('font-size')}px`) as string;
-
-			const textWidth = text.scrollWidth;
-			text.style.whiteSpace = '';
-			text.style.fontSize = '';
-
-			const nextScale = textWidth > 0 ? containerWidth / textWidth : 1;
-			setScale((prev) => (Math.abs(prev - nextScale) > 0.001 ? nextScale : prev));
+		if (Math.abs(nextScale - scaleRef.current) < EPSILON) {
+			return;
 		}
 
-		getScale();
+		scaleRef.current = nextScale;
+		container.style.setProperty('--scale', String(nextScale));
+	}, []);
 
-		const observer = new ResizeObserver(getScale);
+	const measureText = useCallback(() => {
+		const text = textRef.current;
+		if (!text) {
+			return;
+		}
+
+		const { style } = text;
+		style.display = 'inline-block';
+		style.whiteSpace = 'nowrap';
+		style.fontSize = unit(maxFontSize || `${getCssVariableValue('font-size')}px`) as string;
+
+		textWidthRef.current = text.offsetWidth;
+
+		style.display = '';
+		style.whiteSpace = '';
+		style.fontSize = '';
+
+		applyScale();
+	}, [maxFontSize, applyScale]);
+
+	useLayoutEffect(measureText, [children, measureText]);
+
+	useLayoutEffect(() => {
+		const container = containerRef.current;
+		if (!container) {
+			return;
+		}
+
+		const observer = new ResizeObserver(applyScale);
 		observer.observe(container);
 
-		return () => observer.disconnect();
-	}, [children, minFontSize, maxFontSize, ellipsis]);
+		document.fonts?.addEventListener('loadingdone', measureText);
+
+		return () => {
+			observer.disconnect();
+			document.fonts?.removeEventListener('loadingdone', measureText);
+		};
+	}, [applyScale, measureText]);
 
 	return (
 		<div
@@ -52,7 +78,6 @@ export function FitText(props: FitTextProps) {
 			style={{
 				'--font-size-min': unit(minFontSize || '8px'),
 				'--font-size-max': unit(maxFontSize),
-				'--scale': scale,
 			}}
 		>
 			<span ref={textRef}>{children}</span>
