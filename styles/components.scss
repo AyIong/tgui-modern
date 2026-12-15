@@ -32,14 +32,6 @@
 	flex-direction: column;
 }
 
-[data-overlayscrollbars-viewport] {
-	pointer-events: none;
-}
-
-[data-overlayscrollbars-content] > * {
-	pointer-events: all;
-}
-
 .os-scrollbar {
 	--os-size: var(--space-m);
 	--os-padding-axis: var(--space-m);

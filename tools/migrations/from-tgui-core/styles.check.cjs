@@ -88,6 +88,23 @@ test('@use paths', () => {
 	assert.equal(run(code).code, code);
 });
 
+test('all-atomic imports are removed in every form', () => {
+	for (const line of [
+		"@use '~tgui-core/styles/all-atomic';",
+		'@use "tgui-core/styles/all-atomic.scss";',
+		"@import 'tgui-core/styles/all-atomic';",
+		"@use 'tgui-core/styles/atomic/all-atomic';",
+		"@use 'tgui-core/styles/all-atomic' as *;",
+		"@use 'tgui-core/styles/all-atomic' with ($a: 1);",
+	]) {
+		assert.equal(run(`${line}\n.a { b: c; }\n`).code, '.a { b: c; }\n', line);
+	}
+	assert.match(
+		run("@use 'tgui-core/styles/atomic/color';\n").code,
+		/tgui-modern\/styles\/atomic\/color/,
+	);
+});
+
 test('strings and comments are not treated as selectors', () => {
 	const source =
 		'/* .Button { */\n.a::after { content: ".Button {"; }\n// } .Button\n.b { color: red; }\n';

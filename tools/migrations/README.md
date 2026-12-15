@@ -39,7 +39,7 @@ not format its output) and `tsc`. Running the command twice is safe.
 - `Flex` → `Stack` (`Flex.Item` → `Stack.Item`; `direction` is kept, `Stack` supports it).
   Note: `Stack` adds spacing between items, `Flex` did not.
 - `Dialog` → `Modal`, `Dialog.Button` → `Button`, `Popper` → `Floating` (`isOpen` → `handleOpen`).
-- Dropped silently: `Button` `compact`/`ellipsis`/`verticalAlignContent`, `Dropdown` `autoScroll`/`noChevron`/`over`, `Section` `scrollableHorizontal`, `MenuBar.Dropdown` `entry`, `animated` of `Knob`/`Slider`/`NumberInput`.
+- Dropped silently: `Button` `compact`/`ellipsis`/`verticalAlignContent`, `Dropdown` `autoScroll`/`noChevron`/`over`, `Section` `scrollableHorizontal`, `MenuBar.Dropdown` `entry`, `animated` and `stepPixelSize` of `Knob`/`Slider`/`NumberInput`.
 - `Dropdown fluid` → `width="100%"`, `Collapsible` `icon`/`sideIcon` → `endIcon`, `MenuBar.Dropdown.MenuItem`/`MenuItemToggle` → `MenuBar.Item`.
 - `color={cond ? 'good' : 'transparent'}` → `color={cond && 'good'} variant="transparent"`.
 - `LabeledList.Divider` → `<Divider />` (the import is added; `size` is dropped with a TODO because it
@@ -59,7 +59,7 @@ not format its output) and `tsc`. Running the command twice is safe.
 
 ### What is left as `TODO(tgui-modern)`
 
-Removed props without replacement (`Dropdown` `styledInput`/`searchInput`/…, `Section` `flexGrow`, `Knob` `unclamped`, …), `stepPixelSize` → `sensitivity` (renamed, value needs a look), changed APIs (`InfinitePlane`, `Chart.Line`,
+Removed props without replacement (`Dropdown` `styledInput`/`searchInput`/…, `Section` `flexGrow`, `Knob` `unclamped`, …), changed APIs (`InfinitePlane`, `Chart.Line`,
 `DraggableControl`), `StyleableSection` and non-inline `onChange` handlers. See `from-tgui-core/rules.cjs` for the full list; the rules are plain
 data.
 

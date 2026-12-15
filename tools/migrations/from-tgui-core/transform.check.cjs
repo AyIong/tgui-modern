@@ -44,7 +44,7 @@ test('Button color="transparent"', () => {
 
 test('removed props are dropped without TODO', () => {
 	const out = run(
-		`${imp('Button, Dropdown, Section, Tabs, Knob')}export const a = <><Button compact ellipsis verticalAlignContent="top" /><Button.Confirm confirmColor="bad" /><Dropdown autoScroll noChevron over searchInput menuWidth="auto" /><Section scrollableHorizontal /><Tabs scrollable /><Knob animated onChange={(e, v) => v} /></>;\n`,
+		`${imp('Button, Dropdown, Section, Tabs, Knob')}export const a = <><Button compact ellipsis verticalAlignContent="top" /><Button.Confirm confirmColor="bad" /><Dropdown autoScroll noChevron over searchInput menuWidth="auto" /><Section scrollableHorizontal /><Tabs scrollable /><Knob animated stepPixelSize={4} onChange={(e, v) => v} /></>;\n`,
 	);
 	assert.ok(!out.includes('TODO'));
 	for (const prop of [
@@ -56,21 +56,20 @@ test('removed props are dropped without TODO', () => {
 		'menuWidth',
 		'scrollable',
 		'animated',
+		'stepPixelSize',
 	]) {
 		assert.ok(!out.includes(prop), prop);
 	}
 });
 
-test('Dropdown fluid, Collapsible icons, stepPixelSize', () => {
+test('Dropdown fluid, Collapsible icons', () => {
 	const out = run(
-		`${imp('Dropdown, Collapsible, Slider')}export const a = <><Dropdown fluid /><Dropdown fluid={w} /><Collapsible icon="a" /><Collapsible sideIcon="b" /><Slider stepPixelSize={2} /></>;\n`,
+		`${imp('Dropdown, Collapsible, Slider')}export const a = <><Dropdown fluid /><Dropdown fluid={w} /><Collapsible icon="a" /><Collapsible sideIcon="b" /><Slider /></>;\n`,
 	);
 	assert.ok(out.includes('<Dropdown width="100%" />'));
 	assert.ok(out.includes(`width={w && '100%'}`));
 	assert.ok(out.includes('<Collapsible endIcon="a" />'));
 	assert.ok(out.includes('<Collapsible endIcon="b" />'));
-	assert.ok(out.includes('sensitivity={2}'));
-	assert.ok(out.includes('TODO(tgui-modern): Slider `stepPixelSize`'));
 });
 
 test('Dialog.Button, MenuBar items', () => {

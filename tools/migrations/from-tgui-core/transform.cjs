@@ -992,17 +992,6 @@ module.exports = function transformer(file, api, options) {
 				markChanged();
 			}
 		}
-		for (const [from, [to, message]] of Object.entries(rules.PROP_RENAMES_TODO[canonical] || {})) {
-			const attr = getAttr(opening, from);
-			if (!attr) continue;
-			if (getAttr(opening, to)) {
-				addTodo(path, `${canonical}: \`${from}\` and \`${to}\` are both set; merge by hand.`);
-				continue;
-			}
-			attr.name = j.jsxIdentifier(to);
-			addTodo(path, message);
-			markChanged();
-		}
 		if (canonical === 'Dropdown') migrateDropdownFluid(opening, path);
 		if (canonical === 'Collapsible') migrateCollapsibleIcons(opening, path);
 		if (rules.MENUBAR_ITEMS.includes(canonical)) renameMenuBarItem(el, opening);

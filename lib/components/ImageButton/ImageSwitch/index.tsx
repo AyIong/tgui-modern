@@ -16,8 +16,10 @@ export function ImageSwitch(props: ImageButtonImagesProps) {
 		return <Image src={src} />;
 	}
 
-	if (dmIcon) {
-		return <DmIcon {...dmIcon} fallback={dmIcon.fallback || <Fallback animate icon="toolbox" />} />;
+	if (dmIcon?.icon && dmIcon?.icon_state) {
+		return (
+			<DmIcon {...dmIcon} fallback={dmIcon?.fallback || <Fallback animate icon="toolbox" />} />
+		);
 	}
 
 	if (asset) {

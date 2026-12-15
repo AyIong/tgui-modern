@@ -119,31 +119,9 @@ const PROP_REMOVE = {
 	Tabs: ['scrollable'],
 	'Button.Confirm': ['confirmColor'],
 	'MenuBar.Dropdown': ['entry'],
-	Knob: ['animated'],
-	Slider: ['animated'],
-	NumberInput: ['animated'],
-};
-
-/** Renames that keep a TODO because the semantics differ. [newName, message] */
-const PROP_RENAMES_TODO = {
-	Knob: {
-		stepPixelSize: [
-			'sensitivity',
-			'Knob `stepPixelSize` -> `sensitivity`: different semantics (px per step vs. multiplier), adjust the value.',
-		],
-	},
-	Slider: {
-		stepPixelSize: [
-			'sensitivity',
-			'Slider `stepPixelSize` -> `sensitivity`: different semantics (px per step vs. multiplier), adjust the value.',
-		],
-	},
-	NumberInput: {
-		stepPixelSize: [
-			'sensitivity',
-			'NumberInput `stepPixelSize` -> `sensitivity`: different semantics (px per step vs. multiplier), adjust the value.',
-		],
-	},
+	Knob: ['animated', 'stepPixelSize'],
+	Slider: ['animated', 'stepPixelSize'],
+	NumberInput: ['animated', 'stepPixelSize'],
 };
 
 /** Sub-components that became `MenuBar.Item`. */
@@ -161,7 +139,6 @@ module.exports = {
 	PROP_RENAMES,
 	PROP_TODOS,
 	PROP_REMOVE,
-	PROP_RENAMES_TODO,
 	MENUBAR_ITEMS,
 	ELEMENT_TODOS,
 	BUTTON_FAMILY,

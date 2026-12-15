@@ -92,7 +92,12 @@ const LOCAL_MODULE = /^(?:(?:\.{1,2}\/)+|[\w.-]+\/)*_?(base|colors|reset)(?:\.s?
  *   (`base.rem(...)` -> `fn.rem(...)`), colors point to tgui-modern/styles/colors.
  */
 function rewriteUseStatements(source, state) {
-	const lines = source.split('\n');
+	const lines = source
+		.replace(
+			/^[ \t]*@(?:use|forward|import)\s+['"]~?tgui-core\/styles\/(?:atomic\/)?all-atomic(?:\.s?css)?['"][^;\n]*;?[ \t]*\n/gm,
+			'',
+		)
+		.split('\n');
 	const out = [];
 	const aliasToFn = new Set(); // namespaces whose function calls become fn.x()
 	let fnInserted = false;
@@ -125,7 +130,7 @@ function rewriteUseStatements(source, state) {
 			out.push(line1('tgui-modern/styles'), line1('tgui-modern/styles/components'));
 			continue;
 		}
-		if (isCore && name === 'all-atomic') {
+		if (isCore && /^(?:atomic\/)?all-atomic$/.test(name)) {
 			state.stats.paths++;
 			continue; // imported by tgui-modern/styles by default
 		}

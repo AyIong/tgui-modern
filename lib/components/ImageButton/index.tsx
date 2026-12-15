@@ -23,7 +23,6 @@ export function ImageButton(props: ImageButtonProps) {
 		buttonsAlt,
 		fluid,
 		color,
-		style,
 		selected,
 		disabled,
 		description,
@@ -63,12 +62,12 @@ export function ImageButton(props: ImageButtonProps) {
 				colorClassName(selected ? 'good' : color),
 			])}
 			{...computeBoxProps({
+				...rest,
 				style: {
 					'--image-size': imageSize && `${imageSize}px`,
 					'--asset-scale': imageSize && imageSize / assetSize,
-					...style,
+					...rest.style,
 				},
-				...rest,
 			})}
 		>
 			<div tabIndex={-1} className="imagebutton-inner" {...interactions}>
