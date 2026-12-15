@@ -1,4 +1,5 @@
-@import "tgui-modern/styles/main.scss";
+@import "tgui-modern/styles";
+@import "tgui-modern/styles/components";
 
 .button.selected {
   background: var(--color-green);

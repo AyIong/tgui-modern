@@ -32,10 +32,13 @@ function migrateStyles(source, options = {}) {
 		scss,
 	};
 
-	let code = rewriteSelectors(source, state, scss);
+	let code = rewriteUseStatements(source, state);
+	code = rewriteSelectors(code, state, scss);
 	code = perLine(code, state, (line, report) =>
 		rewriteModulePaths(rewriteVariables(line, state, report), state, report),
 	);
+
+	code = dedupeUses(code);
 
 	return {
 		code,
@@ -72,6 +75,124 @@ function perLine(code, state, fn) {
 		out.push(result);
 	}
 	return out.join('\n');
+}
+
+// ---------------------------------------------------------------------------
+// @use of tgui-core styles / local copies of base, colors, reset
+// ---------------------------------------------------------------------------
+
+const FUNCTION_NAMES = [
+	'num',
+	'bg',
+	'fg',
+	'lighten',
+	'darken',
+	'em',
+	'rem',
+	'oklch-from',
+	'color-contrast',
+];
+const USE_LINE =
+	/^([ \t]*)@(use|forward|import)\s+(['"])(~?)((?:tgui-core\/styles|(?:\.{1,2}\/)+(?=[\w./-]*(?:base|colors|reset))|)[^'"\n]*?)\3(?:\s+as\s+([\w*-]+))?\s*;?[ \t]*$/;
+
+/**
+ * - `@use "~tgui-core/styles"` (or `.../main`) -> `@use "~tgui-modern/styles"` + `.../styles/components` below
+ * - base / reset / colors (tgui-core or the local copies `../base.scss`, `../colors`):
+ *   reset is part of tgui-modern/styles and removed, base becomes `functions as fn`
+ *   (`base.rem(...)` -> `fn.rem(...)`), colors point to tgui-modern/styles/colors.
+ */
+function rewriteUseStatements(source, state) {
+	const lines = source.split('\n');
+	const out = [];
+	const aliasToFn = new Set(); // namespaces whose function calls become fn.x()
+	let fnInserted = false;
+	let needFn = false;
+	let firstUseIndex = -1;
+
+	for (const line of lines) {
+		const match = line.match(USE_LINE);
+		if (!match) {
+			out.push(line);
+			continue;
+		}
+		const [, indent, rule, quote, tilde, target, alias] = match;
+		const rest = target.replace(/^tgui-core\/styles\/?/, '');
+		const isCore = target.startsWith('tgui-core/styles');
+		const name = (isCore ? rest : target.split('/').pop()).replace(/\.s?css$/, '');
+		const prefix = tilde || (isCore ? '' : '~');
+		const q = quote;
+		const line1 = (module, as) =>
+			`${indent}@${rule} ${q}${prefix}${module}${q}${as ? ` as ${as}` : ''};`;
+		const namespace = alias || name;
+
+		if (isCore && (name === '' || name === 'main')) {
+			state.stats.paths++;
+			out.push(line1('tgui-modern/styles'), line1('tgui-modern/styles/components'));
+			continue;
+		}
+		if (name === 'reset' && (isCore || /^\.{1,2}\//.test(target))) {
+			state.stats.paths++;
+			continue; // included in tgui-modern/styles
+		}
+		if (name === 'base' && (isCore || /^\.{1,2}\//.test(target))) {
+			state.stats.paths++;
+			if (firstUseIndex < 0) firstUseIndex = out.length;
+			if (alias === '*') {
+				out.push(line1('tgui-modern/styles/functions', '*'));
+			} else {
+				aliasToFn.add(namespace);
+				fnInserted = true;
+				out.push(line1('tgui-modern/styles/functions', 'fn'));
+			}
+			continue;
+		}
+		if (name === 'colors' && (isCore || /^\.{1,2}\//.test(target))) {
+			state.stats.paths++;
+			if (firstUseIndex < 0) firstUseIndex = out.length;
+			if (alias !== '*') aliasToFn.add(namespace);
+			out.push(line1('tgui-modern/styles/colors', alias));
+			continue;
+		}
+		out.push(line);
+	}
+
+	let code = out.join('\n');
+	for (const namespace of aliasToFn) {
+		const call = new RegExp(`(?<![\\w$-])${namespace}\\.(${FUNCTION_NAMES.join('|')})\\(`, 'g');
+		code = code.replace(call, (_, fnName) => {
+			if (namespace !== 'fn') needFn = true;
+			state.stats.paths++;
+			return `fn.${fnName}(`;
+		});
+	}
+	if (needFn && !fnInserted && !/styles\/functions["'] as fn/.test(code)) {
+		const lines2 = code.split('\n');
+		const at = lines2.findIndex((l) => /^\s*@use\s+["']~?tgui-modern\/styles\/colors/.test(l));
+		const useLine = lines2[at];
+		const [, indent, quote, tilde] = useLine.match(/^(\s*)@use\s+(["'])(~?)/);
+		lines2.splice(
+			at + 1,
+			0,
+			`${indent}@use ${quote}${tilde}tgui-modern/styles/functions${quote} as fn;`,
+		);
+		code = lines2.join('\n');
+	}
+	return dedupeUses(code);
+}
+
+/** Removes repeated identical top level `@use` lines (Sass rejects a module loaded twice under one namespace). */
+function dedupeUses(code) {
+	const seen = new Set();
+	return code
+		.split('\n')
+		.filter((line) => {
+			if (!/^@(?:use|forward)\s/.test(line)) return true;
+			const key = line.trim().replace(/['"]~?/g, '"');
+			if (seen.has(key)) return false;
+			seen.add(key);
+			return true;
+		})
+		.join('\n');
 }
 
 // ---------------------------------------------------------------------------

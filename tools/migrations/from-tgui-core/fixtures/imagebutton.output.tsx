@@ -40,18 +40,8 @@ export function Items({ items, hot }: { items: Item[]; hot: boolean }) {
           icon_state: 'a'
         }} />
       <ImageButton dmIcon="icons/a.dmi" />
-      <ImageButton
-        asset={{
-          src: ['gun32x32', 'rifle'],
-          size: 32
-        }} />
-      <ImageButton
-        asset={items[0].asset ? {
-          src: items[0].asset,
-          size: 48
-        } : undefined}
-        fluid
-        title={hot ? 'Hot' : 'Cold'}>
+      <ImageButton asset={['gun32x32', 'rifle']} />
+      <ImageButton asset={items[0].asset} fluid title={hot ? 'Hot' : 'Cold'}>
         <span>one</span> two
       </ImageButton>
       <ImageButton fluid>Only title</ImageButton>
@@ -62,4 +52,3 @@ export function Items({ items, hot }: { items: Item[]; hot: boolean }) {
     </>
   );
 }
-

@@ -1,0 +1,13 @@
+@use '~tgui-core/styles';
+@use "tgui-core/styles/base" as base;
+@use '../base.scss';
+@use '../colors.scss' as c;
+@use '../reset';
+@use "tgui-core/styles/functions" as fn;
+@use "tgui-core/styles/vars-components";
+
+.Foo {
+  padding: base.rem(4px) + c.fg(red);
+  margin: c.$color-map;
+  width: fn.em(3px);
+}

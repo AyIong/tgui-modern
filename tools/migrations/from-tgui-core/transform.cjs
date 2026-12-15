@@ -484,6 +484,13 @@ module.exports = function transformer(file, api, options) {
 	 */
 	function migrateOnChangeOrder(opening, canonical, path) {
 		const attr = getAttr(opening, 'onChange');
+		if (!attr) {
+			addTodo(
+				path,
+				`${canonical} has no inline onChange; if it comes from spread props, its signature changed from (event, value) to (value, event?).`,
+			);
+			return;
+		}
 		if (attr.value?.type !== 'JSXExpressionContainer') return;
 		const fn = attr.value.expression;
 		const isInline = fn.type === 'ArrowFunctionExpression' || fn.type === 'FunctionExpression';
@@ -845,6 +852,15 @@ module.exports = function transformer(file, api, options) {
 	}
 
 	root.find(j.JSXElement).forEach((path) => {
+		try {
+			migrateElement(path);
+		} catch (error) {
+			// never skip the whole file because of one element
+			addTodo(path, `migration failed for this element (${error.message}); migrate it by hand.`);
+		}
+	});
+
+	function migrateElement(path) {
 		const el = path.node;
 		const opening = el.openingElement;
 		const canonical = resolveName(opening.name);
@@ -902,7 +918,7 @@ module.exports = function transformer(file, api, options) {
 		}
 
 		renameTag(el, canonical);
-	});
+	}
 
 	applyPendingRenames();
 	renameReferences();
