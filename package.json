@@ -1,7 +1,7 @@
 {
 	"name": "tgui-modern",
 	"description": "SS13 React Component Kit",
-	"version": "0.1.15",
+	"version": "0.1.17",
 	"type": "module",
 	"license": "MIT",
 	"author": "aylong, jlsnow301, stylemistake",

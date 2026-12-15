@@ -1,7 +1,6 @@
 import { useCallback, useLayoutEffect, useRef } from 'react';
 import { getCssVariableValue } from 'tgui-modern/common/css';
 import { classes } from 'tgui-modern/common/react';
-import { unit } from 'tgui-modern/common/ui';
 import type { FitTextProps } from './types';
 
 const EPSILON = 0.001;
@@ -41,7 +40,7 @@ export function FitText(props: FitTextProps) {
 		const { style } = text;
 		style.display = 'inline-block';
 		style.whiteSpace = 'nowrap';
-		style.fontSize = unit(maxFontSize || `${getCssVariableValue('font-size')}px`) as string;
+		style.fontSize = `${maxFontSize || getCssVariableValue('font-size')}px`;
 
 		textWidthRef.current = text.offsetWidth;
 
@@ -76,8 +75,8 @@ export function FitText(props: FitTextProps) {
 			ref={containerRef}
 			className={classes('fittext', ellipsis && 'ellipsis')}
 			style={{
-				'--font-size-min': unit(minFontSize || '8px'),
-				'--font-size-max': unit(maxFontSize),
+				'--font-size-min': `${minFontSize || 8}px`,
+				'--font-size-max': `${maxFontSize}px`,
 			}}
 		>
 			<span ref={textRef}>{children}</span>
