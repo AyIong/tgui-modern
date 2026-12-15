@@ -66,7 +66,7 @@ export function ImageButton(props: ImageButtonProps) {
 				...rest,
 				style: {
 					'--image-size': `${imageSizeFinal}px`,
-					'--asset-scale': imageSizeFinal / assetSize,
+					'--asset-scale': asset && imageSizeFinal / assetSize,
 					...rest.style,
 				},
 			})}
