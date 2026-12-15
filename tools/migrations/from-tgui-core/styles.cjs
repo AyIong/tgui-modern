@@ -33,7 +33,6 @@ function migrateStyles(source, options = {}) {
 		useTodo: options.todo !== false,
 		scss,
 		notes: { classes: new Set(), vars: new Set(), componentVars: new Set(), other: new Set() },
-		localModules: [],
 	};
 
 	const top = source.match(TOP_TODO)?.[0] || '';
@@ -52,7 +51,6 @@ function migrateStyles(source, options = {}) {
 		changed: code !== source,
 		todos: state.todos,
 		stats: state.stats,
-		localModules: state.localModules,
 	};
 }
 
@@ -116,7 +114,6 @@ function rewriteUseStatements(source, state) {
 			continue;
 		}
 		const name = (isCore ? rest : localMatch[1]).replace(/\.s?css$/, '');
-		if (localMatch) state.localModules.push(target);
 		const prefix = tilde || (isCore ? '' : '~');
 		const q = quote;
 		const line1 = (module, as) =>
@@ -127,6 +124,10 @@ function rewriteUseStatements(source, state) {
 			state.stats.paths++;
 			out.push(line1('tgui-modern/styles'), line1('tgui-modern/styles/components'));
 			continue;
+		}
+		if (isCore && name === 'all-atomic') {
+			state.stats.paths++;
+			continue; // imported by tgui-modern/styles by default
 		}
 		if (name === 'reset') {
 			state.stats.paths++;
@@ -608,7 +609,8 @@ function mapStylePath(rest) {
 	if (sub === '') return `/styles${ext}`;
 	if (Object.hasOwn(STYLE_PATH_MAP, sub)) {
 		const target = STYLE_PATH_MAP[sub];
-		return target === null ? null : `/styles/${target}${ext}`;
+		if (target === null) return null;
+		return target.endsWith('.scss') ? `/styles/${target}` : `/styles/${target}${ext}`;
 	}
 	if (sub.startsWith('components/')) return null;
 	return `/styles/${sub}${ext}`;

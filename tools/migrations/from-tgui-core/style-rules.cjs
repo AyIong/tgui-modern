@@ -440,7 +440,7 @@ const VAR_MAP = {
 	// Borders
 	'--color-border': '--border-color',
 	'--color-border-dark': '--border-color-dark',
-	'--color-border-primary': '--border-color-primary',
+	'--color-border-primary': '--border-color',
 	'--color-border-secondary': '--border-color-secondary',
 	'--border-thickness-tiny': '--border-width-1',
 	'--border-thickness-small': '--border-width-2',
@@ -541,8 +541,7 @@ const STYLE_PATH_MAP = {
 	colors: 'colors',
 	functions: 'functions',
 	'vars-components': 'components',
-	'all-atomic': 'atomic/all-atomic',
-	'all-themes': 'all-themes',
+	'all-themes': 'themes/_all-themes.scss',
 };
 
 module.exports = {

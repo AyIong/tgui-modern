@@ -8,14 +8,7 @@
  * Run `tgui-modern migrate --help` for the options.
  */
 import { spawnSync } from 'node:child_process';
-import {
-	existsSync,
-	readdirSync,
-	readFileSync,
-	statSync,
-	unlinkSync,
-	writeFileSync,
-} from 'node:fs';
+import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -40,8 +33,6 @@ Options for "migrate":
       --no-styles                Do not migrate stylesheets (class selectors, CSS
                                  variables, @use paths)
       --styles-only              Only migrate stylesheets
-      --keep-style-files         Keep local base/colors/reset .scss files (by default they
-                                 are deleted: they now live in tgui-modern/styles)
       --ignore <glob>            Extra glob to ignore, repeatable
                                  (default: node_modules, dist, build, .git)
       --component-sources <re>   Comma separated regexes of local modules that
@@ -98,7 +89,6 @@ function parseMigrateArgs(args) {
 		ext: 'ts,tsx,js,jsx',
 		styleExt: 'scss,css',
 		styles: true,
-		keepStyleFiles: false,
 		code: true,
 		ignore: [],
 		componentSources: '',
@@ -136,9 +126,6 @@ function parseMigrateArgs(args) {
 				break;
 			case '--no-styles':
 				options.styles = false;
-				break;
-			case '--keep-style-files':
-				options.keepStyleFiles = true;
 				break;
 			case '--styles-only':
 				options.code = false;
@@ -227,18 +214,10 @@ function runStyles(options) {
 
 	let changedFiles = 0;
 	let todos = 0;
-	const obsolete = new Set();
 	for (const file of files) {
 		const source = readFileSync(file, 'utf8');
-		if (!/tgui-core|\.[A-Z][A-Za-z]*(?:__|--)|(?:^|[^\w-])--[a-z]|\.[A-Z][a-z]+/.test(source))
-			continue;
 		const result = migrateStyles(source, { filePath: file, todo: options.todo });
 		todos += result.todos.length;
-		for (const target of result.localModules) {
-			for (const candidate of localModuleCandidates(file, target)) {
-				if (existsSync(candidate)) obsolete.add(candidate);
-			}
-		}
 		if (!result.changed) continue;
 		changedFiles++;
 		console.log(
@@ -247,25 +226,9 @@ function runStyles(options) {
 		if (options.print) console.log(result.code);
 		if (!options.dry) writeFileSync(file, result.code);
 	}
-	if (!options.keepStyleFiles) {
-		for (const file of obsolete) {
-			console.log(
-				`${options.dry ? 'would delete' : 'deleted'}: ${path.relative(process.cwd(), file)}`,
-			);
-			if (!options.dry) unlinkSync(file);
-		}
-	}
 	console.log(
 		`Stylesheets: ${files.length} scanned, ${changedFiles} ${options.dry ? 'would be changed' : 'changed'}, ${todos} TODO(tgui-modern) note(s).`,
 	);
-}
-
-/** Files a Sass `@use` of a local base/colors/reset can point to. */
-function localModuleCandidates(fromFile, target) {
-	const clean = target.replace(/\.s?css$/, '');
-	const dir = path.resolve(path.dirname(fromFile), path.dirname(clean));
-	const name = path.basename(clean);
-	return [`${name}.scss`, `_${name}.scss`].map((file) => path.join(dir, file));
 }
 
 function collectFiles(target, extensions, ignores) {

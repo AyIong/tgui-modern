@@ -583,7 +583,13 @@ module.exports = function transformer(file, api, options) {
 			const taken = [
 				...root.find(j.Identifier, { name: 'Button' }).paths(),
 				...root.find(j.JSXIdentifier, { name: 'Button' }).paths(),
-			].some((p) => p.parent.node.type !== 'ImportSpecifier');
+			].some((p) => {
+				const parent = p.parent.node;
+				const isProperty =
+					['JSXMemberExpression', 'MemberExpression'].includes(parent.type) &&
+					parent.property === p.node;
+				return !isProperty && parent.type !== 'ImportSpecifier';
+			});
 			if (taken || !decl) {
 				addTodo(path, 'Dialog.Button -> <Button>: could not add the import automatically.');
 				return;

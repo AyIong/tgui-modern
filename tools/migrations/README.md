@@ -71,7 +71,7 @@ data.
 
 ```sh
 bun install
-bun run test:migrations      # fixtures in from-tgui-core/fixtures
+bun run test:migrations      
 ```
 
 Fixtures are `*.input.*` → `*.output.*` pairs; a fixture without an output must be left untouched
@@ -91,9 +91,9 @@ by the codemod. After changing rules, review the regenerated outputs by eye befo
 | CSS variables                        | `--color-text` -> `--text-color`, `--color-primary` -> `--primary-color`, `--color-base` -> `--background-color`, `--border-radius-small` -> `--border-radius-2`, `--border-thickness-small` -> `--border-width-2`, ...                                                                                                      |
 | Style entry                          | `@use '~tgui-core/styles'` -> `@use '~tgui-modern/styles'` + `@use '~tgui-modern/styles/components'` right below                                                                                                                                                                                                             |
 | base / colors / reset                | `base` and `reset` are built into `tgui-modern/styles`: `@use '../base'` -> `@use '~tgui-modern/styles/functions' as fn`, `base.rem(...)` -> `fn.rem(...)`; `reset` is removed; `colors` -> `tgui-modern/styles/colors` (`colors.fg(...)` -> `fn.fg(...)`). Works for `tgui-core/styles/*` and local copies (`../base.scss`) |
-| Style imports                        | `@use "~tgui-core/styles/functions"` -> `tgui-modern/styles/functions`, `vars-components` -> `components`, `all-atomic` -> `atomic/all-atomic`, `url("tgui-core/assets/...")`                                                                                                                                                |
+| Style imports                        | `@use "~tgui-core/styles/functions"` -> `tgui-modern/styles/functions`, `vars-components` -> `components`, `all-themes` -> `themes/_all-themes.scss`, `all-atomic` import is removed (included by default), `url("tgui-core/assets/...")`                                                                                    |
 | `@extend`, `:not(.Button--disabled)` | `@extend .button`, `:not(.disabled)`                                                                                                                                                                                                                                                                                         |
 
 SCSS functions (`fn.em`, `fn.rem`, `fn.bg`, `fn.fg`, `fn.lighten`, `fn.darken`, `fn.num`) have the same names in both packages, so only the `@use` path changes. Their results differ (OKLCH instead of HSL), check colors visually.
 
-Anything without an equivalent is left as is, and the file gets **one** `TODO(tgui-modern)` line at the top listing it (classes, variables, tgui-core component variables like `--dropdown-menu-background`). `.NumberInput__input` rules are deleted. The local `base`/`colors`/`reset` `.scss` files that were `@use`d are deleted too (`--keep-style-files` keeps them). Limits: selectors inside `@mixin` bodies using `&__x`, class names written in JS/TSX strings (`className="Button--fluid"`) and `.sass` files are not migrated. Mapping tables: `from-tgui-core/style-rules.cjs`.
+Anything without an equivalent is left as is, and the file gets **one** `TODO(tgui-modern)` line at the top listing it (classes, variables, tgui-core component variables like `--dropdown-menu-background`). `.NumberInput__input` rules are deleted. Local `base`/`colors`/`reset` files are not deleted; remove them yourself once nothing uses them. Limits: selectors inside `@mixin` bodies using `&__x`, class names written in JS/TSX strings (`className="Button--fluid"`) and `.sass` files are not migrated. Mapping tables: `from-tgui-core/style-rules.cjs`.

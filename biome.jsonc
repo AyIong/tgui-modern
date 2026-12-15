@@ -9,7 +9,6 @@
 			"!**/node_modules",
 			"!**/static",
 			"!**/styles/fonts/fontawesome/FontAwesome.css",
-			"!**/tools/migrations/**/fixtures",
 			"!**/*.hbs"
 		]
 	},
