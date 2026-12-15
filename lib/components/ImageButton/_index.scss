@@ -99,7 +99,10 @@
 
 			&--image {
 				border: var(--imagebutton-border);
-				border-bottom: 0;
+
+				&:not(.no-content) {
+					border-bottom: 0;
+				}
 
 				img,
 				.imagebutton-fallback {

@@ -72,7 +72,7 @@ export function ImageButton(props: ImageButtonProps) {
 			})}
 		>
 			<div tabIndex={-1} className="imagebutton-inner" {...interactions}>
-				<div className="imagebutton-inner--image">
+				<div className={classes('imagebutton-inner--image', !children && !fluid && 'no-content')}>
 					<ImageSwitch
 						asset={asset}
 						base64={base64}
