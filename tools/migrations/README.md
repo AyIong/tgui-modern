@@ -36,8 +36,8 @@ not format its output) and `tsc`. Running the command twice is safe.
 
 - Every `tgui-core/*` specifier (`import`, `export … from`, `require`, `import()`,
   `jest.mock`/`vi.mock`) → `tgui-modern/*`. `tgui-core/fuzzysearch` → `tgui-modern/hooks`.
-- `Flex` → `Stack` (`Flex.Item` → `Stack.Item`; `direction="column"` → `vertical`,
-  `row-reverse` → `reverse`, …). Note: `Stack` adds spacing between items, `Flex` did not.
+- `Flex` → `Stack` (`Flex.Item` → `Stack.Item`; `direction` is kept, `Stack` supports it).
+  Note: `Stack` adds spacing between items, `Flex` did not.
 - `Dialog` → `Modal`, `Dialog.Button` → `Button`, `Popper` → `Floating` (`isOpen` → `handleOpen`).
 - Dropped silently: `Button` `compact`/`ellipsis`/`verticalAlignContent`, `Dropdown` `autoScroll`/`noChevron`/`over`, `Section` `scrollableHorizontal`, `MenuBar.Dropdown` `entry`, `animated` of `Knob`/`Slider`/`NumberInput`.
 - `Dropdown fluid` → `width="100%"`, `Collapsible` `icon`/`sideIcon` → `endIcon`, `MenuBar.Dropdown.MenuItem`/`MenuItemToggle` → `MenuBar.Item`.
@@ -45,7 +45,7 @@ not format its output) and `tsc`. Running the command twice is safe.
 - `LabeledList.Divider` → `<Divider />` (the import is added; `size` is dropped with a TODO because it
   meant spacing, not thickness).
 - `<Button color="transparent">` → `variant="transparent"` (`Button`, `.Confirm`, `.Input`, `.File`;
-  `Button.Checkbox` has no `variant`, so it gets a TODO).
+  `Button.Checkbox` is transparent by default: its `color="transparent"` is just removed, and `'transparent'` branches of conditions are dropped).
 - `ImageButton`: `dmIcon` + `dmIconState` (+ `dmDirection`, `dmFallback`) → `dmIcon={{ icon, icon_state, … }}`,
   `asset` + `assetSize` → `asset={{ src, size }}`, `title` + children → children + `description`
   (fluid mode). Ambiguous shapes (mixed children, dynamic `fluid`, complex expressions) get a TODO.
@@ -96,4 +96,4 @@ by the codemod. After changing rules, review the regenerated outputs by eye befo
 
 SCSS functions (`fn.em`, `fn.rem`, `fn.bg`, `fn.fg`, `fn.lighten`, `fn.darken`, `fn.num`) have the same names in both packages, so only the `@use` path changes. Their results differ (OKLCH instead of HSL), check colors visually.
 
-Things with no equivalent (removed modifiers like `Button--compact`, `Dialog*`, `MenuBar__*`, HSL variables such as `--primary-hue`, component variables like `--button-*`, `--tab-*`) are left as is and get a `TODO(tgui-modern)` comment. Limits: selectors inside `@mixin` bodies using `&__x`, class names written in JS/TSX strings (`className="Button--fluid"`) and `.sass` files are not migrated. Mapping tables: `from-tgui-core/style-rules.cjs`.
+Anything without an equivalent is left as is, and the file gets **one** `TODO(tgui-modern)` line at the top listing it (classes, variables, tgui-core component variables like `--dropdown-menu-background`). `.NumberInput__input` rules are deleted. The local `base`/`colors`/`reset` `.scss` files that were `@use`d are deleted too (`--keep-style-files` keeps them). Limits: selectors inside `@mixin` bodies using `&__x`, class names written in JS/TSX strings (`className="Button--fluid"`) and `.sass` files are not migrated. Mapping tables: `from-tgui-core/style-rules.cjs`.

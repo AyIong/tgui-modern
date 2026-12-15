@@ -1,19 +1,14 @@
+// TODO(tgui-modern): check by hand: no equivalent for variables --color-action, --primary-hue, --base-gradient-spread; tgui-core component variables left as is, they do not exist in tgui-modern: --button-color-transparent, --tooltip-background-lightness
 .theme-custom:root {
   // Base
   --background-color: hsl(42, 100%, 30%);
   --primary-color: hsl(42, 100%, 40%);
-  // TODO(tgui-modern): --color-action has no equivalent in tgui-modern: the action/hover/active/selected colors are computed inside tgui-modern components
   --color-action: hsl(42, 75%, 60%);
-  // TODO(tgui-modern): --primary-hue has no equivalent in tgui-modern
   --primary-hue: 210;
-  // TODO(tgui-modern): --base-gradient-spread has no equivalent in tgui-modern
   --base-gradient-spread: 6;
 
   // Components
-  // TODO(tgui-modern): --button-color-transparent is a tgui-core component variable that does not exist in tgui-modern (override the global variables instead)
-  // TODO(tgui-modern): --color-action has no equivalent in tgui-modern: the action/hover/active/selected colors are computed inside tgui-modern components
   --button-color-transparent: var(--color-action);
-  // TODO(tgui-modern): --tooltip-background-lightness is a tgui-core component variable that does not exist in tgui-modern (override the global variables instead)
   --tooltip-background-lightness: 33;
   --button-border-radius: var(--border-radius-1);
   --color-neutral: hsl(0, 0%, 40%);
@@ -23,7 +18,6 @@
   }
 
   .tab-content--text {
-    // TODO(tgui-modern): --font-size has no equivalent in tgui-modern: use --font-size-unit (unitless number: 12, not 12px)
     font-size: calc(12px / var(--font-size) * 1em);
     color: white;
     cursor: var(--cursor-resize-horizontal);

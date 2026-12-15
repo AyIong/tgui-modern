@@ -510,32 +510,13 @@ module.exports = function transformer(file, api, options) {
 	/** <Dropdown menuWidth="..."> - modern accepts only numbers. */
 	function checkDropdownMenuWidth(opening, path) {
 		const attr = getAttr(opening, 'menuWidth');
-		if (attr && isStringLiteral(attr.value))
-			addTodo(path, 'Dropdown `menuWidth` is number-only now (was string | number).');
-	}
-
-	/** <Flex direction="column"> -> <Stack vertical>, row-reverse -> reverse, ... */
-	function migrateFlexDirection(opening, path) {
-		const attr = getAttr(opening, 'direction');
-		if (!attr) return;
-		const expr = valueExpr(attr);
-		const flagsByDirection = {
-			row: [],
-			'row-reverse': ['reverse'],
-			column: ['vertical'],
-			'column-reverse': ['vertical', 'reverse'],
-		};
-		const flags = isStringLiteral(expr) ? flagsByDirection[expr.value] : undefined;
-		if (!flags) {
-			addTodo(path, 'Flex `direction` is dynamic; Stack prefers the `vertical` / `reverse` props.');
+		if (!attr || !isStringLiteral(valueExpr(attr))) return;
+		if (valueExpr(attr).value === 'auto') {
+			removeAttr(opening, 'menuWidth'); // "auto" is the default now
+			markChanged();
 			return;
 		}
-		const idx = opening.attributes.indexOf(attr);
-		const newAttrs = flags
-			.filter((f) => !getAttr(opening, f))
-			.map((f) => j.jsxAttribute(j.jsxIdentifier(f), null));
-		opening.attributes.splice(idx, 1, ...newAttrs);
-		markChanged();
+		addTodo(path, 'Dropdown `menuWidth` is number-only now (was string | number).');
 	}
 
 	/** <Dropdown fluid> -> <Dropdown width="100%"> */
@@ -745,7 +726,8 @@ module.exports = function transformer(file, api, options) {
 		if (isStringLiteral(expr)) {
 			if (expr.value !== 'transparent') return;
 			if (canonical === 'Button.Checkbox') {
-				addTodo(path, 'Button.Checkbox has no `variant`; color="transparent" is not supported.');
+				removeAttr(opening, 'color'); // Button.Checkbox is transparent by default
+				markChanged();
 				return;
 			}
 			if (getAttr(opening, 'variant')) {
@@ -762,7 +744,10 @@ module.exports = function transformer(file, api, options) {
 		if (!mentionsTransparent) return;
 		// cond ? 'good' : 'transparent'  ->  color={cond && 'good'} variant="transparent"
 		const isTransparent = (node) => isStringLiteral(node) && node.value === 'transparent';
-		if (expr.type === 'ConditionalExpression' && !getAttr(opening, 'variant')) {
+		if (
+			expr.type === 'ConditionalExpression' &&
+			(canonical === 'Button.Checkbox' || !getAttr(opening, 'variant'))
+		) {
 			let test = null;
 			let value = null;
 			if (isTransparent(expr.alternate) && !isTransparent(expr.consequent)) {
@@ -772,14 +757,12 @@ module.exports = function transformer(file, api, options) {
 				test = negate(expr.test);
 				value = expr.alternate;
 			}
-			if (test && canonical !== 'Button.Checkbox') {
+			if (test) {
 				const index = opening.attributes.indexOf(attr);
-				opening.attributes.splice(
-					index,
-					1,
-					makeAttr('color', j.logicalExpression('&&', test, asJsExpr(value))),
-					jsxStringAttr('variant', 'transparent'),
-				);
+				const newAttrs = [makeAttr('color', j.logicalExpression('&&', test, asJsExpr(value)))];
+				// Button.Checkbox is transparent by default and has no `variant`
+				if (canonical !== 'Button.Checkbox') newAttrs.push(jsxStringAttr('variant', 'transparent'));
+				opening.attributes.splice(index, 1, ...newAttrs);
 				markChanged();
 				return;
 			}
@@ -1029,7 +1012,6 @@ module.exports = function transformer(file, api, options) {
 		}
 		if (canonical === 'ImageButton') migrateImageButton(path, el, opening);
 		if (canonical === 'LabeledList.Divider') migrateLabeledListDivider(path, el, opening);
-		if (canonical === 'Flex') migrateFlexDirection(opening, path);
 		if (canonical === 'Tabs.Tab') migrateIconObject(opening);
 		if (canonical === 'Dropdown') {
 			migrateIconObject(opening);

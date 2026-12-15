@@ -79,7 +79,7 @@ export function Edge() {
         <LabeledList.Item label="a">b</LabeledList.Item>
         <Divider />
       </LabeledList>
-      <Stack vertical>
+      <Stack direction="column">
         <Stack.Item grow>a</Stack.Item>
       </Stack>
       <Tabs>

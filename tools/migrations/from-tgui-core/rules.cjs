@@ -70,7 +70,6 @@ const PROP_TODOS = {
 	},
 	Dropdown: {
 		styledInput: 'Dropdown `styledInput` was removed.',
-		searchInput: 'Dropdown `searchInput` was removed.',
 		clipSelectedText: 'Dropdown `clipSelectedText` was removed.',
 		maxHeight: 'Dropdown `maxHeight` was removed; use `maxItems`.',
 	},
@@ -90,16 +89,10 @@ const PROP_TODOS = {
 		strokeColor: 'Chart.Line `strokeColor` -> `color` (CssColors, not an arbitrary string).',
 		fillColor: 'Chart.Line `fillColor` was removed.',
 	},
-	'Button.Confirm': {
-		confirmColor: 'Button.Confirm `confirmColor` was removed.',
-	},
 	Popper: {
 		onClickOutside:
 			'Popper -> Floating: `onClickOutside` -> `onOpenChange={(open) => !open && ...}`; check behaviour.',
 		baseZIndex: 'Popper -> Floating: `baseZIndex` was removed.',
-	},
-	Tabs: {
-		scrollable: 'Tabs `scrollable` was removed (tabs scroll by default; see `wrap`).',
 	},
 };
 
@@ -122,7 +115,9 @@ const BUTTON_FAMILY = [
 const PROP_REMOVE = {
 	Button: ['compact', 'ellipsis', 'verticalAlignContent'],
 	Section: ['scrollableHorizontal'],
-	Dropdown: ['autoScroll', 'noChevron', 'over'],
+	Dropdown: ['autoScroll', 'noChevron', 'over', 'searchInput'],
+	Tabs: ['scrollable'],
+	'Button.Confirm': ['confirmColor'],
 	'MenuBar.Dropdown': ['entry'],
 	Knob: ['animated'],
 	Slider: ['animated'],

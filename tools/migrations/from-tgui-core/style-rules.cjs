@@ -240,7 +240,7 @@ const CLASS_MAP = {
 	NumberInput__bar: '.numberinput-bar',
 	NumberInput__barContainer: null,
 	NumberInput__content: null,
-	NumberInput__input: null,
+	NumberInput__input: '#remove',
 	ProgressBar: '.progressbar',
 	'ProgressBar--color--average': '.progressbar.pal-average',
 	'ProgressBar--color--bad': '.progressbar.pal-bad',
@@ -340,7 +340,7 @@ const CLASS_MAP = {
 	'Section__content--stretchContents': null,
 	Section__rest: null,
 	Section__title: '.section-title',
-	Section__titleText: null,
+	Section__titleText: '.section-title .left-side',
 	Slider: '.slider',
 	'Slider--disabled': '.slider.disabled',
 	'Slider--editing': null,
@@ -479,16 +479,14 @@ const VAR_MAP = {
 	'--color-base-start': null,
 	'--color-base-end': null,
 	'--base-gradient-spread': null,
-	'--color-scrollbar-base': null,
-	'--color-scrollbar-thumb': '--scrollbar-color',
+	'--color-scrollbar-base': '--scrollbar-track',
+	'--color-scrollbar-thumb': '--scrollbar-thumb',
 	'--border-thickness-unit': null,
-	'--font-size': null,
 	'--shadow-unit': null,
 };
 
 /** Why a variable has no automatic replacement (used in the TODO text). */
 const VAR_HINTS = {
-	'--font-size': 'use --font-size-unit (unitless number: 12, not 12px)',
 	'--border-thickness-unit': 'use the --border-width-1..5 scale',
 	'--color-action':
 		'the action/hover/active/selected colors are computed inside tgui-modern components',
@@ -544,7 +542,7 @@ const STYLE_PATH_MAP = {
 	functions: 'functions',
 	'vars-components': 'components',
 	'all-atomic': 'atomic/all-atomic',
-	'all-themes': null,
+	'all-themes': 'all-themes',
 };
 
 module.exports = {

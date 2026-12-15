@@ -94,7 +94,7 @@
 
 			> .os-scrollbar {
 				// Allow to change it only for section
-				--os-handle-bg: var(--section-scrollbar-color, var(--scrollbar-color));
+				--os-handle-bg: var(--section-scrollbar-color, var(--scrollbar-thumb));
 			}
 		}
 	}

@@ -12,7 +12,8 @@
 @use "functions" as fn;
 
 :root {
-	--scrollbar-color: #{fn.oklch-from(primary-color, $a: 0.5)};
+	--scrollbar-thumb: #{fn.oklch-from(primary-color, $a: 0.5)};
+	--scrollbar-track: transparent;
 
 	// MARK: Section
 	--section-background: #{fn.oklch-from(background-color, $l: -0.05, $a: 0.5)};
@@ -46,7 +47,7 @@
 
 	/* Scrollbar track */
 	--os-handle-border-radius: var(--border-radius-c);
-	--os-handle-bg: var(--scrollbar-color);
+	--os-handle-bg: var(--scrollbar-thumb);
 	--os-handle-bg-hover: #{fn.oklch-from(os-handle-bg, $a: 1)};
 	--os-handle-bg-active: var(--os-handle-bg-hover);
 

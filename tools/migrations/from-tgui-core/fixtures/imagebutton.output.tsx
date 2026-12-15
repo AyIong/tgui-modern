@@ -4,7 +4,6 @@ type Item = { icon: string | null; icon_state: string | null; asset?: string[]; 
 
 export function Items({ items, hot }: { items: Item[]; hot: boolean }) {
   // TODO(tgui-modern): LabeledList.Divider `size` was spacing around the line; Divider `size` is line thickness. Re-add spacing if needed.
-  // TODO(tgui-modern): Button.Checkbox has no `variant`; color="transparent" is not supported.
   // TODO(tgui-modern): Button: has color="transparent" and a `variant`; merge by hand.
   // TODO(tgui-modern): ImageButton: dm* props are now `dmIcon={{ icon, icon_state, direction, fallback }}` (both icon and state are required).
   // TODO(tgui-modern): ImageButton: `title` + mixed children; title is now the children, old children go to `description`.
@@ -18,7 +17,7 @@ export function Items({ items, hot }: { items: Item[]; hot: boolean }) {
       </LabeledList>
       <Button variant="transparent" startIcon="x" />
       <Button color="good" />
-      <Button.Checkbox color="transparent" checked />
+      <Button.Checkbox checked />
       <Button color={!hot && 'bad'} variant="transparent">dyn</Button>
       <Button color="transparent" variant="outlined" />
       {items.map((item) => (

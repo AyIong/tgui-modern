@@ -21,6 +21,8 @@ const {
 } = require('./style-rules.cjs');
 
 const MARK = 'TODO(tgui-modern)';
+const REMOVE = '#remove';
+const REMOVED_MARK = '\uE002';
 const CLASS_TOKEN = /\.(-?[A-Za-z_][\w-]*)/g;
 
 function migrateStyles(source, options = {}) {
@@ -30,51 +32,40 @@ function migrateStyles(source, options = {}) {
 		stats: { classes: 0, vars: 0, paths: 0 },
 		useTodo: options.todo !== false,
 		scss,
+		notes: { classes: new Set(), vars: new Set(), componentVars: new Set(), other: new Set() },
+		localModules: [],
 	};
 
-	let code = rewriteUseStatements(source, state);
+	const top = source.match(TOP_TODO)?.[0] || '';
+	let code = source.slice(top.length);
+	code = rewriteUseStatements(code, state);
 	code = rewriteSelectors(code, state, scss);
 	code = perLine(code, state, (line, report) =>
 		rewriteModulePaths(rewriteVariables(line, state, report), state, report),
 	);
 
 	code = dedupeUses(code);
+	code = addTopTodo(code, state, top);
 
 	return {
 		code,
 		changed: code !== source,
 		todos: state.todos,
 		stats: state.stats,
+		localModules: state.localModules,
 	};
 }
 
 /** Runs `fn` for every line; messages reported by it become TODO comments above the line. */
 function perLine(code, state, fn) {
-	const lines = code.split('\n');
-	const out = [];
-	for (const line of lines) {
-		if (line.includes(MARK)) {
-			out.push(line);
-			continue;
-		}
-		const messages = [];
-		const result = fn(line, (message) => addTodo(state, messages, message));
-		if (messages.length && state.useTodo) {
-			const indent = line.match(/^[ \t]*/)[0];
-			// skip messages that already sit in the TODO block right above (re-runs)
-			let top = out.length;
-			while (top > 0 && out[top - 1].includes(MARK)) top--;
-			const existing = out.slice(top).join('\n');
-			for (const message of messages) {
-				if (existing.includes(`${MARK}: ${message}`)) continue;
-				out.push(
-					state.scss ? `${indent}// ${MARK}: ${message}` : `${indent}/* ${MARK}: ${message} */`,
-				);
-			}
-		}
-		out.push(result);
-	}
-	return out.join('\n');
+	return code
+		.split('\n')
+		.map((line) =>
+			line.includes(MARK)
+				? line
+				: fn(line, (message, kind, name) => addTodo(state, [], message, kind, name)),
+		)
+		.join('\n');
 }
 
 // ---------------------------------------------------------------------------
@@ -93,7 +84,8 @@ const FUNCTION_NAMES = [
 	'color-contrast',
 ];
 const USE_LINE =
-	/^([ \t]*)@(use|forward|import)\s+(['"])(~?)((?:tgui-core\/styles|(?:\.{1,2}\/)+(?=[\w./-]*(?:base|colors|reset))|)[^'"\n]*?)\3(?:\s+as\s+([\w*-]+))?\s*;?[ \t]*$/;
+	/^([ \t]*)@(use|forward|import)\s+(['"])(~?)([^'"\n]+)\3(?:\s+as\s+([\w*-]+))?\s*;?[ \t]*$/;
+const LOCAL_MODULE = /^(?:(?:\.{1,2}\/)+|[\w.-]+\/)*_?(base|colors|reset)(?:\.s?css)?$/;
 
 /**
  * - `@use "~tgui-core/styles"` (or `.../main`) -> `@use "~tgui-modern/styles"` + `.../styles/components` below
@@ -118,7 +110,13 @@ function rewriteUseStatements(source, state) {
 		const [, indent, rule, quote, tilde, target, alias] = match;
 		const rest = target.replace(/^tgui-core\/styles\/?/, '');
 		const isCore = target.startsWith('tgui-core/styles');
-		const name = (isCore ? rest : target.split('/').pop()).replace(/\.s?css$/, '');
+		const localMatch = isCore || target.startsWith('tgui-') ? null : target.match(LOCAL_MODULE);
+		if (!isCore && !localMatch) {
+			out.push(line);
+			continue;
+		}
+		const name = (isCore ? rest : localMatch[1]).replace(/\.s?css$/, '');
+		if (localMatch) state.localModules.push(target);
 		const prefix = tilde || (isCore ? '' : '~');
 		const q = quote;
 		const line1 = (module, as) =>
@@ -130,11 +128,11 @@ function rewriteUseStatements(source, state) {
 			out.push(line1('tgui-modern/styles'), line1('tgui-modern/styles/components'));
 			continue;
 		}
-		if (name === 'reset' && (isCore || /^\.{1,2}\//.test(target))) {
+		if (name === 'reset') {
 			state.stats.paths++;
 			continue; // included in tgui-modern/styles
 		}
-		if (name === 'base' && (isCore || /^\.{1,2}\//.test(target))) {
+		if (name === 'base') {
 			state.stats.paths++;
 			if (firstUseIndex < 0) firstUseIndex = out.length;
 			if (alias === '*') {
@@ -146,7 +144,7 @@ function rewriteUseStatements(source, state) {
 			}
 			continue;
 		}
-		if (name === 'colors' && (isCore || /^\.{1,2}\//.test(target))) {
+		if (name === 'colors') {
 			state.stats.paths++;
 			if (firstUseIndex < 0) firstUseIndex = out.length;
 			if (alias !== '*') aliasToFn.add(namespace);
@@ -240,6 +238,11 @@ function rewriteSelectors(source, state, scss) {
 		if (ch === '{') {
 			const header = source.slice(headerStart, i);
 			const ctx = processHeader(header, current(), state, comment);
+			if (ctx.drop) {
+				i = skipBlock(source, i, scss);
+				headerStart = i;
+				continue;
+			}
 			out += `${ctx.text}{`;
 			headerStart = i + 1;
 			stack.push(ctx.context);
@@ -264,6 +267,54 @@ function rewriteSelectors(source, state, scss) {
 	}
 	out += source.slice(headerStart);
 	return out;
+}
+
+/** Index right after the `}` that closes the block opened at `open`. */
+function skipBlock(source, open, scss) {
+	let depth = 0;
+	let i = open;
+	while (i < source.length) {
+		const ch = source[i];
+		const next = source[i + 1];
+		if (ch === '/' && next === '*') {
+			const end = source.indexOf('*/', i + 2);
+			i = end === -1 ? source.length : end + 2;
+			continue;
+		}
+		if (scss && ch === '/' && next === '/' && source[i - 1] !== ':') {
+			const end = source.indexOf('\n', i);
+			i = end === -1 ? source.length : end;
+			continue;
+		}
+		if (ch === '"' || ch === "'") {
+			i = skipString(source, i);
+			continue;
+		}
+		if (ch === '{') depth++;
+		else if (ch === '}') {
+			depth--;
+			if (depth === 0) return i + 1;
+		}
+		i++;
+	}
+	return i;
+}
+
+/** Splits a selector list on top level commas (not inside parentheses). */
+function splitTopLevel(text) {
+	const parts = [];
+	let depth = 0;
+	let start = 0;
+	for (let i = 0; i < text.length; i++) {
+		if (text[i] === '(') depth++;
+		else if (text[i] === ')') depth--;
+		else if (text[i] === ',' && depth === 0) {
+			parts.push(text.slice(start, i));
+			start = i + 1;
+		}
+	}
+	parts.push(text.slice(start));
+	return parts;
 }
 
 function skipString(source, start) {
@@ -319,6 +370,14 @@ function processHeader(header, parent, state, comment) {
 	const messages = [];
 	const masked = maskInterpolation(body);
 	const result = replaceClassTokens(masked.text, state, parent, messages);
+	if (result.text.includes(REMOVED_MARK)) {
+		// selectors of classes that no longer exist are dropped (whole rule when nothing is left)
+		const kept = splitTopLevel(result.text).filter((item) => !item.includes(REMOVED_MARK));
+		if (!kept.length) return { drop: true, text: '', context: parent };
+		const indent = lead.match(/[ \t]*$/)[0];
+		const separator = body.includes('\n') ? `,\n${indent}` : ', ';
+		result.text = `${kept.map((item) => item.trim()).join(separator)}${body.match(/\s*$/)[0]}`;
+	}
 	if (/\.[A-Z][\w-]*(?:__|--)\uE001/.test(result.text)) {
 		addTodo(
 			state,
@@ -334,7 +393,7 @@ function processHeader(header, parent, state, comment) {
 		const core = parent.core + relative[1];
 		context = {
 			core,
-			modern: Object.hasOwn(CLASS_MAP, core) ? CLASS_MAP[core] : null,
+			modern: Object.hasOwn(CLASS_MAP, core) && CLASS_MAP[core] !== REMOVE ? CLASS_MAP[core] : null,
 			hadCore: true,
 		};
 	} else if (single && Object.hasOwn(CLASS_MAP, single[1]) && CLASS_MAP[single[1]]) {
@@ -393,10 +452,14 @@ function replaceClassTokens(text, state, parent, messages) {
 		}
 		const core = parent.core + suffix;
 		if (!Object.hasOwn(CLASS_MAP, core) || CLASS_MAP[core] === null) {
-			addTodo(state, messages, noEquivalent(core));
+			addTodo(state, messages, noEquivalent(core), 'classes', `.${core}`);
 			return whole;
 		}
 		const target = CLASS_MAP[core];
+		if (target === REMOVE) {
+			state.removed = true;
+			return REMOVED_MARK;
+		}
 		if (target.startsWith(parent.modern)) {
 			const rest = target.slice(parent.modern.length);
 			state.stats.classes++;
@@ -416,8 +479,12 @@ function replaceClassTokens(text, state, parent, messages) {
 		if (Object.hasOwn(CLASS_MAP, name)) {
 			touched = true;
 			if (CLASS_MAP[name] === null) {
-				addTodo(state, messages, noEquivalent(name));
+				addTodo(state, messages, noEquivalent(name), 'classes', `.${name}`);
 				return `.${name}`;
+			}
+			if (CLASS_MAP[name] === REMOVE) {
+				state.removed = true;
+				return REMOVED_MARK;
 			}
 			state.stats.classes++;
 			const fragment = CLASS_MAP[name];
@@ -430,7 +497,9 @@ function replaceClassTokens(text, state, parent, messages) {
 			addTodo(
 				state,
 				messages,
-				`".${name}" is not a known tgui-core class, check it by hand (block .${block} became a lowercase class)`,
+				`".${name}" is not a known tgui-core class (block .${block} became a lowercase class)`,
+				'classes',
+				`.${name}`,
 			);
 		}
 		return `.${name}`;
@@ -484,18 +553,16 @@ function rewriteVariables(source, state, report) {
 				return `${before}${rule}`;
 			}
 			if (rule && typeof rule === 'object') {
-				report(`${name} does not exist in tgui-modern, use the palette variables instead`);
+				report(`${name} does not exist`, 'vars', name);
 				return whole;
 			}
 			if (rule === null) {
 				const hint = VAR_HINTS[name] ? `: ${VAR_HINTS[name]}` : '';
-				report(`${name} has no equivalent in tgui-modern${hint}`);
+				report(`${name} has no equivalent${hint}`, 'vars', name);
 				return whole;
 			}
 			if (isRemovedComponentVar(name)) {
-				report(
-					`${name} is a tgui-core component variable that does not exist in tgui-modern (override the global variables instead)`,
-				);
+				report(`${name} component variable`, 'componentVars', name);
 			}
 			return whole;
 		},
@@ -519,7 +586,7 @@ function rewriteModulePaths(source, state, report) {
 			if (mapped === undefined) return whole;
 			state.stats.paths++;
 			if (mapped === null) {
-				report(`"tgui-core${rest}" has no equivalent in tgui-modern`);
+				report(`"tgui-core${rest}" has no equivalent in tgui-modern`, 'other', rest);
 				return whole;
 			}
 			return `${quote}${tilde}tgui-modern${mapped}${quote}`;
@@ -558,22 +625,47 @@ function addTodo(state, messages, message) {
 	}
 }
 
-/** Returns a function that renders TODO comments, indented like `lead`'s last line. */
-function commentWriter(state) {
-	return (messages, lead) => {
-		if (!state.useTodo) return '';
-		const indent = lead.match(/[ \t]*$/)[0];
-		const ownLine = lead === '' || /\n[ \t]*$/.test(lead);
-		return messages
-			.filter((message) => !lead.includes(`${MARK}: ${message}`))
-			.map((message) => {
-				if (!ownLine) return `/* ${MARK}: ${message} */ `;
-				return state.scss
-					? `// ${MARK}: ${message}\n${indent}`
-					: `/* ${MARK}: ${message} */\n${indent}`;
-			})
-			.join('');
-	};
+/**
+ * Records something that could not be migrated. Nothing is written next to the
+ * code: one summary TODO goes to the top of the file (see addTopTodo).
+ */
+function addTodo(state, messages, message, kind = 'other', name = message) {
+	if (!messages.includes(message)) messages.push(message);
+	if (!state.notes[kind].has(name)) {
+		state.notes[kind].add(name);
+		state.todos.push(message);
+	}
+}
+
+function commentWriter() {
+	return () => '';
+}
+
+const LIST_LIMIT = 12;
+function listOf(set) {
+	const items = [...set];
+	const shown = items.slice(0, LIST_LIMIT).join(', ');
+	return items.length > LIST_LIMIT ? `${shown}, ... (+${items.length - LIST_LIMIT})` : shown;
+}
+
+/** Summary TODO of a previous run (kept when nothing new is found, replaced otherwise). */
+const TOP_TODO = /^(?:\/\/ TODO\(tgui-modern\)[^\n]*|\/\* TODO\(tgui-modern\)[^\n]*\*\/)\r?\n/;
+
+function addTopTodo(code, state, previous) {
+	if (!state.useTodo) return previous + code;
+	const { classes, vars, componentVars, other } = state.notes;
+	const parts = [];
+	if (classes.size) parts.push(`no equivalent for classes ${listOf(classes)}`);
+	if (vars.size) parts.push(`no equivalent for variables ${listOf(vars)}`);
+	if (componentVars.size) {
+		parts.push(
+			`tgui-core component variables left as is, they do not exist in tgui-modern: ${listOf(componentVars)}`,
+		);
+	}
+	for (const message of other) parts.push(message);
+	if (!parts.length) return previous + code;
+	const text = `${MARK}: check by hand: ${parts.join('; ')}`;
+	return `${state.scss ? `// ${text}` : `/* ${text} */`}\n${code}`;
 }
 
 // ---------------------------------------------------------------------------

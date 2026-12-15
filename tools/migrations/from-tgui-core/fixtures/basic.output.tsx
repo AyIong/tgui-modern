@@ -6,7 +6,6 @@ type Props = { color: CssColors };
 
 export function Demo(props: Props) {
   const { busy, hot } = props as any;
-  // TODO(tgui-modern): Button.Confirm `confirmColor` was removed.
   return (
     <Section title="Demo" containerId="demo">
       <Stack>
@@ -29,7 +28,7 @@ export function Demo(props: Props) {
             }}>
             Next
           </Button>
-          <Button.Confirm startIcon="trash" confirmedContent="Sure?" confirmColor="bad">
+          <Button.Confirm startIcon="trash" confirmedContent="Sure?">
             Delete
           </Button.Confirm>
         </Stack.Item>

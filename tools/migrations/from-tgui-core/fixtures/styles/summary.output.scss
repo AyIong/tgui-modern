@@ -1,0 +1,10 @@
+// TODO(tgui-modern): check by hand: no equivalent for classes .Button--compact; no equivalent for variables --primary-hue; tgui-core component variables left as is, they do not exist in tgui-modern: --dropdown-menu-background
+@use '~tgui-modern/styles/functions' as fn;
+@use '~tgui-modern/styles/colors' as c;
+@use '~tgui-modern/styles';
+@use '~tgui-modern/styles/components';
+@use 'tgui-modern/styles/all-themes.scss';
+.section { &-title .left-side { color: var(--scrollbar-track); } &-title { color: var(--font-size); } }
+.numberinput { color: var(--dropdown-menu-background); }
+.Button--compact { x: var(--primary-hue); y: var(--scrollbar-thumb) }
+.Foo { padding: fn.rem(2px) fn.fg(red); }

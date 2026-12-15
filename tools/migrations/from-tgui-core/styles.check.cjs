@@ -65,7 +65,11 @@ test('styles: :not() keeps only the state class', () => {
 test('rules: modifiers of one block never point to a class of another', () => {
 	for (const [core, modern] of Object.entries(rules.CLASS_MAP)) {
 		if (modern === null) continue;
-		assert.match(modern, /^(\.[a-z][a-z0-9-]*(--[a-z0-9-]+)?)+$/, `${core} -> ${modern}`);
+		assert.match(
+			modern,
+			/^(#remove|(\.[a-z][a-z0-9-]*(--[a-z0-9-]+)?)+( (\.[a-z][a-z0-9-]*(--[a-z0-9-]+)?)+)*)$/,
+			`${core} -> ${modern}`,
+		);
 	}
 });
 

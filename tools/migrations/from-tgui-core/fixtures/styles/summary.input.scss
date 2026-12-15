@@ -1,0 +1,10 @@
+@use '../base.scss';
+@use 'colors' as c;
+@use '../reset';
+@use '~tgui-core/styles';
+@use 'tgui-core/styles/all-themes.scss';
+.Section { &__titleText { color: var(--color-scrollbar-base); } &__title { color: var(--font-size); } }
+.NumberInput__input, .NumberInput { color: var(--dropdown-menu-background); }
+.NumberInput__input { color: red; &:hover { color: blue } }
+.Button--compact { x: var(--primary-hue); y: var(--color-scrollbar-thumb) }
+.Foo { padding: base.rem(2px) c.fg(red); }
