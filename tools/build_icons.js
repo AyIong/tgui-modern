@@ -8,6 +8,8 @@
  * Run: bun tools/build_icons.js
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { $ } from 'bun';
 import { FontAssetType, generateFonts, OtherAssetType } from 'fantasticon';
@@ -26,36 +28,42 @@ const RESET = '\x1b[0m';
 const step = (n, title) => console.log(`${GRAY}[${n}/4]${RESET} ${title}`);
 
 step(1, 'Optimizing SVG (svgo)');
-await $`bun run svgo -r ${SVG_DIR}`.quiet();
+const tempDir = await mkdtemp(resolve(tmpdir(), 'tgui-icons-'));
 
-step(2, 'Generating font (fantasticon)');
-await generateFonts({
-	name: 'FontAwesome',
-	prefix: 'fa',
-	fontsUrl: '~tgui-modern/styles/fonts/fontawesome',
-	assetTypes: [OtherAssetType.CSS],
-	fontTypes: [FontAssetType.WOFF2],
-	normalize: true,
-	formatOptions: {
-		svg: {
-			centerHorizontally: true,
-			centerVertically: true,
+try {
+	await $`bun run svgo -f ${SVG_DIR} -r -o ${tempDir}`.quiet();
+
+	step(2, 'Generating font (fantasticon)');
+	await generateFonts({
+		name: 'FontAwesome',
+		prefix: 'fa',
+		fontsUrl: '~tgui-modern/styles/fonts/fontawesome',
+		assetTypes: [OtherAssetType.CSS],
+		fontTypes: [FontAssetType.WOFF2],
+		normalize: true,
+		formatOptions: {
+			svg: {
+				centerHorizontally: true,
+				centerVertically: true,
+			},
 		},
-	},
-	inputDir: './static/font-assets',
-	outputDir: './styles/fonts/fontawesome',
-	templates: {
-		css: './static/font-assets/template.css.hbs',
-	},
-	getIconId: ({ basename, relativeDirPath }) => {
-		const names = {
-			solid: `fa-${basename}`,
-			regular: `fa-${basename}-o`,
-			custom: `tg-${basename}`,
-		};
-		return `${names[relativeDirPath]}`;
-	},
-});
+		inputDir: tempDir,
+		outputDir: './styles/fonts/fontawesome',
+		templates: {
+			css: './static/font-assets/template.css.hbs',
+		},
+		getIconId: ({ basename, relativeDirPath }) => {
+			const names = {
+				solid: `fa-${basename}`,
+				regular: `fa-${basename}-o`,
+				custom: `tg-${basename}`,
+			};
+			return `${names[relativeDirPath]}`;
+		},
+	});
+} finally {
+	await rm(tempDir, { recursive: true, force: true });
+}
 
 step(3, 'Minifying CSS (lightningcss)');
 await $`bun run lightningcss --minify --targets ${BROWSERS} ${FA_CSS} -o ${FA_CSS}`;
