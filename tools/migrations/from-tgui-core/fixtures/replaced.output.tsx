@@ -8,8 +8,6 @@ export function Replaced() {
   const [open, setOpen] = useState(false);
   const dir = open ? 'row' : 'column';
   // TODO(tgui-modern): Flex `direction` is dynamic; Stack prefers the `vertical` / `reverse` props.
-  // TODO(tgui-modern): Dialog.Button has no equivalent in Modal; use <Button>.
-  // TODO(tgui-modern): Modal API changed: now <Modal isOpen title onClose>; `onEscape` and Box props were removed.
   // TODO(tgui-modern): Popper -> Floating: `onClickOutside` -> `onOpenChange={(open) => !open && ...}`; check behaviour.
   // TODO(tgui-modern): Popper -> Floating: `baseZIndex` was removed.
   // TODO(tgui-modern): Tabs `scrollable` was removed (tabs scroll by default; see `wrap`).
@@ -28,9 +26,9 @@ export function Replaced() {
       <Stack>
         <Stack.Item>e</Stack.Item>
       </Stack>
-      <Modal isOpen title="Sure?" onClose={() => setOpen(false)}>
+      <Modal title="Sure?" onClose={() => setOpen(false)}>
         <Button>Yes</Button>
-        <Modal.Button onClick={() => setOpen(false)}>No</Modal.Button>
+        <Button onClick={() => setOpen(false)}>No</Button>
       </Modal>
       <Modal onEscape={() => null}>legacy</Modal>
       <Floating handleOpen={open} content={<div>hi</div>} placement="top" onClickOutside={() => setOpen(false)} baseZIndex={9}>
@@ -51,4 +49,3 @@ export function Replaced() {
     </Stack>
   );
 }
-

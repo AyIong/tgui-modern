@@ -6,7 +6,6 @@ type Props = { color: CssColors };
 
 export function Demo(props: Props) {
   const { busy, hot } = props as any;
-  // TODO(tgui-modern): Button.Confirm now confirms by holding the button (confirmDelay) instead of clicking twice - check UX.
   // TODO(tgui-modern): Button.Confirm `confirmColor` was removed.
   return (
     <Section title="Demo" containerId="demo">
@@ -48,4 +47,3 @@ export function Demo(props: Props) {
 }
 
 export const x = classes(['a']);
-

@@ -60,50 +60,26 @@ const PROP_RENAMES = {
  * TODO comment. Key = canonical component name.
  */
 const PROP_TODOS = {
-	Button: {
-		compact: 'Button `compact` was removed.',
-		ellipsis: 'Button `ellipsis` was removed.',
-		verticalAlignContent: 'Button `verticalAlignContent` was removed.',
-	},
 	Section: {
 		flexGrow: 'Section `flexGrow` was removed.',
-		scrollableHorizontal: 'Section `scrollableHorizontal` was removed.',
 		stretchContents: 'Section `stretchContents` was removed.',
 	},
 	Collapsible: {
-		icon: 'Collapsible `icon` -> probably `startIcon` (IconProps | name); check how the icon is positioned.',
-		sideIcon:
-			'Collapsible `sideIcon` was removed; maybe `endIcon` - semantics differ, check visually.',
 		child_mt: 'Collapsible `child_mt` was removed.',
 		childStyles: 'Collapsible `childStyles` was removed.',
 	},
 	Dropdown: {
-		fluid: 'Dropdown `fluid` was removed (try width="100%").',
-		autoScroll: 'Dropdown `autoScroll` was removed.',
 		styledInput: 'Dropdown `styledInput` was removed.',
-		noChevron: 'Dropdown `noChevron` was removed.',
-		over: 'Dropdown `over` was removed.',
 		searchInput: 'Dropdown `searchInput` was removed.',
 		clipSelectedText: 'Dropdown `clipSelectedText` was removed.',
 		maxHeight: 'Dropdown `maxHeight` was removed; use `maxItems`.',
 	},
 	Knob: {
-		animated: 'Knob `animated` was removed.',
-		stepPixelSize:
-			'Knob `stepPixelSize` -> `sensitivity` has different semantics (px per step vs. multiplier).',
 		unclamped: 'Knob `unclamped` was removed.',
 		popupPosition: 'Knob `popupPosition` was removed.',
 	},
-	Slider: {
-		animated: 'Slider `animated` was removed.',
-		stepPixelSize:
-			'Slider `stepPixelSize` -> `sensitivity` has different semantics (px per step vs. multiplier).',
-	},
 	NumberInput: {
-		animated: 'NumberInput `animated` was removed.',
 		fluid: 'NumberInput `fluid` was removed (use width).',
-		stepPixelSize:
-			'NumberInput `stepPixelSize` -> `sensitivity` has different semantics (px per step vs. multiplier).',
 	},
 	Chart: {
 		strokeColor:
@@ -129,13 +105,8 @@ const PROP_TODOS = {
 
 /** Elements that need attention regardless of props. */
 const ELEMENT_TODOS = {
-	Modal:
-		'Modal API changed: now <Modal isOpen title onClose>; `onEscape` and Box props were removed.',
 	InfinitePlane:
 		'InfinitePlane API changed completely (minScale/maxScale/background/planeImage/storageKey/buttons...); migrate by hand.',
-	'Dialog.Button': 'Dialog.Button has no equivalent in Modal; use <Button>.',
-	'Button.Confirm':
-		'Button.Confirm now confirms by holding the button (confirmDelay) instead of clicking twice - check UX.',
 };
 
 /** Props of Button-family components that are folded into startIcon/endIcon. */
@@ -146,6 +117,42 @@ const BUTTON_FAMILY = [
 	'Button.Input',
 	'Button.File',
 ];
+
+/** Props that no longer exist and are simply dropped (no TODO). */
+const PROP_REMOVE = {
+	Button: ['compact', 'ellipsis', 'verticalAlignContent'],
+	Section: ['scrollableHorizontal'],
+	Dropdown: ['autoScroll', 'noChevron', 'over'],
+	'MenuBar.Dropdown': ['entry'],
+	Knob: ['animated'],
+	Slider: ['animated'],
+	NumberInput: ['animated'],
+};
+
+/** Renames that keep a TODO because the semantics differ. [newName, message] */
+const PROP_RENAMES_TODO = {
+	Knob: {
+		stepPixelSize: [
+			'sensitivity',
+			'Knob `stepPixelSize` -> `sensitivity`: different semantics (px per step vs. multiplier), adjust the value.',
+		],
+	},
+	Slider: {
+		stepPixelSize: [
+			'sensitivity',
+			'Slider `stepPixelSize` -> `sensitivity`: different semantics (px per step vs. multiplier), adjust the value.',
+		],
+	},
+	NumberInput: {
+		stepPixelSize: [
+			'sensitivity',
+			'NumberInput `stepPixelSize` -> `sensitivity`: different semantics (px per step vs. multiplier), adjust the value.',
+		],
+	},
+};
+
+/** Sub-components that became `MenuBar.Item`. */
+const MENUBAR_ITEMS = ['MenuBar.Dropdown.MenuItem', 'MenuBar.Dropdown.MenuItemToggle'];
 
 module.exports = {
 	FROM_PACKAGE,
@@ -158,6 +165,9 @@ module.exports = {
 	REMOVED_NAMED_IMPORTS,
 	PROP_RENAMES,
 	PROP_TODOS,
+	PROP_REMOVE,
+	PROP_RENAMES_TODO,
+	MENUBAR_ITEMS,
 	ELEMENT_TODOS,
 	BUTTON_FAMILY,
 };

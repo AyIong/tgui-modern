@@ -38,7 +38,10 @@ not format its output) and `tsc`. Running the command twice is safe.
   `jest.mock`/`vi.mock`) → `tgui-modern/*`. `tgui-core/fuzzysearch` → `tgui-modern/hooks`.
 - `Flex` → `Stack` (`Flex.Item` → `Stack.Item`; `direction="column"` → `vertical`,
   `row-reverse` → `reverse`, …). Note: `Stack` adds spacing between items, `Flex` did not.
-- `Dialog` → `Modal` (adds `isOpen`), `Popper` → `Floating` (`isOpen` → `handleOpen`).
+- `Dialog` → `Modal`, `Dialog.Button` → `Button`, `Popper` → `Floating` (`isOpen` → `handleOpen`).
+- Dropped silently: `Button` `compact`/`ellipsis`/`verticalAlignContent`, `Dropdown` `autoScroll`/`noChevron`/`over`, `Section` `scrollableHorizontal`, `MenuBar.Dropdown` `entry`, `animated` of `Knob`/`Slider`/`NumberInput`.
+- `Dropdown fluid` → `width="100%"`, `Collapsible` `icon`/`sideIcon` → `endIcon`, `MenuBar.Dropdown.MenuItem`/`MenuItemToggle` → `MenuBar.Item`.
+- `color={cond ? 'good' : 'transparent'}` → `color={cond && 'good'} variant="transparent"`.
 - `LabeledList.Divider` → `<Divider />` (the import is added; `size` is dropped with a TODO because it
   meant spacing, not thickness).
 - `<Button color="transparent">` → `variant="transparent"` (`Button`, `.Confirm`, `.Input`, `.File`;
@@ -56,9 +59,8 @@ not format its output) and `tsc`. Running the command twice is safe.
 
 ### What is left as `TODO(tgui-modern)`
 
-Removed props (`Button` `compact`/`ellipsis`, `Dropdown` `fluid`/`over`/…, `Knob`/`Slider`/
-`NumberInput` `animated`/`stepPixelSize`, …), changed APIs (`Modal`, `InfinitePlane`, `Chart.Line`,
-`DraggableControl`, `Button.Confirm` behaviour), `StyleableSection` and non-inline `onChange` handlers. See `from-tgui-core/rules.cjs` for the full list; the rules are plain
+Removed props without replacement (`Dropdown` `styledInput`/`searchInput`/…, `Section` `flexGrow`, `Knob` `unclamped`, …), `stepPixelSize` → `sensitivity` (renamed, value needs a look), changed APIs (`InfinitePlane`, `Chart.Line`,
+`DraggableControl`), `StyleableSection` and non-inline `onChange` handlers. See `from-tgui-core/rules.cjs` for the full list; the rules are plain
 data.
 
 ### Not covered
@@ -79,18 +81,18 @@ by the codemod. After changing rules, review the regenerated outputs by eye befo
 
 `tgui-modern migrate` also rewrites stylesheets (disable with `--no-styles`, only styles with `--styles-only`, extensions via `--style-ext`).
 
-| What                                 | Example                                                                                                                                                                                                                 |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Component classes                    | `.Button` -> `.button`, `.Button__content` -> `.button-content`, `.Section__title` -> `.section-title`                                                                                                                  |
-| Nested BEM                           | `.Button { &__content {} }` -> `.button { &-content {} }`                                                                                                                                                               |
-| Modifiers become state classes       | `.Button--fluid` -> `.button.fluid`, `&--fluid` -> `&.fluid`                                                                                                                                                            |
-| Colors                               | `.Button--color--good` -> `.button.pal-good` (also in `@each` loops with `#{...}`)                                                                                                                                      |
-| Renamed blocks                       | `.Flex` -> `.stack`, `.RestrictedInput` -> `.input-restricted`, `.TextArea` -> `.input-textarea`, `.Layout__content` -> `.layout-content`                                                                               |
-| CSS variables                        | `--color-text` -> `--text-color`, `--color-primary` -> `--primary-color`, `--color-base` -> `--background-color`, `--border-radius-small` -> `--border-radius-2`, `--border-thickness-small` -> `--border-width-2`, ... |
-| Style entry | `@use '~tgui-core/styles'` -> `@use '~tgui-modern/styles'` + `@use '~tgui-modern/styles/components'` right below |
-| base / colors / reset | `base` and `reset` are built into `tgui-modern/styles`: `@use '../base'` -> `@use '~tgui-modern/styles/functions' as fn`, `base.rem(...)` -> `fn.rem(...)`; `reset` is removed; `colors` -> `tgui-modern/styles/colors` (`colors.fg(...)` -> `fn.fg(...)`). Works for `tgui-core/styles/*` and local copies (`../base.scss`) |
-| Style imports                        | `@use "~tgui-core/styles/functions"` -> `tgui-modern/styles/functions`, `vars-components` -> `components`, `all-atomic` -> `atomic/all-atomic`, `url("tgui-core/assets/...")`                                           |
-| `@extend`, `:not(.Button--disabled)` | `@extend .button`, `:not(.disabled)`                                                                                                                                                                                    |
+| What                                 | Example                                                                                                                                                                                                                                                                                                                      |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Component classes                    | `.Button` -> `.button`, `.Button__content` -> `.button-content`, `.Section__title` -> `.section-title`                                                                                                                                                                                                                       |
+| Nested BEM                           | `.Button { &__content {} }` -> `.button { &-content {} }`                                                                                                                                                                                                                                                                    |
+| Modifiers become state classes       | `.Button--fluid` -> `.button.fluid`, `&--fluid` -> `&.fluid`                                                                                                                                                                                                                                                                 |
+| Colors                               | `.Button--color--good` -> `.button.pal-good` (also in `@each` loops with `#{...}`)                                                                                                                                                                                                                                           |
+| Renamed blocks                       | `.Flex` -> `.stack`, `.RestrictedInput` -> `.input-restricted`, `.TextArea` -> `.input-textarea`, `.Layout__content` -> `.layout-content`                                                                                                                                                                                    |
+| CSS variables                        | `--color-text` -> `--text-color`, `--color-primary` -> `--primary-color`, `--color-base` -> `--background-color`, `--border-radius-small` -> `--border-radius-2`, `--border-thickness-small` -> `--border-width-2`, ...                                                                                                      |
+| Style entry                          | `@use '~tgui-core/styles'` -> `@use '~tgui-modern/styles'` + `@use '~tgui-modern/styles/components'` right below                                                                                                                                                                                                             |
+| base / colors / reset                | `base` and `reset` are built into `tgui-modern/styles`: `@use '../base'` -> `@use '~tgui-modern/styles/functions' as fn`, `base.rem(...)` -> `fn.rem(...)`; `reset` is removed; `colors` -> `tgui-modern/styles/colors` (`colors.fg(...)` -> `fn.fg(...)`). Works for `tgui-core/styles/*` and local copies (`../base.scss`) |
+| Style imports                        | `@use "~tgui-core/styles/functions"` -> `tgui-modern/styles/functions`, `vars-components` -> `components`, `all-atomic` -> `atomic/all-atomic`, `url("tgui-core/assets/...")`                                                                                                                                                |
+| `@extend`, `:not(.Button--disabled)` | `@extend .button`, `:not(.disabled)`                                                                                                                                                                                                                                                                                         |
 
 SCSS functions (`fn.em`, `fn.rem`, `fn.bg`, `fn.fg`, `fn.lighten`, `fn.darken`, `fn.num`) have the same names in both packages, so only the `@use` path changes. Their results differ (OKLCH instead of HSL), check colors visually.
 

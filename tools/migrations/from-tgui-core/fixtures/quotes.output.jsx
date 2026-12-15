@@ -11,4 +11,3 @@ export const A = ({ loading }) => (
     <Icon name="cog" animation={loading ? "spin" : undefined} />
   </div>
 );
-

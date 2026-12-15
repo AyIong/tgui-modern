@@ -1,0 +1,583 @@
+diff --git a/tools/migrations/README.md b/tools/migrations/README.md
+index b2e1435..eb2731f 100644
+--- a/tools/migrations/README.md
++++ b/tools/migrations/README.md
+@@ -38,7 +38,10 @@ not format its output) and `tsc`. Running the command twice is safe.
+   `jest.mock`/`vi.mock`) → `tgui-modern/*`. `tgui-core/fuzzysearch` → `tgui-modern/hooks`.
+ - `Flex` → `Stack` (`Flex.Item` → `Stack.Item`; `direction="column"` → `vertical`,
+   `row-reverse` → `reverse`, …). Note: `Stack` adds spacing between items, `Flex` did not.
+-- `Dialog` → `Modal` (adds `isOpen`), `Popper` → `Floating` (`isOpen` → `handleOpen`).
++- `Dialog` → `Modal`, `Dialog.Button` → `Button`, `Popper` → `Floating` (`isOpen` → `handleOpen`).
++- Dropped silently: `Button` `compact`/`ellipsis`/`verticalAlignContent`, `Dropdown` `autoScroll`/`noChevron`/`over`, `Section` `scrollableHorizontal`, `MenuBar.Dropdown` `entry`, `animated` of `Knob`/`Slider`/`NumberInput`.
++- `Dropdown fluid` → `width="100%"`, `Collapsible` `icon`/`sideIcon` → `endIcon`, `MenuBar.Dropdown.MenuItem`/`MenuItemToggle` → `MenuBar.Item`.
++- `color={cond ? 'good' : 'transparent'}` → `color={cond && 'good'} variant="transparent"`.
+ - `LabeledList.Divider` → `<Divider />` (the import is added; `size` is dropped with a TODO because it
+   meant spacing, not thickness).
+ - `<Button color="transparent">` → `variant="transparent"` (`Button`, `.Confirm`, `.Input`, `.File`;
+@@ -56,9 +59,8 @@ not format its output) and `tsc`. Running the command twice is safe.
+ 
+ ### What is left as `TODO(tgui-modern)`
+ 
+-Removed props (`Button` `compact`/`ellipsis`, `Dropdown` `fluid`/`over`/…, `Knob`/`Slider`/
+-`NumberInput` `animated`/`stepPixelSize`, …), changed APIs (`Modal`, `InfinitePlane`, `Chart.Line`,
+-`DraggableControl`, `Button.Confirm` behaviour), `StyleableSection` and non-inline `onChange` handlers. See `from-tgui-core/rules.cjs` for the full list; the rules are plain
++Removed props without replacement (`Dropdown` `styledInput`/`searchInput`/…, `Section` `flexGrow`, `Knob` `unclamped`, …), `stepPixelSize` → `sensitivity` (renamed, value needs a look), changed APIs (`InfinitePlane`, `Chart.Line`,
++`DraggableControl`), `StyleableSection` and non-inline `onChange` handlers. See `from-tgui-core/rules.cjs` for the full list; the rules are plain
+ data.
+ 
+ ### Not covered
+@@ -79,18 +81,18 @@ by the codemod. After changing rules, review the regenerated outputs by eye befo
+ 
+ `tgui-modern migrate` also rewrites stylesheets (disable with `--no-styles`, only styles with `--styles-only`, extensions via `--style-ext`).
+ 
+-| What                                 | Example                                                                                                                                                                                                                 |
+-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+-| Component classes                    | `.Button` -> `.button`, `.Button__content` -> `.button-content`, `.Section__title` -> `.section-title`                                                                                                                  |
+-| Nested BEM                           | `.Button { &__content {} }` -> `.button { &-content {} }`                                                                                                                                                               |
+-| Modifiers become state classes       | `.Button--fluid` -> `.button.fluid`, `&--fluid` -> `&.fluid`                                                                                                                                                            |
+-| Colors                               | `.Button--color--good` -> `.button.pal-good` (also in `@each` loops with `#{...}`)                                                                                                                                      |
+-| Renamed blocks                       | `.Flex` -> `.stack`, `.RestrictedInput` -> `.input-restricted`, `.TextArea` -> `.input-textarea`, `.Layout__content` -> `.layout-content`                                                                               |
+-| CSS variables                        | `--color-text` -> `--text-color`, `--color-primary` -> `--primary-color`, `--color-base` -> `--background-color`, `--border-radius-small` -> `--border-radius-2`, `--border-thickness-small` -> `--border-width-2`, ... |
+-| Style entry | `@use '~tgui-core/styles'` -> `@use '~tgui-modern/styles'` + `@use '~tgui-modern/styles/components'` right below |
+-| base / colors / reset | `base` and `reset` are built into `tgui-modern/styles`: `@use '../base'` -> `@use '~tgui-modern/styles/functions' as fn`, `base.rem(...)` -> `fn.rem(...)`; `reset` is removed; `colors` -> `tgui-modern/styles/colors` (`colors.fg(...)` -> `fn.fg(...)`). Works for `tgui-core/styles/*` and local copies (`../base.scss`) |
+-| Style imports                        | `@use "~tgui-core/styles/functions"` -> `tgui-modern/styles/functions`, `vars-components` -> `components`, `all-atomic` -> `atomic/all-atomic`, `url("tgui-core/assets/...")`                                           |
+-| `@extend`, `:not(.Button--disabled)` | `@extend .button`, `:not(.disabled)`                                                                                                                                                                                    |
++| What                                 | Example                                                                                                                                                                                                                                                                                                                      |
++| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
++| Component classes                    | `.Button` -> `.button`, `.Button__content` -> `.button-content`, `.Section__title` -> `.section-title`                                                                                                                                                                                                                       |
++| Nested BEM                           | `.Button { &__content {} }` -> `.button { &-content {} }`                                                                                                                                                                                                                                                                    |
++| Modifiers become state classes       | `.Button--fluid` -> `.button.fluid`, `&--fluid` -> `&.fluid`                                                                                                                                                                                                                                                                 |
++| Colors                               | `.Button--color--good` -> `.button.pal-good` (also in `@each` loops with `#{...}`)                                                                                                                                                                                                                                           |
++| Renamed blocks                       | `.Flex` -> `.stack`, `.RestrictedInput` -> `.input-restricted`, `.TextArea` -> `.input-textarea`, `.Layout__content` -> `.layout-content`                                                                                                                                                                                    |
++| CSS variables                        | `--color-text` -> `--text-color`, `--color-primary` -> `--primary-color`, `--color-base` -> `--background-color`, `--border-radius-small` -> `--border-radius-2`, `--border-thickness-small` -> `--border-width-2`, ...                                                                                                      |
++| Style entry                          | `@use '~tgui-core/styles'` -> `@use '~tgui-modern/styles'` + `@use '~tgui-modern/styles/components'` right below                                                                                                                                                                                                             |
++| base / colors / reset                | `base` and `reset` are built into `tgui-modern/styles`: `@use '../base'` -> `@use '~tgui-modern/styles/functions' as fn`, `base.rem(...)` -> `fn.rem(...)`; `reset` is removed; `colors` -> `tgui-modern/styles/colors` (`colors.fg(...)` -> `fn.fg(...)`). Works for `tgui-core/styles/*` and local copies (`../base.scss`) |
++| Style imports                        | `@use "~tgui-core/styles/functions"` -> `tgui-modern/styles/functions`, `vars-components` -> `components`, `all-atomic` -> `atomic/all-atomic`, `url("tgui-core/assets/...")`                                                                                                                                                |
++| `@extend`, `:not(.Button--disabled)` | `@extend .button`, `:not(.disabled)`                                                                                                                                                                                                                                                                                         |
+ 
+ SCSS functions (`fn.em`, `fn.rem`, `fn.bg`, `fn.fg`, `fn.lighten`, `fn.darken`, `fn.num`) have the same names in both packages, so only the `@use` path changes. Their results differ (OKLCH instead of HSL), check colors visually.
+ 
+diff --git a/tools/migrations/from-tgui-core/fixtures/basic.output.tsx b/tools/migrations/from-tgui-core/fixtures/basic.output.tsx
+index 261eda8..9f8b426 100644
+--- a/tools/migrations/from-tgui-core/fixtures/basic.output.tsx
++++ b/tools/migrations/from-tgui-core/fixtures/basic.output.tsx
+@@ -6,7 +6,6 @@ type Props = { color: CssColors };
+ 
+ export function Demo(props: Props) {
+   const { busy, hot } = props as any;
+-  // TODO(tgui-modern): Button.Confirm now confirms by holding the button (confirmDelay) instead of clicking twice - check UX.
+   // TODO(tgui-modern): Button.Confirm `confirmColor` was removed.
+   return (
+     <Section title="Demo" containerId="demo">
+@@ -48,4 +47,3 @@ export function Demo(props: Props) {
+ }
+ 
+ export const x = classes(['a']);
+-
+diff --git a/tools/migrations/from-tgui-core/fixtures/cleanup.input.tsx b/tools/migrations/from-tgui-core/fixtures/cleanup.input.tsx
+new file mode 100644
+index 0000000..1e91159
+--- /dev/null
++++ b/tools/migrations/from-tgui-core/fixtures/cleanup.input.tsx
+@@ -0,0 +1,22 @@
++import { Button, Collapsible, Dialog, Dropdown, Knob, MenuBar, Section, Slider, NumberInput } from 'tgui-core/components';
++export const A = () => (
++  <>
++    <Button compact ellipsis verticalAlignContent="top" color={cat === sel ? 'good' : 'transparent'} />
++    <Button color={a || b ? 'transparent' : 'bad'} />
++    <Button color={foo || 'transparent'} />
++    <Dropdown fluid autoScroll noChevron over options={o} />
++    <Dropdown fluid={wide} options={o} />
++    <Knob animated stepPixelSize={4} value={1} onChange={(e, v) => v} />
++    <Slider animated stepPixelSize={2} value={1} />
++    <NumberInput animated stepPixelSize={2} value={1} />
++    <Section scrollableHorizontal />
++    <Collapsible icon="x" title="t" />
++    <Collapsible sideIcon="y" title="t" />
++    <Dialog title="x" onClose={c}><Dialog.Button onClick={c}>ok</Dialog.Button></Dialog>
++    <MenuBar.Dropdown entry="a" display="A">
++      <MenuBar.Dropdown.MenuItem entry="x" />
++      <MenuBar.Dropdown.MenuItemToggle checked />
++    </MenuBar.Dropdown>
++    <Button.Confirm content="x" />
++  </>
++);
+diff --git a/tools/migrations/from-tgui-core/fixtures/cleanup.output.tsx b/tools/migrations/from-tgui-core/fixtures/cleanup.output.tsx
+new file mode 100644
+index 0000000..23b78a2
+--- /dev/null
++++ b/tools/migrations/from-tgui-core/fixtures/cleanup.output.tsx
+@@ -0,0 +1,27 @@
++import { Button, Collapsible, Modal, Dropdown, Knob, MenuBar, Section, Slider, NumberInput } from 'tgui-modern/components';
++// TODO(tgui-modern): Button: dynamic `color` contains "transparent"; use variant="transparent" instead.
++// TODO(tgui-modern): Knob `stepPixelSize` -> `sensitivity`: different semantics (px per step vs. multiplier), adjust the value.
++// TODO(tgui-modern): Slider `stepPixelSize` -> `sensitivity`: different semantics (px per step vs. multiplier), adjust the value.
++// TODO(tgui-modern): Slider has no inline onChange; if it comes from spread props, its signature changed from (event, value) to (value, event?).
++// TODO(tgui-modern): NumberInput `stepPixelSize` -> `sensitivity`: different semantics (px per step vs. multiplier), adjust the value.
++export const A = () => (
++  <>
++    <Button color={cat === sel && 'good'} variant="transparent" />
++    <Button color={!(a || b) && 'bad'} variant="transparent" />
++    <Button color={foo || 'transparent'} />
++    <Dropdown width="100%" options={o} />
++    <Dropdown width={wide && '100%'} options={o} />
++    <Knob sensitivity={4} value={1} onChange={(v, e) => v} />
++    <Slider sensitivity={2} value={1} />
++    <NumberInput sensitivity={2} value={1} />
++    <Section />
++    <Collapsible endIcon="x" title="t" />
++    <Collapsible endIcon="y" title="t" />
++    <Modal title="x" onClose={c}><Button onClick={c}>ok</Button></Modal>
++    <MenuBar.Dropdown display="A">
++      <MenuBar.Item entry="x" />
++      <MenuBar.Item checked />
++    </MenuBar.Dropdown>
++    <Button.Confirm>x</Button.Confirm>
++  </>
++);
+diff --git a/tools/migrations/from-tgui-core/fixtures/edge.output.tsx b/tools/migrations/from-tgui-core/fixtures/edge.output.tsx
+index 0835320..ea99fe7 100644
+--- a/tools/migrations/from-tgui-core/fixtures/edge.output.tsx
++++ b/tools/migrations/from-tgui-core/fixtures/edge.output.tsx
+@@ -32,19 +32,13 @@ function handleSlide(): void {}
+ 
+ export function Edge() {
+   const [v, setV] = useState(0);
+-  // TODO(tgui-modern): Button `compact` was removed.
+-  // TODO(tgui-modern): Button `ellipsis` was removed.
+   // TODO(tgui-modern): Button: `content` was removed, but the element already has children.
+-  // TODO(tgui-modern): Dropdown `fluid` was removed (try width="100%").
+-  // TODO(tgui-modern): Knob `animated` was removed.
+-  // TODO(tgui-modern): Knob `stepPixelSize` -> `sensitivity` has different semantics (px per step vs. multiplier).
++  // TODO(tgui-modern): Knob `stepPixelSize` -> `sensitivity`: different semantics (px per step vs. multiplier), adjust the value.
+   // TODO(tgui-modern): Slider onChange signature changed from (event, value) to (value, event?) - check this handler.
+   // TODO(tgui-modern): Dropdown `menuWidth` is number-only now (was string | number).
+-  // TODO(tgui-modern): Collapsible `icon` -> probably `startIcon` (IconProps | name); check how the icon is positioned.
+-  // TODO(tgui-modern): Collapsible `sideIcon` was removed; maybe `endIcon` - semantics differ, check visually.
++  // TODO(tgui-modern): Collapsible: `sideIcon` -> `endIcon`, but `endIcon` is already set; merge by hand.
+   // TODO(tgui-modern): Chart.Line `strokeColor` -> `color` (CssColors, not an arbitrary string).
+   // TODO(tgui-modern): Chart.Line `fillColor` was removed.
+-  // TODO(tgui-modern): Modal API changed: now <Modal isOpen title onClose>; `onEscape` and Box props were removed.
+   // TODO(tgui-modern): InfinitePlane API changed completely (minScale/maxScale/background/planeImage/storageKey/buttons...); migrate by hand.
+   return (
+     <>
+@@ -52,7 +46,7 @@ export function Edge() {
+       <Btn endIcon="check" fluid>
+         Go
+       </Btn>
+-      <Btn startIcon={v ? 'a' : 'b'} compact ellipsis>
++      <Btn startIcon={v ? 'a' : 'b'}>
+         Dyn
+       </Btn>
+       <Btn startIcon="plus" content="Has both">
+@@ -66,13 +60,18 @@ export function Edge() {
+           rotation: 45,
+           animation: 'spin'
+         }}
+-        fluid
++        width="100%"
+         onSelected={() => null} />
+-      <Knob value={v} minValue={0} maxValue={10} animated stepPixelSize={10} onChange={n => setV(n)} />
++      <Knob
++        value={v}
++        minValue={0}
++        maxValue={10}
++        sensitivity={10}
++        onChange={n => setV(n)} />
+       <Slider value={v} minValue={0} maxValue={5} onChange={(value, e) => setV(value)} />
+       <Slider value={v} minValue={0} maxValue={5} onChange={handleSlide} />
+       <Dropdown options={[]} selected="" menuWidth="15rem" onSelected={() => null} />
+-      <Collapsible title="t" icon="chevron-down" sideIcon="cog">
++      <Collapsible title="t" endIcon="chevron-down" sideIcon="cog">
+         x
+       </Collapsible>
+       <Chart.Line data={[[0, 0]]} strokeColor="red" fillColor="blue" />
+@@ -96,4 +95,3 @@ export const sorted = useFuzzySearch;
+ export const colors = COMPONENT_COLORS;
+ export type C = CssColors;
+ export { math };
+-
+diff --git a/tools/migrations/from-tgui-core/fixtures/imagebutton.output.tsx b/tools/migrations/from-tgui-core/fixtures/imagebutton.output.tsx
+index 17efdec..ba72ab9 100644
+--- a/tools/migrations/from-tgui-core/fixtures/imagebutton.output.tsx
++++ b/tools/migrations/from-tgui-core/fixtures/imagebutton.output.tsx
+@@ -5,7 +5,6 @@ type Item = { icon: string | null; icon_state: string | null; asset?: string[];
+ export function Items({ items, hot }: { items: Item[]; hot: boolean }) {
+   // TODO(tgui-modern): LabeledList.Divider `size` was spacing around the line; Divider `size` is line thickness. Re-add spacing if needed.
+   // TODO(tgui-modern): Button.Checkbox has no `variant`; color="transparent" is not supported.
+-  // TODO(tgui-modern): Button: dynamic `color` contains "transparent"; use variant="transparent" instead.
+   // TODO(tgui-modern): Button: has color="transparent" and a `variant`; merge by hand.
+   // TODO(tgui-modern): ImageButton: dm* props are now `dmIcon={{ icon, icon_state, direction, fallback }}` (both icon and state are required).
+   // TODO(tgui-modern): ImageButton: `title` + mixed children; title is now the children, old children go to `description`.
+@@ -20,7 +19,7 @@ export function Items({ items, hot }: { items: Item[]; hot: boolean }) {
+       <Button variant="transparent" startIcon="x" />
+       <Button color="good" />
+       <Button.Checkbox color="transparent" checked />
+-      <Button color={hot ? 'transparent' : 'bad'}>dyn</Button>
++      <Button color={!hot && 'bad'} variant="transparent">dyn</Button>
+       <Button color="transparent" variant="outlined" />
+       {items.map((item) => (
+         <ImageButton
+diff --git a/tools/migrations/from-tgui-core/fixtures/quotes.output.jsx b/tools/migrations/from-tgui-core/fixtures/quotes.output.jsx
+index 65aeeab..ea90f04 100644
+--- a/tools/migrations/from-tgui-core/fixtures/quotes.output.jsx
++++ b/tools/migrations/from-tgui-core/fixtures/quotes.output.jsx
+@@ -11,4 +11,3 @@ export const A = ({ loading }) => (
+     <Icon name="cog" animation={loading ? "spin" : undefined} />
+   </div>
+ );
+-
+diff --git a/tools/migrations/from-tgui-core/fixtures/replaced.output.tsx b/tools/migrations/from-tgui-core/fixtures/replaced.output.tsx
+index de56c49..3ebed29 100644
+--- a/tools/migrations/from-tgui-core/fixtures/replaced.output.tsx
++++ b/tools/migrations/from-tgui-core/fixtures/replaced.output.tsx
+@@ -8,8 +8,6 @@ export function Replaced() {
+   const [open, setOpen] = useState(false);
+   const dir = open ? 'row' : 'column';
+   // TODO(tgui-modern): Flex `direction` is dynamic; Stack prefers the `vertical` / `reverse` props.
+-  // TODO(tgui-modern): Dialog.Button has no equivalent in Modal; use <Button>.
+-  // TODO(tgui-modern): Modal API changed: now <Modal isOpen title onClose>; `onEscape` and Box props were removed.
+   // TODO(tgui-modern): Popper -> Floating: `onClickOutside` -> `onOpenChange={(open) => !open && ...}`; check behaviour.
+   // TODO(tgui-modern): Popper -> Floating: `baseZIndex` was removed.
+   // TODO(tgui-modern): Tabs `scrollable` was removed (tabs scroll by default; see `wrap`).
+@@ -28,9 +26,9 @@ export function Replaced() {
+       <Stack>
+         <Stack.Item>e</Stack.Item>
+       </Stack>
+-      <Modal isOpen title="Sure?" onClose={() => setOpen(false)}>
++      <Modal title="Sure?" onClose={() => setOpen(false)}>
+         <Button>Yes</Button>
+-        <Modal.Button onClick={() => setOpen(false)}>No</Modal.Button>
++        <Button onClick={() => setOpen(false)}>No</Button>
+       </Modal>
+       <Modal onEscape={() => null}>legacy</Modal>
+       <Floating handleOpen={open} content={<div>hi</div>} placement="top" onClickOutside={() => setOpen(false)} baseZIndex={9}>
+@@ -51,4 +49,3 @@ export function Replaced() {
+     </Stack>
+   );
+ }
+-
+diff --git a/tools/migrations/from-tgui-core/rules.cjs b/tools/migrations/from-tgui-core/rules.cjs
+index d9791c2..3222b1d 100644
+--- a/tools/migrations/from-tgui-core/rules.cjs
++++ b/tools/migrations/from-tgui-core/rules.cjs
+@@ -60,50 +60,26 @@ const PROP_RENAMES = {
+  * TODO comment. Key = canonical component name.
+  */
+ const PROP_TODOS = {
+-	Button: {
+-		compact: 'Button `compact` was removed.',
+-		ellipsis: 'Button `ellipsis` was removed.',
+-		verticalAlignContent: 'Button `verticalAlignContent` was removed.',
+-	},
+ 	Section: {
+ 		flexGrow: 'Section `flexGrow` was removed.',
+-		scrollableHorizontal: 'Section `scrollableHorizontal` was removed.',
+ 		stretchContents: 'Section `stretchContents` was removed.',
+ 	},
+ 	Collapsible: {
+-		icon: 'Collapsible `icon` -> probably `startIcon` (IconProps | name); check how the icon is positioned.',
+-		sideIcon:
+-			'Collapsible `sideIcon` was removed; maybe `endIcon` - semantics differ, check visually.',
+ 		child_mt: 'Collapsible `child_mt` was removed.',
+ 		childStyles: 'Collapsible `childStyles` was removed.',
+ 	},
+ 	Dropdown: {
+-		fluid: 'Dropdown `fluid` was removed (try width="100%").',
+-		autoScroll: 'Dropdown `autoScroll` was removed.',
+ 		styledInput: 'Dropdown `styledInput` was removed.',
+-		noChevron: 'Dropdown `noChevron` was removed.',
+-		over: 'Dropdown `over` was removed.',
+ 		searchInput: 'Dropdown `searchInput` was removed.',
+ 		clipSelectedText: 'Dropdown `clipSelectedText` was removed.',
+ 		maxHeight: 'Dropdown `maxHeight` was removed; use `maxItems`.',
+ 	},
+ 	Knob: {
+-		animated: 'Knob `animated` was removed.',
+-		stepPixelSize:
+-			'Knob `stepPixelSize` -> `sensitivity` has different semantics (px per step vs. multiplier).',
+ 		unclamped: 'Knob `unclamped` was removed.',
+ 		popupPosition: 'Knob `popupPosition` was removed.',
+ 	},
+-	Slider: {
+-		animated: 'Slider `animated` was removed.',
+-		stepPixelSize:
+-			'Slider `stepPixelSize` -> `sensitivity` has different semantics (px per step vs. multiplier).',
+-	},
+ 	NumberInput: {
+-		animated: 'NumberInput `animated` was removed.',
+ 		fluid: 'NumberInput `fluid` was removed (use width).',
+-		stepPixelSize:
+-			'NumberInput `stepPixelSize` -> `sensitivity` has different semantics (px per step vs. multiplier).',
+ 	},
+ 	Chart: {
+ 		strokeColor:
+@@ -129,13 +105,8 @@ const PROP_TODOS = {
+ 
+ /** Elements that need attention regardless of props. */
+ const ELEMENT_TODOS = {
+-	Modal:
+-		'Modal API changed: now <Modal isOpen title onClose>; `onEscape` and Box props were removed.',
+ 	InfinitePlane:
+ 		'InfinitePlane API changed completely (minScale/maxScale/background/planeImage/storageKey/buttons...); migrate by hand.',
+-	'Dialog.Button': 'Dialog.Button has no equivalent in Modal; use <Button>.',
+-	'Button.Confirm':
+-		'Button.Confirm now confirms by holding the button (confirmDelay) instead of clicking twice - check UX.',
+ };
+ 
+ /** Props of Button-family components that are folded into startIcon/endIcon. */
+@@ -147,6 +118,42 @@ const BUTTON_FAMILY = [
+ 	'Button.File',
+ ];
+ 
++/** Props that no longer exist and are simply dropped (no TODO). */
++const PROP_REMOVE = {
++	Button: ['compact', 'ellipsis', 'verticalAlignContent'],
++	Section: ['scrollableHorizontal'],
++	Dropdown: ['autoScroll', 'noChevron', 'over'],
++	'MenuBar.Dropdown': ['entry'],
++	Knob: ['animated'],
++	Slider: ['animated'],
++	NumberInput: ['animated'],
++};
++
++/** Renames that keep a TODO because the semantics differ. [newName, message] */
++const PROP_RENAMES_TODO = {
++	Knob: {
++		stepPixelSize: [
++			'sensitivity',
++			'Knob `stepPixelSize` -> `sensitivity`: different semantics (px per step vs. multiplier), adjust the value.',
++		],
++	},
++	Slider: {
++		stepPixelSize: [
++			'sensitivity',
++			'Slider `stepPixelSize` -> `sensitivity`: different semantics (px per step vs. multiplier), adjust the value.',
++		],
++	},
++	NumberInput: {
++		stepPixelSize: [
++			'sensitivity',
++			'NumberInput `stepPixelSize` -> `sensitivity`: different semantics (px per step vs. multiplier), adjust the value.',
++		],
++	},
++};
++
++/** Sub-components that became `MenuBar.Item`. */
++const MENUBAR_ITEMS = ['MenuBar.Dropdown.MenuItem', 'MenuBar.Dropdown.MenuItemToggle'];
++
+ module.exports = {
+ 	FROM_PACKAGE,
+ 	TO_PACKAGE,
+@@ -158,6 +165,9 @@ module.exports = {
+ 	REMOVED_NAMED_IMPORTS,
+ 	PROP_RENAMES,
+ 	PROP_TODOS,
++	PROP_REMOVE,
++	PROP_RENAMES_TODO,
++	MENUBAR_ITEMS,
+ 	ELEMENT_TODOS,
+ 	BUTTON_FAMILY,
+ };
+diff --git a/tools/migrations/from-tgui-core/transform.cjs b/tools/migrations/from-tgui-core/transform.cjs
+index 37f948c..8f7acb8 100644
+--- a/tools/migrations/from-tgui-core/transform.cjs
++++ b/tools/migrations/from-tgui-core/transform.cjs
+@@ -259,8 +259,8 @@ module.exports = function transformer(file, api, options) {
+ 
+ 	function resolveName(nameNode) {
+ 		if (nameNode.type === 'JSXIdentifier') return bindings.get(nameNode.name) || null;
+-		if (nameNode.type === 'JSXMemberExpression' && nameNode.object.type === 'JSXIdentifier') {
+-			const base = bindings.get(nameNode.object.name);
++		if (nameNode.type === 'JSXMemberExpression') {
++			const base = resolveName(nameNode.object);
+ 			return base ? `${base}.${nameNode.property.name}` : null;
+ 		}
+ 		return null;
+@@ -538,10 +538,82 @@ module.exports = function transformer(file, api, options) {
+ 		markChanged();
+ 	}
+ 
+-	/** <Dialog> is always visible while mounted -> <Modal isOpen>. */
+-	function migrateDialog(opening) {
+-		if (getAttr(opening, 'isOpen')) return;
+-		opening.attributes.unshift(j.jsxAttribute(j.jsxIdentifier('isOpen'), null));
++	/** <Dropdown fluid> -> <Dropdown width="100%"> */
++	function migrateDropdownFluid(opening, path) {
++		const attr = getAttr(opening, 'fluid');
++		if (!attr) return;
++		if (getAttr(opening, 'width')) {
++			removeAttr(opening, 'fluid');
++			addTodo(path, 'Dropdown: `fluid` removed, but `width` is already set; check the width.');
++			markChanged();
++			return;
++		}
++		const expr = valueExpr(attr);
++		let replacement;
++		if (isTrueExpr(expr)) replacement = jsxStringAttr('width', '100%');
++		else if (isFalseExpr(expr)) replacement = null;
++		else replacement = makeAttr('width', j.logicalExpression('&&', expr, singleQuoted('100%')));
++		if (replacement) replaceAttr(opening, 'fluid', replacement);
++		else removeAttr(opening, 'fluid');
++		markChanged();
++	}
++
++	/** Collapsible `icon` / `sideIcon` -> `endIcon` */
++	function migrateCollapsibleIcons(opening, path) {
++		for (const name of ['icon', 'sideIcon']) {
++			const attr = getAttr(opening, name);
++			if (!attr) continue;
++			if (getAttr(opening, 'endIcon')) {
++				addTodo(
++					path,
++					`Collapsible: \`${name}\` -> \`endIcon\`, but \`endIcon\` is already set; merge by hand.`,
++				);
++				continue;
++			}
++			attr.name = j.jsxIdentifier('endIcon');
++			markChanged();
++		}
++	}
++
++	/** MenuBar.Dropdown.MenuItem / MenuItemToggle -> MenuBar.Item */
++	function renameMenuBarItem(el, opening) {
++		const rename = (name) => {
++			if (name.type !== 'JSXMemberExpression') return;
++			let root = name;
++			while (root.object.type === 'JSXMemberExpression') root = root.object;
++			const owner = j.jsxIdentifier(root.object.name);
++			name.object = owner;
++			name.property = j.jsxIdentifier('Item');
++		};
++		rename(opening.name);
++		if (el.closingElement) rename(el.closingElement.name);
++		markChanged();
++	}
++
++	/** <Dialog.Button> -> <Button> (adds the import when needed). */
++	function migrateDialogButton(path, el, opening) {
++		let local = null;
++		for (const [name, imported] of bindings) {
++			if (imported === 'Button') local = name;
++		}
++		if (!local) {
++			const owner = opening.name.object.name;
++			const decl = bindingDecls.get(owner);
++			const taken = [
++				...root.find(j.Identifier, { name: 'Button' }).paths(),
++				...root.find(j.JSXIdentifier, { name: 'Button' }).paths(),
++			].some((p) => p.parent.node.type !== 'ImportSpecifier');
++			if (taken || !decl) {
++				addTodo(path, 'Dialog.Button -> <Button>: could not add the import automatically.');
++				return;
++			}
++			decl.specifiers.push(j.importSpecifier(j.identifier('Button')));
++			bindings.set('Button', 'Button');
++			bindingDecls.set('Button', decl);
++			local = 'Button';
++		}
++		opening.name = j.jsxIdentifier(local);
++		if (el.closingElement) el.closingElement.name = j.jsxIdentifier(local);
+ 		markChanged();
+ 	}
+ 
+@@ -655,6 +727,16 @@ module.exports = function transformer(file, api, options) {
+ 		return j.conditionalExpression(test, value, j.identifier('undefined'));
+ 	}
+ 
++	/** `!test`, simplified for `!x` and comparisons. */
++	function negate(test) {
++		if (test.type === 'UnaryExpression' && test.operator === '!') return test.argument;
++		const flips = { '===': '!==', '!==': '===', '==': '!=', '!=': '==' };
++		if (test.type === 'BinaryExpression' && flips[test.operator]) {
++			return j.binaryExpression(flips[test.operator], test.left, test.right);
++		}
++		return j.unaryExpression('!', test);
++	}
++
+ 	/** <Button color="transparent"> -> <Button variant="transparent"> */
+ 	function migrateTransparent(opening, canonical, path) {
+ 		const attr = getAttr(opening, 'color');
+@@ -677,12 +759,35 @@ module.exports = function transformer(file, api, options) {
+ 		const mentionsTransparent =
+ 			j(expr).find(j.StringLiteral, { value: 'transparent' }).size() > 0 ||
+ 			j(expr).find(j.Literal, { value: 'transparent' }).size() > 0;
+-		if (mentionsTransparent) {
+-			addTodo(
+-				path,
+-				`${canonical}: dynamic \`color\` contains "transparent"; use variant="transparent" instead.`,
+-			);
++		if (!mentionsTransparent) return;
++		// cond ? 'good' : 'transparent'  ->  color={cond && 'good'} variant="transparent"
++		const isTransparent = (node) => isStringLiteral(node) && node.value === 'transparent';
++		if (expr.type === 'ConditionalExpression' && !getAttr(opening, 'variant')) {
++			let test = null;
++			let value = null;
++			if (isTransparent(expr.alternate) && !isTransparent(expr.consequent)) {
++				test = expr.test;
++				value = expr.consequent;
++			} else if (isTransparent(expr.consequent) && !isTransparent(expr.alternate)) {
++				test = negate(expr.test);
++				value = expr.alternate;
++			}
++			if (test && canonical !== 'Button.Checkbox') {
++				const index = opening.attributes.indexOf(attr);
++				opening.attributes.splice(
++					index,
++					1,
++					makeAttr('color', j.logicalExpression('&&', test, asJsExpr(value))),
++					jsxStringAttr('variant', 'transparent'),
++				);
++				markChanged();
++				return;
++			}
+ 		}
++		addTodo(
++			path,
++			`${canonical}: dynamic \`color\` contains "transparent"; use variant="transparent" instead.`,
++		);
+ 	}
+ 
+ 	/** <LabeledList.Divider /> -> <Divider /> (adds the import when needed). */
+@@ -887,6 +992,33 @@ module.exports = function transformer(file, api, options) {
+ 			}
+ 		}
+ 
++		// props that were simply dropped
++		const removable = [
++			...(rules.PROP_REMOVE[canonical] || []),
++			...(rules.BUTTON_FAMILY.includes(canonical) ? rules.PROP_REMOVE.Button : []),
++		];
++		for (const prop of removable) {
++			if (getAttr(opening, prop)) {
++				removeAttr(opening, prop);
++				markChanged();
++			}
++		}
++		for (const [from, [to, message]] of Object.entries(rules.PROP_RENAMES_TODO[canonical] || {})) {
++			const attr = getAttr(opening, from);
++			if (!attr) continue;
++			if (getAttr(opening, to)) {
++				addTodo(path, `${canonical}: \`${from}\` and \`${to}\` are both set; merge by hand.`);
++				continue;
++			}
++			attr.name = j.jsxIdentifier(to);
++			addTodo(path, message);
++			markChanged();
++		}
++		if (canonical === 'Dropdown') migrateDropdownFluid(opening, path);
++		if (canonical === 'Collapsible') migrateCollapsibleIcons(opening, path);
++		if (rules.MENUBAR_ITEMS.includes(canonical)) renameMenuBarItem(el, opening);
++		if (canonical === 'Dialog.Button') migrateDialogButton(path, el, opening);
++
+ 		// component specific migrations
+ 		if (canonical === 'Icon') migrateSpin(opening, 'spin', 'animation');
+ 		if (canonical === 'Image') migrateFixBlur(opening);
+@@ -898,7 +1030,6 @@ module.exports = function transformer(file, api, options) {
+ 		if (canonical === 'ImageButton') migrateImageButton(path, el, opening);
+ 		if (canonical === 'LabeledList.Divider') migrateLabeledListDivider(path, el, opening);
+ 		if (canonical === 'Flex') migrateFlexDirection(opening, path);
+-		if (canonical === 'Dialog') migrateDialog(opening);
+ 		if (canonical === 'Tabs.Tab') migrateIconObject(opening);
+ 		if (canonical === 'Dropdown') {
+ 			migrateIconObject(opening);

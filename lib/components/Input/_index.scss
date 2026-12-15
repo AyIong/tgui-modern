@@ -1,7 +1,7 @@
 @use "@styles/functions" as fn;
 
 .input {
-	--input-background-color: var(--background-accent);
+	--input-background-color: var(--background-color);
 	--input-color: var(--text-color);
 	--input-placeholder-color: #{fn.oklch-from(input-color, $a: 0.33)};
 	--input-border-color: var(--border-color);

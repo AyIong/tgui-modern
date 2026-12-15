@@ -259,8 +259,8 @@ module.exports = function transformer(file, api, options) {
 
 	function resolveName(nameNode) {
 		if (nameNode.type === 'JSXIdentifier') return bindings.get(nameNode.name) || null;
-		if (nameNode.type === 'JSXMemberExpression' && nameNode.object.type === 'JSXIdentifier') {
-			const base = bindings.get(nameNode.object.name);
+		if (nameNode.type === 'JSXMemberExpression') {
+			const base = resolveName(nameNode.object);
 			return base ? `${base}.${nameNode.property.name}` : null;
 		}
 		return null;
@@ -538,10 +538,82 @@ module.exports = function transformer(file, api, options) {
 		markChanged();
 	}
 
-	/** <Dialog> is always visible while mounted -> <Modal isOpen>. */
-	function migrateDialog(opening) {
-		if (getAttr(opening, 'isOpen')) return;
-		opening.attributes.unshift(j.jsxAttribute(j.jsxIdentifier('isOpen'), null));
+	/** <Dropdown fluid> -> <Dropdown width="100%"> */
+	function migrateDropdownFluid(opening, path) {
+		const attr = getAttr(opening, 'fluid');
+		if (!attr) return;
+		if (getAttr(opening, 'width')) {
+			removeAttr(opening, 'fluid');
+			addTodo(path, 'Dropdown: `fluid` removed, but `width` is already set; check the width.');
+			markChanged();
+			return;
+		}
+		const expr = valueExpr(attr);
+		let replacement;
+		if (isTrueExpr(expr)) replacement = jsxStringAttr('width', '100%');
+		else if (isFalseExpr(expr)) replacement = null;
+		else replacement = makeAttr('width', j.logicalExpression('&&', expr, singleQuoted('100%')));
+		if (replacement) replaceAttr(opening, 'fluid', replacement);
+		else removeAttr(opening, 'fluid');
+		markChanged();
+	}
+
+	/** Collapsible `icon` / `sideIcon` -> `endIcon` */
+	function migrateCollapsibleIcons(opening, path) {
+		for (const name of ['icon', 'sideIcon']) {
+			const attr = getAttr(opening, name);
+			if (!attr) continue;
+			if (getAttr(opening, 'endIcon')) {
+				addTodo(
+					path,
+					`Collapsible: \`${name}\` -> \`endIcon\`, but \`endIcon\` is already set; merge by hand.`,
+				);
+				continue;
+			}
+			attr.name = j.jsxIdentifier('endIcon');
+			markChanged();
+		}
+	}
+
+	/** MenuBar.Dropdown.MenuItem / MenuItemToggle -> MenuBar.Item */
+	function renameMenuBarItem(el, opening) {
+		const rename = (name) => {
+			if (name.type !== 'JSXMemberExpression') return;
+			let root = name;
+			while (root.object.type === 'JSXMemberExpression') root = root.object;
+			const owner = j.jsxIdentifier(root.object.name);
+			name.object = owner;
+			name.property = j.jsxIdentifier('Item');
+		};
+		rename(opening.name);
+		if (el.closingElement) rename(el.closingElement.name);
+		markChanged();
+	}
+
+	/** <Dialog.Button> -> <Button> (adds the import when needed). */
+	function migrateDialogButton(path, el, opening) {
+		let local = null;
+		for (const [name, imported] of bindings) {
+			if (imported === 'Button') local = name;
+		}
+		if (!local) {
+			const owner = opening.name.object.name;
+			const decl = bindingDecls.get(owner);
+			const taken = [
+				...root.find(j.Identifier, { name: 'Button' }).paths(),
+				...root.find(j.JSXIdentifier, { name: 'Button' }).paths(),
+			].some((p) => p.parent.node.type !== 'ImportSpecifier');
+			if (taken || !decl) {
+				addTodo(path, 'Dialog.Button -> <Button>: could not add the import automatically.');
+				return;
+			}
+			decl.specifiers.push(j.importSpecifier(j.identifier('Button')));
+			bindings.set('Button', 'Button');
+			bindingDecls.set('Button', decl);
+			local = 'Button';
+		}
+		opening.name = j.jsxIdentifier(local);
+		if (el.closingElement) el.closingElement.name = j.jsxIdentifier(local);
 		markChanged();
 	}
 
@@ -655,6 +727,16 @@ module.exports = function transformer(file, api, options) {
 		return j.conditionalExpression(test, value, j.identifier('undefined'));
 	}
 
+	/** `!test`, simplified for `!x` and comparisons. */
+	function negate(test) {
+		if (test.type === 'UnaryExpression' && test.operator === '!') return test.argument;
+		const flips = { '===': '!==', '!==': '===', '==': '!=', '!=': '==' };
+		if (test.type === 'BinaryExpression' && flips[test.operator]) {
+			return j.binaryExpression(flips[test.operator], test.left, test.right);
+		}
+		return j.unaryExpression('!', test);
+	}
+
 	/** <Button color="transparent"> -> <Button variant="transparent"> */
 	function migrateTransparent(opening, canonical, path) {
 		const attr = getAttr(opening, 'color');
@@ -677,12 +759,35 @@ module.exports = function transformer(file, api, options) {
 		const mentionsTransparent =
 			j(expr).find(j.StringLiteral, { value: 'transparent' }).size() > 0 ||
 			j(expr).find(j.Literal, { value: 'transparent' }).size() > 0;
-		if (mentionsTransparent) {
-			addTodo(
-				path,
-				`${canonical}: dynamic \`color\` contains "transparent"; use variant="transparent" instead.`,
-			);
+		if (!mentionsTransparent) return;
+		// cond ? 'good' : 'transparent'  ->  color={cond && 'good'} variant="transparent"
+		const isTransparent = (node) => isStringLiteral(node) && node.value === 'transparent';
+		if (expr.type === 'ConditionalExpression' && !getAttr(opening, 'variant')) {
+			let test = null;
+			let value = null;
+			if (isTransparent(expr.alternate) && !isTransparent(expr.consequent)) {
+				test = expr.test;
+				value = expr.consequent;
+			} else if (isTransparent(expr.consequent) && !isTransparent(expr.alternate)) {
+				test = negate(expr.test);
+				value = expr.alternate;
+			}
+			if (test && canonical !== 'Button.Checkbox') {
+				const index = opening.attributes.indexOf(attr);
+				opening.attributes.splice(
+					index,
+					1,
+					makeAttr('color', j.logicalExpression('&&', test, asJsExpr(value))),
+					jsxStringAttr('variant', 'transparent'),
+				);
+				markChanged();
+				return;
+			}
 		}
+		addTodo(
+			path,
+			`${canonical}: dynamic \`color\` contains "transparent"; use variant="transparent" instead.`,
+		);
 	}
 
 	/** <LabeledList.Divider /> -> <Divider /> (adds the import when needed). */
@@ -887,6 +992,33 @@ module.exports = function transformer(file, api, options) {
 			}
 		}
 
+		// props that were simply dropped
+		const removable = [
+			...(rules.PROP_REMOVE[canonical] || []),
+			...(rules.BUTTON_FAMILY.includes(canonical) ? rules.PROP_REMOVE.Button : []),
+		];
+		for (const prop of removable) {
+			if (getAttr(opening, prop)) {
+				removeAttr(opening, prop);
+				markChanged();
+			}
+		}
+		for (const [from, [to, message]] of Object.entries(rules.PROP_RENAMES_TODO[canonical] || {})) {
+			const attr = getAttr(opening, from);
+			if (!attr) continue;
+			if (getAttr(opening, to)) {
+				addTodo(path, `${canonical}: \`${from}\` and \`${to}\` are both set; merge by hand.`);
+				continue;
+			}
+			attr.name = j.jsxIdentifier(to);
+			addTodo(path, message);
+			markChanged();
+		}
+		if (canonical === 'Dropdown') migrateDropdownFluid(opening, path);
+		if (canonical === 'Collapsible') migrateCollapsibleIcons(opening, path);
+		if (rules.MENUBAR_ITEMS.includes(canonical)) renameMenuBarItem(el, opening);
+		if (canonical === 'Dialog.Button') migrateDialogButton(path, el, opening);
+
 		// component specific migrations
 		if (canonical === 'Icon') migrateSpin(opening, 'spin', 'animation');
 		if (canonical === 'Image') migrateFixBlur(opening);
@@ -898,7 +1030,6 @@ module.exports = function transformer(file, api, options) {
 		if (canonical === 'ImageButton') migrateImageButton(path, el, opening);
 		if (canonical === 'LabeledList.Divider') migrateLabeledListDivider(path, el, opening);
 		if (canonical === 'Flex') migrateFlexDirection(opening, path);
-		if (canonical === 'Dialog') migrateDialog(opening);
 		if (canonical === 'Tabs.Tab') migrateIconObject(opening);
 		if (canonical === 'Dropdown') {
 			migrateIconObject(opening);
