@@ -104,6 +104,10 @@ export function renderIcon(icon: ButtonIconProps) {
 
 export function ButtonContent(props: ButtonContentProps) {
 	const { children, innerStyle, className } = props;
+	if (!children) {
+		return;
+	}
+
 	return (
 		<div className={classes(className, 'button-content')} style={innerStyle}>
 			{children}
