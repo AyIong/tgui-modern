@@ -10,6 +10,7 @@ import { useEffect } from 'react';
 import { osOptions, uiRootId } from 'tgui-modern/common/constants';
 import { classes } from 'tgui-modern/common/react';
 import type { BoxProps } from '../Box/types';
+import { ModalHost } from '../Modal';
 import { Toaster } from '../Toast';
 import type { LayoutProps } from './types';
 
@@ -56,6 +57,7 @@ function LayoutContent(props: BoxProps) {
 	return (
 		<div id={uiRootId} className="layout-content-wrapper">
 			<Toaster />
+			<ModalHost />
 			<OverlayScrollbarsComponent
 				defer
 				className={classes('layout-content', className, computeBoxClassName(rest))}

@@ -1,23 +1,24 @@
 import type { ReactNode } from 'react';
+import type { BoxProps } from '../Box/types';
 
 export type ModalProps = {
 	/** The content of the modal. */
 	children: ReactNode;
-	/** Whether the Modal is open */
-	isOpen: boolean;
+} & Partial<{
+	/** Fires once the enter key is pressed */
+	onEnter: (event) => void;
+	/** Fires once the escape key is pressed */
+	onEscape: (event) => void;
+}> &
+	BoxProps;
+
+export type OpenModalProps = {
+	/** The content of the modal. */
+	content: ReactNode;
 } & Partial<{
 	/** The title of the modal. */
 	title: ReactNode;
-	/** The height of the modal. */
-	height: string;
-	/** The width of the modal. */
-	width: string;
-	/**
-	 * The function to call when close is clicked.
-	 * If not present, closing button must be added manually,
-	 * also close on click outside will not work.
-	 */
-	onClose: () => void;
-	/** Fires once the enter key is pressed */
-	onEnter: (event: KeyboardEvent) => void;
-}>;
+}> &
+	Omit<ModalProps, 'children'>;
+
+export type ModalEntry = { id: number; props: OpenModalProps };

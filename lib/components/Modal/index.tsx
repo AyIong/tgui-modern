@@ -1,83 +1,92 @@
-import { FloatingPortal } from '@floating-ui/react';
-import { useEffect } from 'react';
-import { CSSTransition } from 'react-transitioning';
-import { uiRootId } from 'tgui-modern/common/constants';
-import { isEnter, isEscape } from 'tgui-modern/common/keys';
-import { Box } from '../Box';
+import { useSyncExternalStore } from 'react';
+import { CSSTransition, TransitionGroup } from 'react-transitioning';
 import { Button } from '../Button';
-import { Dimmer } from '../Dimmer';
-import type { ModalProps } from './types';
+import { ModalBase } from './ModalStatic';
+import type { ModalEntry, OpenModalProps } from './types';
 
-/**
- * ## Modal
- *
- * A themed modal for user interaction or info.
- * Can be placed whenever you want, it always be
- * teleported to layout-root, over all content.
- *
- * Uses a
- * [Dimmer](https://tgstation.github.io/tgui-modern/?path=/docs/components-dimmer--docs)
- * under the hood, and dynamically adjusts its own size to fit the content
- * you're trying to display.
- *
- * To be opened, need prop `isOpen` true to be passed,
- * you can do that with useState inside your UI, or just specify it manually,
- * in that case modal will be open always, and cannot be closed if onClose,
- * function not passed.
- */
-export function Modal(props: ModalProps) {
-	const { children, title, isOpen, width, height, onEnter, onClose } = props;
+let entries: ModalEntry[] = [];
+let nextId = 0;
+const listeners = new Set<() => void>();
 
-	useEffect(() => {
-		if (!isOpen) {
-			return;
-		}
+function emit() {
+	for (const listener of listeners) listener();
+}
+function subscribe(listener: () => void) {
+	listeners.add(listener);
+	return () => {
+		listeners.delete(listener);
+	};
+}
+function getSnapshot() {
+	return entries;
+}
 
-		function handleKeyDown(event: KeyboardEvent) {
-			if (isEnter(event.key)) {
-				onEnter?.(event);
-			}
+export function closeModal(id: number) {
+	entries = entries.filter((entry) => entry.id !== id);
+	emit();
+}
 
-			if (isEscape(event.key)) {
-				onClose?.();
-			}
-		}
+export function openModal(props: OpenModalProps) {
+	if (!props.content) {
+		return;
+	}
 
-		window.addEventListener('keydown', handleKeyDown);
-		return () => {
-			window.removeEventListener('keydown', handleKeyDown);
-		};
-	}, [isOpen, onClose, onEnter]);
+	const id = nextId++;
+	entries = [...entries, { id, props }];
+	emit();
+	return () => closeModal(id);
+}
+
+function OpenedModal(props: OpenModalProps & { modalId: number; isTop: boolean }) {
+	const { modalId, isTop, title, content, onEnter, onEscape, ...rest } = props;
+	const close = () => closeModal(modalId);
 
 	return (
-		<FloatingPortal id={uiRootId}>
-			<CSSTransition appear classNames="modal" in={isOpen} duration={200}>
-				<Dimmer className="modal-wrapper" onClick={onClose}>
-					<Box
-						className="modal"
-						width={width}
-						height={height}
-						// We don't want to close it, when user interacting with content
-						onClick={(event) => event.stopPropagation()}
-					>
-						{title && (
-							<div className="modal-header">
-								<div className="modal-header--title">{title}</div>
-								{onClose && (
-									<Button
-										className="modal-header--button"
-										variant="transparent"
-										startIcon="times"
-										tooltip="Close"
-										onClick={onClose}
-									/>
-								)}
-							</div>
-						)}
-						<div className="modal-content">{children}</div>
-					</Box>
-				</Dimmer>
-			</CSSTransition>
-		</FloatingPortal>
+		<ModalBase
+			{...rest}
+			onEnter={
+				isTop
+					? () => {
+							close();
+							onEnter?.(onEnter);
+						}
+					: undefined
+			}
+			onEscape={
+				isTop
+					? () => {
+							close();
+							onEscape?.(onEnter);
+						}
+					: undefined
+			}
+		>
+			<div className="modal-header">
+				<div className="modal-header--title">{title}</div>
+				<Button
+					className="modal-header--button"
+					variant="outlined"
+					startIcon="times"
+					tooltip="Close"
+					onClick={close}
+				/>
+			</div>
+			<div className="modal-content">{content}</div>
+		</ModalBase>
+	);
+}
+
+export function ModalHost() {
+	const modals = useSyncExternalStore(subscribe, getSnapshot);
+	return (
+		<TransitionGroup appear exit duration={200}>
+			{modals.map(({ id, props }, index) => (
+				<CSSTransition key={id} classNames="modal">
+					<div>
+						<OpenedModal modalId={id} isTop={index === modals.length - 1} {...props} />
+					</div>
+				</CSSTransition>
+			))}
+		</TransitionGroup>
 	);
 }

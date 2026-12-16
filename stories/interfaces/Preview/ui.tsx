@@ -7,7 +7,7 @@ import { Dropdown } from 'tgui-modern/components/Dropdown/index';
 import { FitText } from 'tgui-modern/components/FitText/index';
 import { Icon } from 'tgui-modern/components/Icon/index';
 import { Input } from 'tgui-modern/components/Input/index';
-import { Modal } from 'tgui-modern/components/Modal/index';
+import { Modal, openModal } from 'tgui-modern/components/index';
 import { NoticeBox } from 'tgui-modern/components/NoticeBox/index';
 import { Section } from 'tgui-modern/components/Section/index';
 import { Stack } from 'tgui-modern/components/Stack/index';
@@ -49,13 +49,43 @@ function Content() {
 				title="Section title"
 				buttons={
 					<>
-						<Modal title="Test Modal" isOpen={modalOpen} onClose={() => setModalOpen(false)}>
-							Poor Content
-						</Modal>
+						{modalOpen && (
+							<Modal>
+								<Stack>
+									<Button startIcon="times" onClick={() => setModalOpen(false)} />
+									<Stack.Item>Poor Content</Stack.Item>
+								</Stack>
+							</Modal>
+						)}
 						<Button
 							startIcon={{ animation: 'fade', name: 'gamepad' }}
 							tooltip="This is a tooltip"
 							onClick={() => setModalOpen(true)}
+							onRightClick={() =>
+								openModal({
+									width: 17.5,
+									height: 20,
+									title: 'Some Title',
+									content: (
+										<Stack fill>
+											<Stack.Item grow>
+												<Section fill>
+													<Button>Button</Button>
+													<Button>Button</Button>
+													<Button>Button</Button>
+												</Section>
+											</Stack.Item>
+											<Stack.Item grow>
+												<Section fill>
+													<Button>Button</Button>
+													<Button>Button</Button>
+													<Button>Button</Button>
+												</Section>
+											</Stack.Item>
+										</Stack>
+									),
+								})
+							}
 						>
 							Button
 						</Button>
