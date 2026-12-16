@@ -1,4 +1,4 @@
-import type { DropdownOption } from './types';
+import type { DropdownOption } from './DropdownMenu/types';
 
 export enum DIRECTION {
 	Next = 'next',
@@ -8,6 +8,7 @@ export enum DIRECTION {
 export const maxItemsDefault = 10;
 export const maxItemsLimit = 20;
 export const entryClassName = 'dropdown-menu-entry';
+export const entryClassNames = ['dropdown-menu-entry', 'button', 'transparent', 'pal-primary'];
 
 export function getOptionValue(option: DropdownOption): string | number {
 	return typeof option === 'string' ? option : option.value;
@@ -25,23 +26,25 @@ export function getOptionIndex(
 		return -1;
 	}
 
-	return options.findIndex((option) => getOptionValue(option) === optionToFind);
+	const valueToFind = getOptionValue(optionToFind);
+	return options.findIndex((option) => getOptionValue(option) === valueToFind);
 }
 
-// Scroll dropdown content to selected option
-export function scrollToElement(element: HTMLElement, scrollTo: number): void {
-	const entries = element.querySelectorAll(`.${entryClassName}`);
-	const target = entries[scrollTo];
-	if (target) {
-		target.scrollIntoView({ block: 'center' });
+// Scroll only the dropdown viewport (not the page) so the entry is centered
+export function scrollToElement(viewport: HTMLElement, entryIndex: number): void {
+	const entry = viewport.querySelectorAll(`.${entryClassName}`)[entryIndex];
+	if (!entry) {
+		return;
 	}
+
+	const viewportRect = viewport.getBoundingClientRect();
+	const entryRect = entry.getBoundingClientRect();
+	const centerOffset = (viewport.clientHeight - entryRect.height) / 2;
+	viewport.scrollTop += entryRect.top - viewportRect.top - centerOffset;
 }
 
 // Get max height, depend on maxItems and entryHeight
 // By default, returns 10 * ~20 (~200px)
-export function getMaxHeight(maxItems, entryHeight) {
-	if (!maxItems) {
-		return maxItemsDefault * entryHeight;
-	}
-	return Math.min(maxItems, maxItemsLimit) * entryHeight;
+export function getMaxHeight(maxItems: number | undefined, entryHeight: number): number {
+	return Math.min(maxItems || maxItemsDefault, maxItemsLimit) * entryHeight;
 }

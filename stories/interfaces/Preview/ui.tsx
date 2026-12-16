@@ -97,6 +97,13 @@ function Content() {
 				<Stack fill vertical>
 					<Stack.Item>
 						<FitText>That text will be fitted. Used default values</FitText>
+						<Dropdown
+							buttons
+							options={defaultItems}
+							displayText={displayText}
+							selected={dropdownSelected}
+							onSelected={setDropdownSelected}
+						/>
 					</Stack.Item>
 					<Stack.Item grow>
 						{selected &&

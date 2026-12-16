@@ -1,13 +1,24 @@
 import { unit } from '@common/ui';
-import { useRef, useState } from 'react';
+import {
+	autoUpdate,
+	FloatingPortal,
+	flip,
+	size,
+	useDismiss,
+	useFloating,
+	useInteractions,
+	useTransitionStatus,
+} from '@floating-ui/react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { uiRootId } from 'tgui-modern/common/constants';
 import { classes } from 'tgui-modern/common/react';
 import { useButton } from 'tgui-modern/hooks/useButton';
-import { Button, ButtonContainer, ButtonContent, ButtonIcon } from '../Button';
-import { Floating } from '../Floating';
+import { ButtonContainer, ButtonContent, ButtonIcon } from '../Button';
 import { Icon } from '../Icon';
+import { DropdownButtons } from './DropdownButtons';
 import { DropdownMenu } from './DropdownMenu';
-import { DIRECTION, getOptionIndex, getOptionValue } from './helpers';
-import type { DropdownMenuHandle, DropdownProps } from './types';
+import { getOptionValue } from './helpers';
+import type { DropdownProps } from './types';
 
 /**
  * ## Dropdown
@@ -35,97 +46,90 @@ export function Dropdown(props: DropdownProps) {
 	} = props;
 
 	const [isOpen, setOpen] = useState(false);
-	const dropdownMenuRef = useRef<DropdownMenuHandle>(null);
 	const interactions = useButton({
 		captureKeys: true,
 		disabled: disabled && !isOpen,
 		onClick: (value) => {
 			onClick?.(value);
-			setOpen(!isOpen);
+			setOpen((wasOpen) => !wasOpen);
 		},
 	});
 
-	const selectedIndex = getOptionIndex(options, selected);
-	const displayedText =
-		displayText || (selected && getOptionValue(selected)) || placeholder || 'Select...';
+	const { refs, floatingStyles, context } = useFloating({
+		open: isOpen,
+		onOpenChange: setOpen,
+		placement: iconOnly ? 'bottom-start' : 'bottom',
+		transform: false,
+		middleware: [
+			flip(),
+			!menuWidth &&
+				size({
+					apply({ rects, elements }) {
+						elements.floating.style.width = `${rects.reference.width}px`;
+					},
+				}),
+		],
+		whileElementsMounted: (reference, floating, update) =>
+			autoUpdate(reference, floating, update, {
+				ancestorResize: false,
+				ancestorScroll: false,
+			}),
+	});
 
-	/** Update the selected value when clicking the left/right buttons */
-	function updateSelected(direction: DIRECTION): void {
-		if (options.length < 1 || disabled) {
-			return;
-		}
+	const dismiss = useDismiss(context, { ancestorScroll: true });
+	const { getReferenceProps, getFloatingProps } = useInteractions([dismiss]);
+	// TODO: Calculate CSS var value
+	const { isMounted, status } = useTransitionStatus(context, { duration: 200 });
 
-		let newIndex: number;
-		const startIndex = 0;
-		const endIndex = options.length - 1;
-
-		if (selectedIndex < 0) {
-			newIndex = direction === 'next' ? endIndex : startIndex; // No selection yet
-		} else if (direction === 'next') {
-			newIndex = selectedIndex === endIndex ? startIndex : selectedIndex + 1; // Move to next option
-		} else {
-			newIndex = selectedIndex === startIndex ? endIndex : selectedIndex - 1; // Move to previous option
-		}
-
-		if (isOpen) {
-			dropdownMenuRef.current?.scrollToIndex(newIndex);
-		}
-
-		onSelected?.(getOptionValue(options[newIndex]));
-	}
+	// ButtonContainer accepts only object refs, so pass the element to Floating UI manually
+	const handlerRef = useRef<HTMLDivElement>(null);
+	useLayoutEffect(() => {
+		refs.setReference(handlerRef.current);
+	}, [refs]);
 
 	return (
-		<div
-			style={{ width: unit(width) }}
-			className={classes('dropdown', isOpen && 'dropdown-open', iconOnly && 'icon-only', className)}
-		>
-			<Floating
-				handleOpen={isOpen}
-				disabled={disabled}
-				contentAutoWidth={!menuWidth}
-				placement={iconOnly && 'bottom-start'}
-				contentClasses="dropdown-menu-wrapper"
-				contentStyles={!!menuWidth && { width: unit(menuWidth) }}
-				content={
+		<div style={{ width: unit(width) }} className={classes('dropdown', className)}>
+			<ButtonContainer
+				ref={handlerRef}
+				color={color}
+				className={classes('dropdown-handler', isOpen && 'dropdown-open', iconOnly && 'icon-only')}
+				{...getReferenceProps(interactions)}
+			>
+				{icon && <ButtonIcon className="dropdown-icon" {...icon} />}
+				<ButtonContent className="dropdown-text">
+					{displayText || (selected && getOptionValue(selected)) || placeholder}
+				</ButtonContent>
+				<div className="dropdown-chevrons">
+					<Icon className="dropdown-chevron up" name="chevron-up" />
+					<Icon className="dropdown-chevron down" name="chevron-down" />
+				</div>
+			</ButtonContainer>
+			{isMounted && (
+				<FloatingPortal id={uiRootId}>
 					<DropdownMenu
-						ref={dropdownMenuRef}
-						color={color}
-						maxItems={maxItems}
+						ref={refs.setFloating}
+						width={menuWidth}
 						options={options}
+						maxItems={maxItems}
 						selected={selected}
 						onSelected={(value) => {
 							onSelected?.(value);
 							setOpen(false);
 						}}
+						position={context.placement}
+						transitionStatus={status}
+						styles={{ ...floatingStyles, ...(menuWidth && { width: unit(menuWidth) }) }}
+						{...getFloatingProps}
 					/>
-				}
-			>
-				<ButtonContainer color={color} className="dropdown-handler" {...interactions}>
-					{icon && <ButtonIcon className="dropdown-icon" {...icon} />}
-					<ButtonContent className="dropdown-text">{displayedText}</ButtonContent>
-					<div className="dropdown-chevrons">
-						<Icon className="dropdown-chevron up" name="chevron-up" />
-						<Icon className="dropdown-chevron down" name="chevron-down" />
-					</div>
-				</ButtonContainer>
-			</Floating>
+				</FloatingPortal>
+			)}
 			{buttons && (
-				<>
-					<Button
-						disabled={disabled}
-						startIcon="chevron-left"
-						onClick={() => {
-							updateSelected(DIRECTION.Previous);
-						}}
-					/>
-					<Button
-						disabled={disabled}
-						startIcon="chevron-right"
-						onClick={() => {
-							updateSelected(DIRECTION.Next);
-						}}
-					/>
-				</>
+				<DropdownButtons
+					disabled={disabled}
+					options={options}
+					selected={selected}
+					onSelected={onSelected}
+				/>
 			)}
 		</div>
 	);

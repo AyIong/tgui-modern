@@ -5,12 +5,11 @@ import {
 	OverlayScrollbarsComponent,
 	type OverlayScrollbarsComponentRef,
 } from 'overlayscrollbars-react';
-import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
-import { colorClassName } from 'tgui-modern/common/color';
+import { type KeyboardEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { classes } from 'tgui-modern/common/react';
 import { useButton } from 'tgui-modern/hooks/useButton';
 import { useFuzzySearch } from 'tgui-modern/hooks/useFuzzySearch';
-import { Input } from '../Input';
+import { Input } from '../../Input';
 import {
 	entryClassName,
 	getMaxHeight,
@@ -18,15 +17,16 @@ import {
 	getOptionIndex,
 	getOptionValue,
 	maxItemsDefault,
-	maxItemsLimit,
 	scrollToElement,
-} from './helpers';
-import type { DropdownMenuEntryProps, DropdownMenuProps } from './types';
+} from '../helpers';
+import type { DropdownMenuEntryProps, DropdownMenuFloatingProps, DropdownMenuProps } from './types';
 
-export function DropdownMenu(props: DropdownMenuProps) {
-	const { ref, color, options, maxItems, selected, onSelected } = props;
+export function DropdownMenu(props: DropdownMenuProps & DropdownMenuFloatingProps) {
+	const { ref, styles, position, transitionStatus, options, maxItems, selected, onSelected } =
+		props;
 
 	const selectedIndex = getOptionIndex(options, selected);
+	const selectedValue = selectedIndex < 0 ? undefined : getOptionValue(options[selectedIndex]);
 	const [entryHeight, setEntryHeight] = useState<number>(20); // 20 is fallback
 	const [highlightedIndex, setHighlightedIndex] = useState(selectedIndex);
 	const { query, setQuery, results } = useFuzzySearch({
@@ -37,7 +37,7 @@ export function DropdownMenu(props: DropdownMenuProps) {
 	const isEmpty = options.length === 0;
 	const displayOptions = query ? results : options;
 
-	function handleKeyDown(event) {
+	function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
 		if (isEmpty) {
 			return;
 		}
@@ -66,21 +66,6 @@ export function DropdownMenu(props: DropdownMenuProps) {
 		return osRef.current?.osInstance()?.elements().viewport || null;
 	}
 
-	// Replace default ref, which contains element link
-	// With scrollToElement functions, allow buttons to call it
-	useImperativeHandle(
-		ref,
-		() => ({
-			scrollToIndex(index: number) {
-				const scrollable = getViewport();
-				if (scrollable) {
-					scrollToElement(scrollable, index);
-				}
-			},
-		}),
-		[],
-	);
-
 	// Calculate entry height, to use it for maxHeight
 	useLayoutEffect(() => {
 		const hostElement = osRef.current?.getElement();
@@ -96,16 +81,12 @@ export function DropdownMenu(props: DropdownMenuProps) {
 	}, []);
 
 	// Reset highlightedIndex on search
-	// and sync with selected if no query
+	// and keep it in sync with selected (e.g. prev / next buttons) if no query
 	useEffect(() => {
-		if (query) {
-			setHighlightedIndex(0);
-		} else {
-			setHighlightedIndex(selectedIndex);
-		}
-	}, [query]);
+		setHighlightedIndex(query ? 0 : selectedIndex);
+	}, [query, selectedIndex]);
 
-	// Scroll to selected element, if we have one
+	// Keep highlighted entry in view
 	useEffect(() => {
 		const viewport = getViewport();
 		if (viewport) {
@@ -114,12 +95,18 @@ export function DropdownMenu(props: DropdownMenuProps) {
 	}, [highlightedIndex]);
 
 	return (
-		<div className={classes('dropdown-menu', colorClassName(color))}>
+		<div
+			ref={ref}
+			className={classes('dropdown-menu', 'floating', 'animated')}
+			style={styles}
+			data-position={position}
+			data-transition={transitionStatus}
+		>
 			{options.length > (maxItems || maxItemsDefault) && (
 				<div className="dropdown-menu-input">
 					<Input
-						autoFocus
 						fluid
+						autoFocus
 						placeholder="Search..."
 						value={query}
 						onChange={setQuery}
@@ -134,20 +121,22 @@ export function DropdownMenu(props: DropdownMenuProps) {
 						maxHeight: unit(`${getMaxHeight(maxItems, entryHeight)}px`),
 					}}
 					{...osOptions}
+					events={{
+						initialized: (instance) => {
+							scrollToElement(instance.elements().viewport, highlightedIndex);
+						},
+					}}
 				>
 					{isEmpty || (query && results.length === 0) ? (
 						<div className={entryClassName}>No options</div>
 					) : (
 						displayOptions.map((option, index) => {
 							const value = getOptionValue(option);
-							const relativeIndex = Math.min(Math.abs(index - selectedIndex), maxItemsLimit);
-
 							return (
 								<DropdownMenuEntry
 									key={value}
-									index={relativeIndex}
 									option={option}
-									selected={selected}
+									selectedValue={selectedValue}
 									highlighted={index === highlightedIndex}
 									onSelected={onSelected}
 								/>
@@ -160,8 +149,8 @@ export function DropdownMenu(props: DropdownMenuProps) {
 	);
 }
 
-function DropdownMenuEntry(props: DropdownMenuEntryProps & { highlighted?: boolean }) {
-	const { index, option, selected, highlighted, onSelected } = props;
+function DropdownMenuEntry(props: DropdownMenuEntryProps) {
+	const { option, selectedValue, highlighted, onSelected } = props;
 	const value = getOptionValue(option);
 	const interactions = useButton({
 		captureKeys: true,
@@ -172,10 +161,12 @@ function DropdownMenuEntry(props: DropdownMenuEntryProps & { highlighted?: boole
 		<div
 			className={classes(
 				'dropdown-menu-entry',
-				selected === value && 'selected',
+				'button',
+				'transparent',
+				'pal-primary',
+				selectedValue === value && 'selected',
 				highlighted && 'highlighted',
 			)}
-			style={{ '--index': index }}
 			{...interactions}
 		>
 			{getOptionDisplayText(option)}
