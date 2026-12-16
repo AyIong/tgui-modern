@@ -1,12 +1,12 @@
 import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
-import type { PropsWithChildren } from 'react';
 import { osOptions } from 'tgui-modern/common/constants';
-import { Virtualizer } from 'virtua';
+import { Virtualizer, type VirtualizerProps } from 'virtua';
 
-export function VirtualList({ children }: PropsWithChildren) {
+export function VirtualList(props: VirtualizerProps) {
+	const { children, ...rest } = props;
 	return (
 		<OverlayScrollbarsComponent className="virtuallist" {...osOptions}>
-			<Virtualizer>{children}</Virtualizer>
+			<Virtualizer {...rest}>{children}</Virtualizer>
 		</OverlayScrollbarsComponent>
 	);
 }
