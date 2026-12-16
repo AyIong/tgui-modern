@@ -1,9 +1,7 @@
 import { colorClassName } from 'tgui-modern/common/color';
 import { classes } from 'tgui-modern/common/react';
 import { Box } from '../Box';
-import { Icon } from '../Icon';
-import type { IconNamesUnion } from '../Icon/types';
-import type { NoticeBoxProps, NoticeType } from './types';
+import type { NoticeBoxProps } from './types';
 
 /**
  * ## NoticeBox
@@ -12,14 +10,6 @@ import type { NoticeBoxProps, NoticeType } from './types';
  */
 export function NoticeBox(props: NoticeBoxProps) {
 	const { children, className, color, info, success, warning, danger, ...rest } = props;
-	const activeType = info ? 'info' : success ? 'success' : warning ? 'warning' : danger && 'danger';
-
-	const typeIcon: Record<NoticeType, IconNamesUnion> = {
-		info: 'circle-info',
-		success: 'circle-check',
-		warning: 'triangle-exclamation',
-		danger: 'skull',
-	};
 
 	return (
 		<Box
@@ -34,12 +24,7 @@ export function NoticeBox(props: NoticeBoxProps) {
 			)}
 			{...rest}
 		>
-			{activeType && (
-				<div className="noticebox-icon">
-					<Icon name={typeIcon[activeType]} />
-				</div>
-			)}
-			<div className="noticebox-content">{children}</div>
+			{children}
 		</Box>
 	);
 }

@@ -9,7 +9,7 @@
 	font-style: italic;
 	line-height: 1;
 	gap: var(--space-m);
-	padding: var(--space-sm) var(--space-m);
+	padding: var(--space-m);
 	background-color: fn.oklch-from(bg-color, $l: -0.035, $c: -0.033);
 	background-image: repeating-linear-gradient(
 		-45deg,
@@ -18,15 +18,6 @@
 	);
 	color: fn.color-contrast();
 	box-shadow: var(--shadow-small) var(--shadow-color);
-
-	&-icon {
-		display: inline-flex;
-		font-size: fn.rem(16px);
-	}
-
-	&-content {
-		flex: 1;
-	}
 
 	// Stack uses gap, so removing internal margin
 	// Also remove it if used inside Window but outside Window.Content
