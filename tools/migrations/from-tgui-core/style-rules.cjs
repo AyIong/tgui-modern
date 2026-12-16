@@ -440,7 +440,7 @@ const VAR_MAP = {
 	// Borders
 	'--color-border': '--border-color',
 	'--color-border-dark': '--border-color-dark',
-	'--color-border-primary': '--border-color',
+	'--color-border-primary': '--border-color-primary',
 	'--color-border-secondary': '--border-color-secondary',
 	'--border-thickness-tiny': '--border-width-1',
 	'--border-thickness-small': '--border-width-2',
