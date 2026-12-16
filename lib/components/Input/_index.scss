@@ -9,11 +9,10 @@
 	--input-border-radius: var(--border-radius-2);
 
 	cursor: var(--cursor-text);
-	box-sizing: border-box; // Respect padding
 	caret-color: var(--secondary-color);
 	width: var(--base-input-width);
 	height: var(--base-height);
-	padding: fn.em(5px) var(--space-m);
+	padding: 0 var(--space-m);
 	background-color: var(--input-background-color);
 	color: var(--input-color);
 	outline: var(--border-width-1) solid #{fn.oklch-from(input-border-color, $l: 0.05)};
@@ -48,6 +47,6 @@
 	}
 
 	&.fluid {
-		width: 100%;
+		width: stretch;
 	}
 }
