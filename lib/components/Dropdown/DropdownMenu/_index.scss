@@ -19,6 +19,7 @@
 		position: relative;
 		background: var(--section-background);
 		border-bottom: var(--border-width-1) solid var(--border-color);
+		box-shadow: inset var(--shadow-small) var(--shadow-color);
 
 		[data-position="top"] & {
 			border-bottom: none;
