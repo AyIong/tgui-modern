@@ -76,7 +76,7 @@ export function FitText(props: FitTextProps) {
 			className={classes('fittext', ellipsis && 'ellipsis')}
 			style={{
 				'--font-size-min': `${minFontSize || 8}px`,
-				'--font-size-max': `${maxFontSize}px`,
+				'--font-size-max': maxFontSize && `${maxFontSize}px`,
 			}}
 		>
 			<span ref={textRef}>{children}</span>
