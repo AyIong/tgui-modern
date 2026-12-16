@@ -46,7 +46,6 @@ function Control(props: Props) {
 					onChange={(value) => setNewValue(value)}
 					onEnter={() => changeValue(newValue)}
 				/>
-
 				<Button startIcon="angles-right" onClick={() => changeValue(maxValue)} />
 			</Stack>
 		</TrackOutsideClicks>
