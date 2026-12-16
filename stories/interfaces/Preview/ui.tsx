@@ -46,6 +46,7 @@ function Content() {
 			<Section
 				fill
 				scrollable
+				wrapTitle
 				title="Section title"
 				buttons={
 					<>

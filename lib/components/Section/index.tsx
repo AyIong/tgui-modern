@@ -50,6 +50,7 @@ export function Section(props: SectionProps) {
 		ref,
 		scrollable,
 		title,
+		wrapTitle,
 		styleable,
 		...rest
 	} = props;
@@ -103,7 +104,7 @@ export function Section(props: SectionProps) {
 		>
 			{hasTitle && (
 				<div className="section-title">
-					{title && <div className="left-side">{title}</div>}
+					{title && <div className={classes('left-side', wrapTitle && 'wrap')}>{title}</div>}
 					{buttons && <div className="right-side">{buttons}</div>}
 				</div>
 			)}

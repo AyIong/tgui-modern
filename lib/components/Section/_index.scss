@@ -44,6 +44,10 @@
 			line-height: 1.25;
 			margin-left: var(--space-s);
 			color: var(--section-title-color);
+
+			&.wrap {
+				white-space: wrap;
+			}
 		}
 
 		> .right-side {

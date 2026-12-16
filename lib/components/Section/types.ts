@@ -8,6 +8,8 @@ export type SectionProps = Partial<{
 	scrollable: boolean;
 	/** Title of the section. */
 	title: ReactNode;
+	/** Wraps title text instead of ellipsis. */
+	wrapTitle: boolean;
 	/** Buttons to render aside the section title. */
 	buttons: ReactNode;
 	/** If true, removes all section padding. */
