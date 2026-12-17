@@ -5,14 +5,17 @@
 	--min-size: var(--base-input-width);
 	--fill-transition-properties: width, background-color;
 
+	user-select: none;
 	cursor: var(--cursor-grab);
 	position: relative;
 	overflow: hidden;
 	display: flex;
+	font-weight: bold;
 	min-width: var(--min-size);
 	height: var(--base-height);
 	padding: var(--indent);
 	background-color: var(--background-color);
+	color: fn.oklch-from(fg-color, $l: 0.1, $l-light: -0.33);
 	border: var(--border-width-1) solid var(--bg-color);
 	border-radius: var(--border-radius-2);
 	transition-property: border-color, opacity;
@@ -71,10 +74,10 @@
 		--value-indent: calc(var(--indent) * 3);
 
 		pointer-events: none;
-		user-select: none;
-		text-box: auto;
 		position: absolute;
 		right: var(--value-indent);
+		line-height: 1.1;
+		text-shadow: 0 0 fn.em(3px) black;
 		transition: opacity var(--transition-time-medium);
 		z-index: 1;
 
