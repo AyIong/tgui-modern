@@ -31,7 +31,15 @@
 			margin-top: 0;
 			background-color: var(--background-color);
 			border-radius: var(--layout-border-radius) var(--layout-border-radius) 0 0;
-			box-shadow: inset var(--shadow-medium) var(--layout-shadow-color);
+
+			&:after {
+				content: "";
+				pointer-events: none;
+				position: absolute;
+				inset: 0;
+				box-shadow: inset var(--shadow-medium) var(--layout-shadow-color);
+				border-radius: var(--layout-border-radius);
+			}
 		}
 
 		&.dimmed:after {
