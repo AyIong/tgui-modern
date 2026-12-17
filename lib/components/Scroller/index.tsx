@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { classes } from 'tgui-modern/common/react';
 import { Icon } from '../Icon';
 import { PAGE_SCROLL_RATIO } from './helpers';
@@ -21,11 +21,37 @@ export function Scroller(props: ScrollerProps) {
 	const { children, disabled, scrollTo, className } = props;
 
 	const scrollableRef = useRef<HTMLDivElement>(null);
-	const { canScrollLeft, canScrollRight } = useScrollEdges(scrollableRef, disabled);
-	const scrollBy = useSmoothScroll(scrollableRef, disabled);
-	useScrollIntoView(scrollTo, disabled);
+	const [hasOverflow, setHasOverflow] = useState(false);
 
-	if (disabled) {
+	const fullyDisabled = disabled || !hasOverflow;
+
+	const { canScrollLeft, canScrollRight } = useScrollEdges(scrollableRef, fullyDisabled);
+	const scrollBy = useSmoothScroll(scrollableRef, fullyDisabled);
+	useScrollIntoView(scrollTo, fullyDisabled);
+
+	useEffect(() => {
+		const container = scrollableRef.current;
+		if (!container || disabled) {
+			setHasOverflow(false);
+			return;
+		}
+
+		const updateOverflow = () => {
+			setHasOverflow(container.scrollWidth > container.clientWidth);
+		};
+
+		const observer = new ResizeObserver(updateOverflow);
+		observer.observe(container);
+
+		for (const child of container.children) {
+			observer.observe(child);
+		}
+
+		updateOverflow();
+		return () => observer.disconnect();
+	}, [disabled, children]);
+
+	if (fullyDisabled) {
 		return <div className={className}>{children}</div>;
 	}
 

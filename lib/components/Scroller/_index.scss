@@ -26,6 +26,7 @@
 	--mask-width: #{fn.rem(48px)};
 
 	overflow-x: scroll;
+	overflow-y: hidden;
 	scrollbar-width: none;
 	display: flex;
 	mask-image: linear-gradient(
