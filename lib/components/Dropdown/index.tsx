@@ -23,8 +23,9 @@ import type { DropdownProps } from './types';
 /**
  * ## Dropdown
  *
- * A simple dropdown box component. Lets the user select from a list of options
- * and displays selected entry.
+ * A modern Dropdown component.
+ * It features a built-in search function that activates automatically when needed.
+ * It also utilizes a VirtualList to prevent lag when handling a large number of items.
  */
 export function Dropdown(props: DropdownProps) {
 	const {
