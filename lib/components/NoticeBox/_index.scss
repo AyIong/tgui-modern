@@ -9,7 +9,7 @@
 	font-style: italic;
 	line-height: 1;
 	gap: var(--space-m);
-	padding: var(--space-m);
+	padding: var(--space-m) var(--space-ml);
 	background-color: fn.oklch-from(bg-color, $l: -0.035, $c: -0.033);
 	background-image: repeating-linear-gradient(
 		-45deg,
@@ -32,23 +32,5 @@
 		margin-bottom: var(--space-m);
 		border-radius: var(--border-radius-2);
 		border-top: var(--border-width-1) solid fn.oklch-from(bg-color, $l: 0.0666); // Devil, help me
-	}
-
-	&.type {
-		&-info {
-			--bg-color: #{fn.bg(var(--color-light-blue))};
-		}
-
-		&-success {
-			--bg-color: #{fn.bg(var(--color-good))};
-		}
-
-		&-warning {
-			--bg-color: #{fn.bg(var(--color-average))};
-		}
-
-		&-danger {
-			--bg-color: #{fn.bg(var(--color-bad))};
-		}
 	}
 }
