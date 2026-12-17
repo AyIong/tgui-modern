@@ -78,7 +78,7 @@ export function DropdownMenu(props: DropdownMenuProps & DropdownMenuFloatingProp
 	// and keep it in sync with selected (e.g. prev / next buttons) if no query
 	useEffect(() => {
 		setHighlightedIndex(query ? 0 : selectedIndex);
-	}, [query, selectedIndex]);
+	}, [query]);
 
 	return (
 		<div
