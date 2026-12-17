@@ -37,6 +37,7 @@ function LayoutContent(props: BoxProps) {
 	const { className, children, ...rest } = props;
 	return (
 		<div id={uiRootId} className="layout-content-wrapper">
+			<div className="layout-background" />
 			<Toaster />
 			<ModalHost />
 			<OverlayScrollbarsComponent

@@ -11,6 +11,17 @@
 	height: max(fn.rem(55px), 100%);
 	background-color: var(--surface-color);
 
+	&-background {
+		opacity: var(--bg-image-opacity, 1);
+		pointer-events: none;
+		position: absolute;
+		inset: 0;
+		background-image: var(--layout-image-url);
+		background-position: center;
+		background-repeat: no-repeat;
+		background-size: 70% 70%;
+	}
+
 	&-content {
 		overflow-y: auto;
 		overflow-x: hidden;
@@ -18,10 +29,6 @@
 		inset: 0;
 		display: flex;
 		flex-direction: column;
-		background-image: var(--layout-image-url);
-		background-position: center;
-		background-repeat: no-repeat;
-		background-size: 70% 70%;
 
 		&-wrapper {
 			position: relative;
