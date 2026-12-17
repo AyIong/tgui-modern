@@ -21,7 +21,13 @@ const boxProps = [
 
 const config: StorybookConfig = {
 	addons: ['@storybook/addon-docs'],
+	core: {
+		disableTelemetry: true,
+		disableWebpackDefaults: true,
+		disableWhatsNewNotifications: true,
+	},
 	features: {
+		actions: false,
 		backgrounds: false,
 		interactions: false,
 		measure: false,
