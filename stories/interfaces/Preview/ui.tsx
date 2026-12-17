@@ -25,7 +25,7 @@ export function Preview() {
 }
 
 const defaultItems: any[] = [];
-for (let i = 0; i < 500; i++) {
+for (let i = 0; i < 1000; i++) {
 	defaultItems.push({
 		displayText: `Item ${i}`,
 		value: `item-${i}`,

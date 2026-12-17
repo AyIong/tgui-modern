@@ -1,15 +1,12 @@
-import { osOptions } from '@common/constants';
 import { isEnter, KEY } from '@common/keys';
 import { unit } from '@common/ui';
-import {
-	OverlayScrollbarsComponent,
-	type OverlayScrollbarsComponentRef,
-} from 'overlayscrollbars-react';
+import type { OverlayScrollbarsComponentRef } from 'overlayscrollbars-react';
 import { type KeyboardEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { classes } from 'tgui-modern/common/react';
 import { useButton } from 'tgui-modern/hooks/useButton';
 import { useFuzzySearch } from 'tgui-modern/hooks/useFuzzySearch';
 import { Input } from '../../Input';
+import { VirtualList } from '../../VirtualList';
 import {
 	entryClassName,
 	getMaxHeight,
@@ -17,7 +14,6 @@ import {
 	getOptionIndex,
 	getOptionValue,
 	maxItemsDefault,
-	scrollToElement,
 } from '../helpers';
 import type { DropdownMenuEntryProps, DropdownMenuFloatingProps, DropdownMenuProps } from './types';
 
@@ -36,6 +32,7 @@ export function DropdownMenu(props: DropdownMenuProps & DropdownMenuFloatingProp
 
 	const isEmpty = options.length === 0;
 	const displayOptions = query ? results : options;
+	const noOptions = isEmpty || (query && results.length === 0);
 
 	function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
 		if (isEmpty) {
@@ -62,9 +59,6 @@ export function DropdownMenu(props: DropdownMenuProps & DropdownMenuFloatingProp
 
 	// OverlayScrollbars ref, which contains 2 functions. See OS docs
 	const osRef = useRef<OverlayScrollbarsComponentRef>(null);
-	function getViewport(): HTMLElement | null {
-		return osRef.current?.osInstance()?.elements().viewport || null;
-	}
 
 	// Calculate entry height, to use it for maxHeight
 	useLayoutEffect(() => {
@@ -85,14 +79,6 @@ export function DropdownMenu(props: DropdownMenuProps & DropdownMenuFloatingProp
 	useEffect(() => {
 		setHighlightedIndex(query ? 0 : selectedIndex);
 	}, [query, selectedIndex]);
-
-	// Keep highlighted entry in view
-	useEffect(() => {
-		const viewport = getViewport();
-		if (viewport) {
-			scrollToElement(viewport, highlightedIndex);
-		}
-	}, [highlightedIndex]);
 
 	return (
 		<div
@@ -115,35 +101,25 @@ export function DropdownMenu(props: DropdownMenuProps & DropdownMenuFloatingProp
 				</div>
 			)}
 			<div className="dropdown-menu-entries">
-				<OverlayScrollbarsComponent
-					ref={osRef}
-					style={{
-						maxHeight: unit(`${getMaxHeight(maxItems, entryHeight)}px`),
-					}}
-					{...osOptions}
-					events={{
-						initialized: (instance) => {
-							scrollToElement(instance.elements().viewport, highlightedIndex);
-						},
-					}}
+				<VirtualList
+					osRef={osRef}
+					data={noOptions ? undefined : displayOptions}
+					styles={{ maxHeight: unit(`${getMaxHeight(maxItems, entryHeight)}px`) }}
+					scrollToIndex={highlightedIndex}
 				>
-					{isEmpty || (query && results.length === 0) ? (
+					{noOptions ? (
 						<div className={entryClassName}>No options</div>
 					) : (
-						displayOptions.map((option, index) => {
-							const value = getOptionValue(option);
-							return (
-								<DropdownMenuEntry
-									key={value}
-									option={option}
-									selectedValue={selectedValue}
-									highlighted={index === highlightedIndex}
-									onSelected={onSelected}
-								/>
-							);
-						})
+						(option, index) => (
+							<DropdownMenuEntry
+								option={option}
+								selectedValue={selectedValue}
+								highlighted={index === highlightedIndex}
+								onSelected={onSelected}
+							/>
+						)
 					)}
-				</OverlayScrollbarsComponent>
+				</VirtualList>
 			</div>
 		</div>
 	);

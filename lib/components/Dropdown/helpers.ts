@@ -30,19 +30,6 @@ export function getOptionIndex(
 	return options.findIndex((option) => getOptionValue(option) === valueToFind);
 }
 
-// Scroll only the dropdown viewport (not the page) so the entry is centered
-export function scrollToElement(viewport: HTMLElement, entryIndex: number): void {
-	const entry = viewport.querySelectorAll(`.${entryClassName}`)[entryIndex];
-	if (!entry) {
-		return;
-	}
-
-	const viewportRect = viewport.getBoundingClientRect();
-	const entryRect = entry.getBoundingClientRect();
-	const centerOffset = (viewport.clientHeight - entryRect.height) / 2;
-	viewport.scrollTop += entryRect.top - viewportRect.top - centerOffset;
-}
-
 // Get max height, depend on maxItems and entryHeight
 // By default, returns 10 * ~20 (~200px)
 export function getMaxHeight(maxItems: number | undefined, entryHeight: number): number {
