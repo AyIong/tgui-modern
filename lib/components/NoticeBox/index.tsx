@@ -10,20 +10,16 @@ import type { NoticeBoxProps } from './types';
  */
 export function NoticeBox(props: NoticeBoxProps) {
 	const { children, className, color, info, success, warning, danger, ...rest } = props;
+	const noticeColor =
+		(info && 'light-blue') ||
+		(success && 'good') ||
+		(warning && 'average') ||
+		(danger && 'bad') ||
+		color ||
+		'camel';
 
 	return (
-		<Box
-			className={classes(
-				'noticebox',
-				info && 'type-info',
-				success && 'type-success',
-				warning && 'type-warning',
-				danger && 'type-danger',
-				className,
-				colorClassName(color || 'camel'),
-			)}
-			{...rest}
-		>
+		<Box className={classes('noticebox', className, colorClassName(noticeColor))} {...rest}>
 			{children}
 		</Box>
 	);
