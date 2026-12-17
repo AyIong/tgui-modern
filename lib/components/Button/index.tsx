@@ -66,7 +66,7 @@ export function ButtonContainer(props: ButtonBaseProps) {
 		...rest
 	} = props;
 
-	const finalButtonContainer = (
+	let finalButtonContainer = (
 		<div
 			tabIndex={-1}
 			className={classes(
@@ -85,9 +85,11 @@ export function ButtonContainer(props: ButtonBaseProps) {
 	);
 
 	if (tooltip) {
-		<Tooltip content={tooltip} position={tooltipPosition || 'top'}>
-			{finalButtonContainer}
-		</Tooltip>;
+		finalButtonContainer = (
+			<Tooltip content={tooltip} position={tooltipPosition || 'top'}>
+				{finalButtonContainer}
+			</Tooltip>
+		);
 	}
 
 	return finalButtonContainer;
