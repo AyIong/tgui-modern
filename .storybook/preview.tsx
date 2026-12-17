@@ -9,6 +9,8 @@ import '../lib/components/main.scss';
 // Fonts
 import '../styles/fonts/main.scss';
 import '../styles/fonts/fontawesome/FontAwesome.css';
+// Themes
+import '../styles/themes/_all-themes.scss';
 
 import { Controls, Description, Primary, Subtitle } from '@storybook/addon-docs/blocks';
 
