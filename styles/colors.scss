@@ -90,14 +90,14 @@
 	--border-color-dark: oklch(0 0 0 / 0.25);
 
 	// Maybe should be removed
-	--border-primary-saturation: 100;
-	--border-primary-lightness: 75;
-	--border-primary-alpha: 0.75;
-	--border-color-primary: hsl(
-		from var(--color-primary) h var(--border-primary-saturation) var(--border-primary-lightness) /
-			var(--border-primary-alpha)
+	--border-primary-c: 0.15;
+	--border-primary-l: 20;
+	--border-primary-a: 0.75;
+	--border-color-primary: oklch(
+		from var(--primary-color) h var(--border-primary-c) var(--border-primary-l) /
+			var(--border-primary-a)
 	);
-	--border-color-secondary: hsl(from var(--border-color-primary) h s l / 1);
+	--border-color-secondary: oklch(from var(--border-color-primary) l c h / 1);
 
 	/* Shadow */
 	--shadow-color: oklch(0 0 0 / 0.75);
