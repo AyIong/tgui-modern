@@ -41,6 +41,7 @@
 		--input-placeholder-color: var(--disabled-color);
 		--input-border-color: var(--disabled-color);
 		cursor: var(--cursor-disabled);
+		background-color: color-mix(var(--disabled-color), var(--input-background-color) 90%);
 	}
 
 	&.monospace {
