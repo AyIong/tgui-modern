@@ -24,7 +24,7 @@
 
 /* Darken color, to make it more readable if used as a background */
 @function bg($color) {
-	@return oklch(from $color calc(l - var(--adjust-color)) c h);
+	@return light-dark($color, oklch(from $color calc(l - var(--adjust-color)) c h));
 }
 
 /* Lighten color, to make it more readable if used as a text */

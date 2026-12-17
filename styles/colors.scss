@@ -21,8 +21,10 @@
 
 :root {
 	color-scheme: light dark;
+	--layout-image-url: url("@assets/bg-nanotrasen.svg");
+
 	/* Accent colors: Base colors used by default almost everywhere */
-	--primary-color: #{fn.adaptive-color(oklch(0.575 0.12 var(--primary-h, 265)))};
+	--primary-color: oklch(0.575 var(--primary-c, 0.12) var(--primary-h, 265));
 	--secondary-color: oklch(from var(--primary-color) 0.6 0.18 h);
 
 	/* Background colors */

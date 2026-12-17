@@ -1,6 +1,7 @@
 .theme-syndicate:root {
 	// Base
-	--primary-h: 145;
+	--primary-h: 135;
+	--primary-c: 0.09;
 	--background-l: 0.25;
 	--background-c: 0.075;
 	--background-h: 28;
@@ -12,11 +13,8 @@
 	--color-bad: oklch(0.65 0.15 110);
 
 	// Components
+	--layout-image-url: url("~tgui-modern/assets/bg-syndicate.svg");
 	.noticebox.pal-camel {
 		--bg-color: oklch(0.40 0.16 30);
-	}
-
-	.layout-content {
-		background-image: url("~tgui-modern/assets/bg-syndicate.svg");
 	}
 }
