@@ -38,7 +38,7 @@ export function Tab(props: TabProps) {
 				'tab',
 				className,
 				selected && 'selected',
-				disabled && 'disabled',
+				disabled && 'disabled pal-bad',
 				colorClassName(color),
 				computeBoxClassName(rest),
 			])}

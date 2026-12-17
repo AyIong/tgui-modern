@@ -14,7 +14,8 @@
 	}
 
 	&.disabled {
-		opacity: var(--disabled-opacity);
+		opacity: 0.75;
+		color: fn.fg(var(--color-bad));
 	}
 
 	&.selected {
