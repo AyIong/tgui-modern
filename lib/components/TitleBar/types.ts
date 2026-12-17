@@ -1,4 +1,3 @@
-import type { PrimitiveAtom } from 'jotai';
 import type React from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 
@@ -9,7 +8,7 @@ export type TitleBarProps = Partial<{
 	status: number;
 	canClose: boolean;
 	styles: CSSProperties;
-	kitchenSinkAtom: PrimitiveAtom<boolean>;
+	devMode: () => void;
 	onClose: (event) => void;
 	onDragStart: (event: React.MouseEvent<HTMLDivElement>) => void;
 }>;

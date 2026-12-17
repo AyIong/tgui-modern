@@ -1,6 +1,5 @@
 import { UI_DISABLED, UI_INTERACTIVE, UI_UPDATE } from '@common/constants';
 import { toTitleCase } from '@common/string';
-import { type PrimitiveAtom, useSetAtom } from 'jotai';
 import { classes } from 'tgui-modern/common/react';
 import { Button } from '../Button';
 import { Icon } from '../Icon';
@@ -18,19 +17,8 @@ function statusToColor(status: number): string {
 }
 
 export function TitleBar(props: TitleBarProps) {
-	const {
-		children,
-		className,
-		title,
-		status,
-		canClose,
-		styles,
-		kitchenSinkAtom,
-		onDragStart,
-		onClose,
-	} = props;
+	const { children, className, title, status, canClose, styles, onDragStart, onClose } = props;
 
-	const setKitchenSink = useSetAtom(kitchenSinkAtom as PrimitiveAtom<boolean>);
 	const devMode = process.env.NODE_ENV !== 'production';
 	const hasButtons = !!children || devMode;
 	const finalTitle =
@@ -56,7 +44,7 @@ export function TitleBar(props: TitleBarProps) {
 							className="debug-button"
 							color="green"
 							startIcon={{ name: 'bug' }}
-							onClick={() => setKitchenSink?.((prev) => !prev)}
+							onClick={props.devMode}
 						/>
 					)}
 					{children}
