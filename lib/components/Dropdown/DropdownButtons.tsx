@@ -3,11 +3,11 @@ import { DIRECTION, getOptionIndex, getOptionValue } from './helpers';
 import type { DropdownButtonsProps } from './types';
 
 export function DropdownButtons(props: DropdownButtonsProps) {
-	const { disabled, options, selected, onSelected } = props;
+	const { options, selected, onSelected, ...rest } = props;
 
 	/** Select the previous / next option, wrapping around the list */
 	function updateSelected(direction: DIRECTION): void {
-		if (options.length < 1 || disabled) {
+		if (options.length < 1 || rest.disabled) {
 			return;
 		}
 
@@ -28,14 +28,14 @@ export function DropdownButtons(props: DropdownButtonsProps) {
 	return (
 		<>
 			<Button
-				disabled={disabled}
+				{...rest}
 				startIcon="chevron-left"
 				onClick={() => {
 					updateSelected(DIRECTION.Previous);
 				}}
 			/>
 			<Button
-				disabled={disabled}
+				{...rest}
 				startIcon="chevron-right"
 				onClick={() => {
 					updateSelected(DIRECTION.Next);

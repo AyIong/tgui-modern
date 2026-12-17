@@ -40,6 +40,7 @@ export function Dropdown(props: DropdownProps) {
 		options,
 		width,
 		menuWidth,
+		variant,
 		selected,
 		disabled,
 		onClick,
@@ -93,6 +94,8 @@ export function Dropdown(props: DropdownProps) {
 			<ButtonContainer
 				ref={handlerRef}
 				color={color}
+				variant={variant}
+				disabled={disabled}
 				className={classes('dropdown-handler', isOpen && 'dropdown-open', iconOnly && 'icon-only')}
 				{...getReferenceProps(interactions)}
 			>
@@ -126,6 +129,8 @@ export function Dropdown(props: DropdownProps) {
 			)}
 			{buttons && (
 				<DropdownButtons
+					color={color}
+					variant={variant}
 					disabled={disabled}
 					options={options}
 					selected={selected}

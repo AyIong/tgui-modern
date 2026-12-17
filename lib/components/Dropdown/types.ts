@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { CssColors } from 'tgui-modern/common/constants';
+import type { ButtonBaseProps } from '../Button/types';
 import type { IconProps } from '../Icon/types';
 import type { DropdownMenuProps } from './DropdownMenu/types';
 
@@ -16,10 +16,6 @@ type DropdownIconProps =
 export type DropdownProps = Partial<{
 	/** Whether to display previous / next buttons */
 	buttons: boolean;
-	/** Chages component color */
-	color: CssColors;
-	/** Disables the dropdown */
-	disabled: boolean;
 	/** Overwrites selection text with this. Good for objects etc. */
 	displayText: ReactNode;
 	/** Width of the dropdown menu in box units. Default use dropdown width */
@@ -30,7 +26,8 @@ export type DropdownProps = Partial<{
 	onClick: (event) => void;
 }> &
 	DropdownMenuProps &
-	DropdownIconProps;
+	DropdownIconProps &
+	Pick<ButtonBaseProps, 'color' | 'disabled' | 'variant'>;
 
-export type DropdownButtonsProps = Pick<DropdownProps, 'disabled'> &
-	Pick<DropdownMenuProps, 'options' | 'selected' | 'onSelected'>;
+export type DropdownButtonsProps = Pick<DropdownMenuProps, 'options' | 'selected' | 'onSelected'> &
+	Pick<ButtonBaseProps, 'color' | 'disabled' | 'variant'>;
