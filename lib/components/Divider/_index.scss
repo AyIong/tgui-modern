@@ -3,7 +3,7 @@
 	border-top: var(--divider-border);
 
 	&-vertical {
-		height: 100%;
+		height: stretch;
 		margin: 0 var(--space-m);
 		border-top: none;
 		border-left: var(--divider-border);
