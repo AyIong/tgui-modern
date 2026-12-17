@@ -38,10 +38,11 @@
 				transparent 75deg 180deg
 			),
 			repeating-radial-gradient(
-				oklch(0.235 0 0) 0px fn.rem(0.75px),
-				oklch(0.265 0 0) fn.rem(0.75px) fn.rem(1.5px)
+				light-dark(oklch(0.8 0 0), oklch(0.235 0 0)) 0px fn.rem(0.75px),
+				light-dark(oklch(0.83 0 0), oklch(0.265 0 0)) fn.rem(0.75px) fn.rem(1.5px)
 			);
-		border: scale(var(--border-width-1)) solid color-mix(oklch(0.3 0 0), var(--bg-color) 5%);
+		border: scale(var(--border-width-1)) solid
+			color-mix(light-dark(oklch(0.75 0 0), oklch(0.3 0 0)), var(--bg-color) 5%);
 		box-shadow:
 			var(--shadow-medium) var(--shadow-color),
 			inset 0 scale(fn.rem(0.75px)) scale(fn.rem(0.5px)) var(--shadow-color);
