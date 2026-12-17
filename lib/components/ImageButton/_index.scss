@@ -154,6 +154,7 @@
 	--image-transform: var(--asset-transform, none) !important;
 
 	display: flex;
+	width: 100%;
 	border: var(--imagebutton-border);
 
 	.imagebutton-inner {
