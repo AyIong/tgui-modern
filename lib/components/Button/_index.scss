@@ -65,7 +65,7 @@
 // MARK: Variants: Transparent
 .button.transparent {
 	--button-disabled-opacity: 0.75;
-	color: oklch(from var(--fg-color) l 0.025 h / 0.9);
+	color: fn.oklch-from(fg-color, $c: -0.125, $a: 0.9);
 
 	&:hover,
 	&.pal-good {
