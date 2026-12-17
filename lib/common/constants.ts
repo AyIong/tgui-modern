@@ -29,15 +29,6 @@ export const osOptions: OverlayScrollbarsComponentProps = {
 			autoHideSuspend: true,
 			theme: '',
 		},
-		update: {
-			elementEvents: null,
-			debounce: {
-				mutation: [0, 250],
-				resize: null,
-				event: [50, 250],
-				env: [222, 666],
-			},
-		},
 	},
 };
 
