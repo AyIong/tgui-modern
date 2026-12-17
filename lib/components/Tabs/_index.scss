@@ -8,6 +8,7 @@
 	overflow: hidden;
 	position: relative;
 	display: grid;
+	width: stretch;
 	background-color: var(--section-background);
 
 	&-content {
@@ -28,7 +29,7 @@
 	// Interoperability with sections
 	.section & {
 		background-color: transparent;
-		border: none;
+		border: var(--nested-border);
 		border-radius: unset;
 		box-shadow: unset;
 	}
@@ -40,6 +41,7 @@
 	&:not(.vertical) {
 		--flex-direction: row;
 		--tabs-padding: var(--tabs-gap) var(--tabs-gap) 0;
+
 		// Tab
 		--tab-border-radius-tr: var(--border-radius-2);
 		--tab-border-radius-bl: 0;
