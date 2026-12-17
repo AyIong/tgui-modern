@@ -25,6 +25,13 @@ const config: StorybookConfig = {
 		disableTelemetry: true,
 		disableWebpackDefaults: true,
 		disableWhatsNewNotifications: true,
+		builder: {
+			name: 'storybook-builder-rsbuild',
+			options: {
+				lazyCompilation: true,
+				fsCache: true,
+			},
+		},
 	},
 	features: {
 		actions: false,
