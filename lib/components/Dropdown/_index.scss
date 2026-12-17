@@ -11,6 +11,8 @@
 	}
 
 	&-text {
+		margin: 0;
+		padding: 0 var(--button-content-padding);
 		border-right: var(--border-width-2) solid var(--border-color-dark);
 	}
 
