@@ -10,6 +10,7 @@
 
 	cursor: var(--cursor-text);
 	caret-color: var(--secondary-color);
+	box-sizing: border-box;
 	width: var(--base-input-width);
 	height: var(--base-height);
 	padding: 0 var(--space-m);
@@ -47,6 +48,6 @@
 	}
 
 	&.fluid {
-		width: stretch;
+		width: 100%;
 	}
 }
