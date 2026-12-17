@@ -3,7 +3,7 @@
 .button {
 	--bg-color-final: var(--bg-color);
 	--button-fg: #{fn.color-contrast(bg-color-final)};
-	--button-disabled-opacity: 0.5;
+	--button-disabled-opacity: var(--opacity-disabled);
 	--button-border-radius: var(--border-radius-2);
 	--button-content-padding: var(--space-s);
 
