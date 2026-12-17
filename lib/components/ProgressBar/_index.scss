@@ -23,7 +23,6 @@
 		inset: 0 auto 0 0;
 		width: var(--percentage);
 		background-color: var(--bg-color);
-		border-right: var(--border-width-2) solid fn.fg(var(--bg-color));
 		transition: var(--transition-properties) var(--pb-transition-duration) ease-in-out;
 		z-index: 0;
 	}

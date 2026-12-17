@@ -2,7 +2,7 @@
 
 .button {
 	--bg-color-final: var(--bg-color);
-	--button-fg: contrast-color(#{fn.oklch-from(bg-color-final, $l: -0.1)});
+	--button-fg: #{fn.color-contrast(bg-color-final)};
 	--button-disabled-opacity: 0.5;
 	--button-border-radius: var(--border-radius-2);
 	--button-content-padding: var(--space-s);
@@ -65,12 +65,18 @@
 // MARK: Variants: Transparent
 .button.transparent {
 	--button-disabled-opacity: 0.75;
-	color: fn.oklch-from(fg-color, $c: -0.125, $a: 0.9);
+	--background-hover-raw: #{fn.oklch-from(bg-color, $a: 0.33)};
+	--background-hover: light-dark(
+		oklch(from var(--background-hover-raw) calc(l + 0.2) c h),
+		var(--background-hover-raw)
+	);
+	--color-hover: #{fn.oklch-from(fg-color, $l-light: 0.15)};
+	color: fn.oklch-from(fg-color, $l-light: 0.15, $c: -0.125, $a: 0.9);
 
 	&:hover,
 	&.pal-good {
-		background-color: fn.oklch-from(bg-color, $a: 0.33);
-		color: var(--fg-color);
+		background-color: var(--background-hover);
+		color: var(--color-hover);
 		transition-duration: 0s;
 	}
 

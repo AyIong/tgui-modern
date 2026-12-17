@@ -5,14 +5,12 @@
 
 .theme-neutral:root {
 	// Base
-	--color-base: hsl(42, 100%, 30%);
-	--color-primary: hsl(42, 100%, 40%);
-	--color-action: hsl(42, 75%, 60%);
-	--base-gradient-spread: 6;
-
-	// Components
-	--button-color-transparent: var(--color-action);
-	--tooltip-background-lightness: 33;
+	--background-l: 0.425;
+	--background-c: 0.09;
+	--background-h: 80;
+	--surface-l-adjust: 0.075;
+	--primary-h: var(--background-h);
+	--primary-l: 0.66;
 
 	.layout-content {
 		background-image: url("~tgui-modern/assets/bg-neutral.svg");

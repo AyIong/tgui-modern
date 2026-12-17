@@ -8,7 +8,7 @@
 
 ::selection {
 	background-color: var(--secondary-color);
-	color: contrast-color(var(--secondary-color));
+	color: fn.color-contrast(secondary-color);
 }
 
 #react-root {

@@ -140,7 +140,7 @@ function DropdownMenuEntry(props: DropdownMenuEntryProps) {
 				'button',
 				'transparent',
 				'pal-primary',
-				selectedValue === value && 'selected',
+				selectedValue === value && 'selected pal-good',
 				highlighted && 'highlighted',
 			)}
 			{...interactions}

@@ -1,24 +1,19 @@
-/**
- * Copyright (c) 2020 Aleksej Komarov
- * SPDX-License-Identifier: MIT
- */
-
 .theme-abductor:root {
 	// Base
-	--color-base: hsl(227, 29%, 23%);
-	--color-primary: hsl(340, 65%, 45%);
-	--color-secondary: hsl(340, 65%, 37.5%);
-	--border-color-primary: hsla(227.5, 30%, 40%, 0.75);
-	--base-gradient-spread: 6;
+	--background-l: 0.3;
+	--background-c: 0.05;
+	--background-h: 270;
+	--primary-h: 6.95;
+
+	// Semantics
+	--color-good: oklch(0.4875 0.10 270);
+	--color-average: oklch(0.6 0.15 55);
+	--color-bad: oklch(0.65 0.16 112);
 
 	// Components
-	--button-background-selected: hsl(227, 37%, 45%);
-	--button-background-caution: hsl(30, 88%, 39%);
-	--button-background-danger: hsl(62, 100%, 30%);
-	--notice-box-background: hsl(340, 67%, 41%);
-	--notice-box-color: var(--color-text-fixed-white);
-	--progress-bar-background: hsla(0, 0%, 0%, 0.5);
-	--tooltip-background-lightness: 25;
+	.noticebox.pal-camel {
+		--bg-color: oklch(0.5 0.175 7.25);
+	}
 
 	.layout-content {
 		background-image: none;

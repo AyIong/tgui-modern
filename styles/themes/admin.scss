@@ -5,13 +5,14 @@
 
 .theme-admin:root {
 	// Base
-	--color-base: hsl(205, 17%, 20%);
-	--primary-hue: 200;
-	--secondary-saturation: 0;
-	--secondary-lightness-adjustment: 1.75;
-	--base-gradient-spread: 6;
-	--candystripe-odd: hsla(200, 70%, 15%, 0.25);
-	--candystripe-even: hsla(210, 70%, 45%, 0.25);
+	--background-l: 0.29;
+	--background-c: 0.0175;
+	--background-h: 240;
+	--surface-l-adjust: 0.05;
+	--primary-h: 230;
+
+	--candystripe-odd: oklch(0.29 0.05 235 / 25%);
+	--candystripe-even: oklch(0.55 0.145 250 / 25%);
 
 	.layout-content {
 		background-image: url("~tgui-modern/assets/bg-admin.svg");

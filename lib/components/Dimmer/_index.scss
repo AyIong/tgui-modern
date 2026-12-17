@@ -1,7 +1,7 @@
 @use "@styles/functions" as fn;
 
 .dimmer {
-	--dimmer-background: #{fn.oklch-from(background-color, $l: -0.05, $a: 0.75)};
+	--dimmer-background: oklch(from var(--background-color) calc(l - 0.1) c h / 0.75);
 
 	user-select: none;
 	display: flex;

@@ -16,7 +16,10 @@
 	--scrollbar-track: transparent;
 
 	// MARK: Section
-	--section-background: #{fn.oklch-from(background-color, $l: -0.05, $a: 0.5)};
+	--section-background: light-dark(
+		oklch(from var(--background-color) 0.975 0.025 h / 0.5),
+		oklch(from var(--background-color) 0.175 0.01 h / 0.5)
+	);
 	--section-border-color: var(--border-color);
 	--section-shadow-color: var(--shadow-color);
 	--section-border-radius: var(--border-radius-3);

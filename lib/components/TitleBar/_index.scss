@@ -79,6 +79,7 @@
 		&:hover .close-icon {
 			opacity: 1;
 			background-color: var(--color-bad);
+			color: fn.color-contrast(color-bad);
 			transform: scale(1);
 			transition: none;
 		}

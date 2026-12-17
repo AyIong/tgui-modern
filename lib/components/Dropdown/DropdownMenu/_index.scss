@@ -56,20 +56,20 @@
 		padding-inline: var(--space-m);
 
 		&.highlighted {
-			background-color: fn.oklch-from(bg-color, $a: 0.2);
+			background-color: var(--background-hover);
 			transition: none;
 		}
 
 		&.selected {
 			pointer-events: none;
 			opacity: 1;
-			background-color: fn.oklch-from(bg-color, $a: 0.5);
+			background-color: var(--background-hover);
 			transform: none;
 		}
 
 		&.highlighted,
 		&.selected {
-			color: var(--fg-color);
+			color: var(--color-hover);
 		}
 
 		&.placeholder {

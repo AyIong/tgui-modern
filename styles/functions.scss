@@ -12,16 +12,6 @@
 	@return math.div($value, $value * 0 + 1);
 }
 
-/* Darken color, to make it more readable if used as a background */
-@function bg($color) {
-	@return oklch(from $color calc(l - var(--adjust-color)) c h);
-}
-
-/* Lighten color, to make it more readable if used as a text */
-@function fg($color) {
-	@return oklch(from $color calc(l + var(--adjust-color)) c h);
-}
-
 /* Increases perceptual color lightness. */
 @function lighten($color, $amount) {
 	@return color.adjust($color, $lightness: $amount * 1%, $space: hsl);
@@ -30,6 +20,19 @@
 /* Decreases perceptual color lightness. */
 @function darken($color, $amount) {
 	@return color.adjust($color, $lightness: -$amount * 1%, $space: hsl);
+}
+
+/* Darken color, to make it more readable if used as a background */
+@function bg($color) {
+	@return oklch(from $color calc(l - var(--adjust-color)) c h);
+}
+
+/* Lighten color, to make it more readable if used as a text */
+@function fg($color) {
+	@return light-dark(
+		oklch(from $color calc(l - var(--adjust-color)) c h),
+		oklch(from $color calc(l + var(--adjust-color)) c h)
+	);
 }
 
 /* Converts px to em. Relies on the font-size-unit variable. */
@@ -45,13 +48,38 @@
 }
 
 /* Shortcut for relative colors, accept only css variables names */
-@function oklch-from($variable, $l: 0, $c: 0, $h: 0, $a: null) {
-	$l-part: if(sass($l == 0): l; else: calc(l + $l));
+@function oklch-from($variable, $l: 0, $l-light: 0, $c: 0, $h: 0, $a: null) {
+	$l-light-auto: if(sass($l == 0): l; else: calc(l - $l));
+	$l-light-manual: if(sass($l-light == 0): l; else: calc(l - $l-light));
+	$l-dark: if(sass($l == 0): l; else: calc(l + $l));
 	$c-part: if(sass($c == 0): c; else: calc(c + $c));
 	$h-part: if(sass($h == 0): h; else: calc(h + $h));
-	$a-part: if(not sass($a == null): "/ #{$a}");
+	$a-part: if(sass($a != null): "/ #{$a}");
 
-	@return oklch(from var(--#{$variable}) #{$l-part} #{$c-part} #{$h-part} #{$a-part});
+	$base: oklch(from var(--#{$variable}) #{$l-dark} #{$c-part} #{$h-part} #{$a-part});
+
+	@return if(
+		sass($l-light != 0): light-dark(
+			oklch(from var(--#{$variable}) #{$l-light-manual} #{$c-part} #{$h-part} #{$a-part}),
+			#{$base}
+		);
+		sass($l != 0): light-dark(
+			oklch(from var(--#{$variable}) #{$l-light-auto} #{$c-part} #{$h-part} #{$a-part}),
+			#{$base}
+		);
+		else: $base;
+	);
+}
+
+/**
+ * Accepts any color or variable, and automatically tweaks
+ * it for light theme. Supports manual lightness tweak,
+ */
+@function adaptive-color($color, $l: null) {
+	@return light-dark(
+		oklch(from #{$color} calc(l + #{if(sass($l != null): $l; else: 0.1)}) c h),
+		#{$color}
+	);
 }
 
 /**
@@ -61,5 +89,5 @@
  * By default, it uses bg-color, width little shift to darker tone
  */
 @function color-contrast($color: bg-color, $shift: -0.1) {
-	@return contrast-color(#{oklch-from($color, $l: $shift)});
+	@return contrast-color(oklch(from var(--#{$color}) calc(l + $shift) c h));
 }

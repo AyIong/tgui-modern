@@ -43,7 +43,7 @@
 		overflow: hidden;
 		margin: var(--space-xs);
 		margin-top: 0;
-		background-color: color-mix(var(--bg-color), var(--background-color) 85%);
+		background-color: color-mix(var(--bg-color), var(--background-color) 92.5%);
 		border-top: var(--border-width-2) solid oklch(from var(--bg-color) calc(l + 0.1) c h);
 		border-radius: 0 0 var(--content-br) var(--content-br);
 		box-shadow: inset var(--shadow-small) var(--shadow-color);

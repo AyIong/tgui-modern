@@ -20,34 +20,33 @@
 @use "functions" as fn;
 
 :root {
+	color-scheme: light dark;
 	/* Accent colors: Base colors used by default almost everywhere */
-	--primary-l: 0.575;
-	--primary-c: 0.12;
-	--primary-h: 265;
-	--primary-color: oklch(var(--primary-l) var(--primary-c) var(--primary-h));
-
-	--secondary-l: 0.6;
-	--secondary-c: 0.18;
-	--secondary-h: var(--primary-h);
-	--secondary-color: oklch(var(--secondary-l) var(--secondary-c) var(--secondary-h));
+	--primary-color: #{fn.adaptive-color(oklch(0.575 0.12 var(--primary-h, 265)))};
+	--secondary-color: oklch(from var(--primary-color) 0.6 0.18 h);
 
 	/* Background colors */
-	--background-l: 0.233;
-	--background-c: 0.005;
-	--background-h: var(--primary-h);
-	--background-color: oklch(var(--background-l) var(--background-c) var(--background-h));
-
-	--surface-l-adjust: 0.06;
-	--surface-c-adjust: 0.01;
-	--surface-l: calc(var(--background-l) + var(--surface-l-adjust));
-	--surface-c: calc(var(--background-c) + var(--surface-c-adjust));
-	--surface-h: var(--background-h);
-	--surface-color: oklch(var(--surface-l) calc(var(--surface-c) + 0.005) var(--surface-h));
-
-	--subtle-color: oklch(1 0 0 / 0.075);
+	--background-color: light-dark(
+		oklch(from var(--primary-color) 0.875 0.01 var(--background-h, h)),
+		oklch(
+				from var(--primary-color) var(--background-l, 0.233) var(--background-c, 0.005)
+					var(--background-h, h)
+			)
+	);
+	--surface-color: light-dark(
+		oklch(from var(--background-color) 0.95 calc(c + 0.015) h),
+		oklch(
+				from var(--background-color) var(--surface-l, calc(l + 0.06))
+					var(--surface-c, calc(c + 0.015)) h
+			)
+	);
+	--subtle-color: light-dark(oklch(0 0 0 / 0.075), oklch(1 0 0 / 0.075));
 
 	/* Text colors */
-	--text-color: oklch(0.925 0.015 var(--primary-h));
+	--text-color: light-dark(
+		oklch(from var(--primary-color) 0.075 0.015 h),
+		oklch(from var(--primary-color) 0.925 0.015 h)
+	);
 	--text-color-translucent: oklch(from var(--text-color) l c h / 0.5);
 	--text-color-translucent-light: oklch(from var(--text-color) l c h / 0.75);
 
@@ -86,21 +85,23 @@
 	--color-neutral-lighter: oklch(0.666 0 0);
 
 	/* Border */
-	--border-color: var(--surface-color);
+	--border-color: #{fn.oklch-from(background-color, $l: 0.05)};
 	--border-color-dark: oklch(0 0 0 / 0.25);
-
-	// Maybe should be removed
-	--border-primary-c: 0.15;
-	--border-primary-l: 20;
-	--border-primary-a: 0.75;
-	--border-color-primary: oklch(
-		from var(--primary-color) h var(--border-primary-c) var(--border-primary-l) /
-			var(--border-primary-a)
-	);
+	--border-color-primary: oklch(from var(--primary-color) 0.2 0.15 h / 0.75);
 	--border-color-secondary: oklch(from var(--border-color-primary) l c h / 1);
 
 	/* Shadow */
-	--shadow-color: oklch(0 0 0 / 0.75);
+	--shadow-color: light-dark(oklch(0 0 0 / 0.35), oklch(0 0 0 / 0.75));
+}
+
+.pref-day:root {
+	color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+	.pref-auto:root {
+		color-scheme: light;
+	}
 }
 
 // Mappings of color names
