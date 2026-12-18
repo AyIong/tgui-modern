@@ -15,7 +15,7 @@
 	gap: var(--space-ml);
 	padding: 0 var(--space-ml);
 	background-color: var(--titlebar-background);
-	z-index: 101; // More than Dimmer
+	z-index: var(--index-titlebar);
 
 	&.closeable {
 		padding-right: 0;

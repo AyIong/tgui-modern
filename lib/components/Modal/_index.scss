@@ -15,6 +15,12 @@
 	transition-duration: var(--transition-time-medium);
 	transition-property: transform, opacity;
 
+	&-wrapper {
+		position: absolute;
+		inset: 0;
+		z-index: var(--index-modal);
+	}
+
 	&-dimmer {
 		transition: background-color var(--transition-time-medium);
 	}

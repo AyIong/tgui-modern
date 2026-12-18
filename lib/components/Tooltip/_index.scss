@@ -16,6 +16,6 @@
 	backdrop-filter: var(--blur-medium);
 
 	&.floating {
-		z-index: 999999; // I HOPE THAT's ENOUGH!?
+		z-index: var(--index-tooltip);
 	}
 }

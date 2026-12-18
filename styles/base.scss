@@ -114,6 +114,12 @@
 	--cursor-resize-diagonal: nwse-resize;
 	--cursor-resize-diagonal-r: nesw-resize;
 
+	/* Indexes */
+	--index-tooltip: 10000; // Yeah, it must be higher than everything
+	--index-titlebar: 100;
+	--index-layout-search: 95;
+	--index-modal: 90;
+
 	/* Other */
 	--pi: 3.1416;
 }

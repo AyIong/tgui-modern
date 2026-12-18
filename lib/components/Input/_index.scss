@@ -4,7 +4,6 @@
 	--input-background-color: var(--background-color);
 	--input-color: var(--text-color);
 	--input-placeholder-color: #{fn.oklch-from(input-color, $a: 0.33)};
-	--input-border-color: var(--border-color);
 	--input-border-color-focus: var(--primary-color);
 	--input-border-radius: var(--border-radius-2);
 
@@ -16,7 +15,7 @@
 	padding: 0 var(--space-m);
 	background-color: var(--input-background-color);
 	color: var(--input-color);
-	outline: var(--border-width-1) solid #{fn.oklch-from(input-border-color, $l: 0.05)};
+	outline: var(--border-width-1) solid var(--input-border-color);
 	border-radius: var(--input-border-radius);
 	transition-property: color, outline-color;
 	transition-duration: var(--transition-time-fast);

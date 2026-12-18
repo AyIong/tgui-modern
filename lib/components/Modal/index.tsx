@@ -81,7 +81,7 @@ export function ModalHost() {
 	return (
 		<TransitionGroup appear exit duration={200}>
 			{modals.map(({ id, props }, index) => (
-				<CSSTransition key={id} classNames="modal">
+				<CSSTransition key={id} classNames="modal-wrapper modal">
 					<div>
 						<OpenedModal modalId={id} isTop={index === modals.length - 1} {...props} />
 					</div>

@@ -1,0 +1,52 @@
+/** biome-ignore-all lint/complexity/noImportantStyles: <I'm lazy> */
+@use "@styles/functions" as fn;
+
+.layout-search {
+	position: fixed;
+	padding: var(--space-sm);
+	background-color: var(--surface-color);
+	border-radius: 0 0 var(--border-radius-3) 0;
+	box-shadow: var(--shadow-small) var(--shadow-color);
+	transition: transform var(--transition-time-fast) ease-in;
+	z-index: var(--index-layout-search);
+
+	&--count {
+		user-select: none;
+		align-content: center;
+		padding-left: var(--space-m);
+		padding-right: var(--space-sm);
+		background-color: var(--background-color);
+		color: var(--text-color-translucent);
+		outline: var(--border-width-1) solid var(--input-border-color);
+		border-radius: 0 var(--border-radius-2) var(--border-radius-2) 0;
+		z-index: -1;
+	}
+
+	.input.count-visible {
+		border-radius: var(--border-radius-2) 0 0 var(--border-radius-2);
+	}
+
+	.button {
+		outline-color: var(--input-border-color);
+	}
+
+	&-enter,
+	&-exit-active {
+		transform: translateY(-110%) !important;
+	}
+
+	&-exit,
+	&-enter-active {
+		transform: translateY(0%);
+	}
+}
+
+::highlight(search-results) {
+	background-color: var(--color-yellow);
+	color: fn.color-contrast(color-yellow);
+}
+
+::highlight(search-selected) {
+	background-color: var(--color-orange);
+	color: fn.color-contrast(color-orange);
+}
