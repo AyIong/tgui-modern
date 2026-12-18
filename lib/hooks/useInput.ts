@@ -4,11 +4,11 @@ import {
 	type KeyboardEvent,
 	type RefObject,
 	useEffect,
-	useId,
+	useMemo,
 	useState,
 } from 'react';
 import { isEscape, KEY } from 'tgui-modern/common/keys';
-import { inputDebounce } from 'tgui-modern/common/timer';
+import { debounce } from 'tgui-modern/common/timer';
 import type { BaseInputProps } from 'tgui-modern/components/Input/types';
 import type { BaseTextAreaProps } from 'tgui-modern/components/TextArea/types';
 
@@ -59,7 +59,6 @@ export function useInput<TElement extends WritableElement, TInput extends string
 
 	const emptyValue = (isNumeric ? 0 : '') as TInput;
 	const [innerValue, setInnerValue] = useState<TInput>(value || emptyValue);
-	const id = useId();
 
 	/** Updates the initial value on props change */
 	useEffect(() => {
@@ -75,16 +74,27 @@ export function useInput<TElement extends WritableElement, TInput extends string
 		}
 	}, [value, alwaysUpdate]);
 
+	const debounceTime = expensive ? (typeof expensive === 'number' ? expensive : 250) : 0;
+	const debouncedChange = useMemo(() => {
+		if (!debounceTime) {
+			return;
+		}
+
+		return debounce(
+			(value: TInput, event?: ChangeEvent<TElement>) => onChange?.(value, event),
+			debounceTime,
+		);
+	}, [debounceTime, onChange]);
+
 	function tryOnChange(value: TInput, event?: ChangeEvent<TElement>) {
 		if (!onChange || disabled) {
 			return;
 		}
 
-		if (expensive) {
-			const debounceTime = typeof expensive === 'number' ? expensive : 250;
-			inputDebounce(id, debounceTime)(() => onChange?.(value, event));
+		if (debouncedChange) {
+			debouncedChange(value, event);
 		} else {
-			onChange?.(value, event);
+			onChange(value, event);
 		}
 	}
 
