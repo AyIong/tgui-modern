@@ -1,4 +1,4 @@
-import { debounce as esDebounce } from 'es-toolkit';
+import { debounce as esDebounce, throttle as esThrottle } from 'es-toolkit';
 
 /**
  * Returns a function, that, as long as it continues to be invoked, will
@@ -18,24 +18,11 @@ export function debounce<F extends (...args: any[]) => void>(
  * Returns a function, that, when invoked, will only be triggered at most once
  * during a given window of time.
  */
-export function throttle<F extends (...args: any[]) => any>(
+export function throttle<F extends (...args: any[]) => void>(
 	fn: F,
 	time: number,
 ): (...args: Parameters<F>) => void {
-	let previouslyRun: number | null;
-	let queuedToRun: ReturnType<typeof setTimeout> | null;
-	return function invokeFn(...args: Parameters<F>) {
-		const now = Date.now();
-		if (queuedToRun) {
-			clearTimeout(queuedToRun);
-		}
-		if (!previouslyRun || now - previouslyRun >= time) {
-			fn(...args);
-			previouslyRun = now;
-		} else {
-			queuedToRun = setTimeout(() => invokeFn(...args), time - (now - (previouslyRun ?? 0)));
-		}
-	};
+	return esThrottle(fn, time);
 }
 
 /**
