@@ -24,7 +24,6 @@ const COMPONENT_RENAMES = {
 
 /** Components that have no automatic replacement. */
 const REMOVED_COMPONENTS = {
-	StyleableSection: 'StyleableSection was removed. Use <Section styleable className="...">.',
 	DraggableControl:
 		'DraggableControl moved to hooks (tgui-modern/hooks) and its API changed (controlled `editing`/`setEditing`, no `format`/`unit`/`animated`); migrate by hand.',
 };

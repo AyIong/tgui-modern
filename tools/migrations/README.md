@@ -60,7 +60,7 @@ not format its output) and `tsc`. Running the command twice is safe.
 ### What is left as `TODO(tgui-modern)`
 
 Removed props without replacement (`Dropdown` `styledInput`/`searchInput`/…, `Section` `flexGrow`, `Knob` `unclamped`, …), changed APIs (`InfinitePlane`, `Chart.Line`,
-`DraggableControl`), `StyleableSection` and non-inline `onChange` handlers. See `from-tgui-core/rules.cjs` for the full list; the rules are plain
+`DraggableControl`), non-inline `onChange` handlers. See `from-tgui-core/rules.cjs` for the full list; the rules are plain
 data.
 
 ### Not covered
@@ -71,7 +71,7 @@ data.
 
 ```sh
 bun install
-bun run test:migrations      
+bun run test:migrations
 ```
 
 Fixtures are `*.input.*` → `*.output.*` pairs; a fixture without an output must be left untouched

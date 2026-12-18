@@ -1,3 +1,4 @@
+export { StyleableSection } from './@deprecated/StyleableSection';
 export { AnimatedNumber } from './AnimatedNumber';
 export { Autofocus } from './Autofocus';
 export { Blink } from './Blink';
