@@ -621,17 +621,6 @@ function mapStylePath(rest) {
 	return `/styles/${sub}${ext}`;
 }
 
-// ---------------------------------------------------------------------------
-// TODO comments
-// ---------------------------------------------------------------------------
-
-function addTodo(state, messages, message) {
-	if (!messages.includes(message)) {
-		messages.push(message);
-		state.todos.push(message);
-	}
-}
-
 /**
  * Records something that could not be migrated. Nothing is written next to the
  * code: one summary TODO goes to the top of the file (see addTopTodo).

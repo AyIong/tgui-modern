@@ -829,7 +829,7 @@ module.exports = function transformer(file, api, options) {
 	/** ImageButton: dm* props, asset/assetSize and title/children. */
 	function migrateImageButton(path, el, opening) {
 		migrateImageButtonDm(path, opening);
-		migrateImageButtonAsset(path, opening);
+		migrateImageButtonAsset(opening);
 		migrateImageButtonTitle(path, el, opening);
 	}
 
@@ -876,7 +876,7 @@ module.exports = function transformer(file, api, options) {
 	}
 
 	/** asset + assetSize -> asset  */
-	function migrateImageButtonAsset(path, opening) {
+	function migrateImageButtonAsset(opening) {
 		const sizeAttr = getAttr(opening, 'assetSize');
 		if (!sizeAttr) return;
 
