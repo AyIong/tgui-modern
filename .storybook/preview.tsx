@@ -1,6 +1,5 @@
 import type { Preview } from '@storybook/react';
 import { themes } from '../stories/themes';
-import previewTheme from './previewTheme.ts';
 
 // Main styles
 import '../styles/main.scss';
@@ -13,6 +12,7 @@ import '../styles/fonts/fontawesome/FontAwesome.css';
 import '../styles/themes/_all-themes.scss';
 
 import { Controls, Description, Primary, Subtitle } from '@storybook/addon-docs/blocks';
+import previewTheme from './previewTheme.ts';
 
 const preview: Preview = {
 	decorators: [

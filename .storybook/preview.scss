@@ -1,5 +1,6 @@
 html,
 body {
+	overflow: auto;
 	scrollbar-color: var(--surface-color) transparent;
 	background-color: hsl(0, 0, 7.5%);
 	color: var(--text-color);

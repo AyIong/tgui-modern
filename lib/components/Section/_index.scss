@@ -14,11 +14,30 @@
 	background-color: var(--section-background);
 
 	&-border {
-		border: var(--border-width-1) solid var(--section-border-color);
+		--section-border-width: var(--border-width-1);
+
+		border: var(--section-border-width) solid var(--section-border-color);
 		border-top-color: fn.oklch-from(section-border-color, $l: 0.05);
 		border-bottom-color: fn.oklch-from(section-border-color, $l: -0.025);
-		border-radius: var(--section-border-radius);
+		border-top-width: 0px;
+		border-bottom-width: 0px;
 		box-shadow: var(--shadow-small) var(--section-shadow-color);
+
+		.stack > &,
+		&:only-of-type,
+		&:first-of-type {
+			border-top-width: var(--section-border-width);
+			border-top-left-radius: var(--section-border-radius);
+			border-top-right-radius: var(--section-border-radius);
+		}
+
+		.stack > &,
+		&:only-of-type,
+		&:last-of-type {
+			border-bottom-width: var(--section-border-width);
+			border-bottom-left-radius: var(--section-border-radius);
+			border-bottom-right-radius: var(--section-border-radius);
+		}
 	}
 
 	&.fill {
