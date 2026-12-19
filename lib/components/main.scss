@@ -1,6 +1,9 @@
 @use "./BlockQuote";
 @use "./Stack";
 @use "./Button";
+@use "./Button/Toggle";
+@use "./Button/Confirm";
+@use "./Button/Input" as ButtonInput;
 @use "./Icon";
 @use "./Tooltip";
 @use "./Floating";
@@ -30,10 +33,8 @@
 @use "./RoundGauge";
 @use "./LabeledControls";
 @use "./ProgressBar";
-@use "./Button/Confirm";
 @use "./Toast";
 @use "./MenuBar";
-@use "./Button/Input" as ButtonInput;
 @use "./Tabs";
 @use "./Tabs/Tab";
 @use "./Tabs/Category";

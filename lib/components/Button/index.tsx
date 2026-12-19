@@ -10,6 +10,7 @@ import { Checkbox } from './Checkbox';
 import { Confirm } from './Confirm';
 import { ButtonFile } from './File';
 import { ButtonInput } from './Input';
+import { Toggle } from './Toggle';
 import type { ButtonBaseProps, ButtonContentProps, ButtonIconProps, ButtonProps } from './types';
 
 /**
@@ -118,6 +119,7 @@ export function ButtonContent(props: ButtonContentProps) {
 }
 
 Button.Checkbox = Checkbox;
+Button.Toggle = Toggle;
 Button.Confirm = Confirm;
 Button.Input = ButtonInput;
 Button.File = ButtonFile;

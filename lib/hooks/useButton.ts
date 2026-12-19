@@ -1,15 +1,11 @@
 import { KEY } from 'tgui-modern/common/keys';
-import type { ButtonInteractionProps } from 'tgui-modern/components/Button/types';
+import type { ButtonBaseProps, ButtonInteractionProps } from 'tgui-modern/components/Button/types';
 
 /**
  * Returns input handlers for
  * clickable elements, such as buttons.
  */
-type useButtonProps = Partial<{
-	/** Prevents events */
-	disabled: boolean;
-}> &
-	ButtonInteractionProps;
+type useButtonProps = ButtonInteractionProps & Pick<ButtonBaseProps, 'disabled'>;
 
 export function useButton(props: useButtonProps) {
 	const { disabled, captureKeys, onClick, onRightClick } = props;

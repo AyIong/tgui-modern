@@ -1,0 +1,82 @@
+@use "@styles/functions" as fn;
+
+.toggle {
+	user-select: none;
+	cursor: var(--cursor-pointer);
+	display: flex;
+	width: stretch;
+	gap: var(--space-l);
+	padding: var(--space-m);
+	background-color: fn.oklch-from(surface-color, $a: 0.33);
+	border: var(--border-width-1) solid var(--border-color);
+	border-radius: var(--border-radius-2);
+
+	&.transparent {
+		background-color: transparent;
+		border-color: transparent;
+	}
+
+	&.toggled {
+		--toggler-opacity: 1;
+		--toggler-translate: 170%;
+		--toggler-bg: color-mix(var(--bg-color), var(--background-color) 75%);
+	}
+
+	&:hover {
+		--toggler-opacity: 0.75;
+	}
+
+	&-content {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: var(--space-s);
+
+		&--title {
+			font-weight: bold;
+		}
+
+		&--description {
+			line-height: 1.1em;
+			font-size: fn.em(10px);
+			color: var(--text-color-translucent);
+		}
+	}
+
+	&-toggler {
+		aspect-ratio: 2;
+		position: relative;
+		height: 1.25lh;
+		padding: var(--space-s);
+		background-color: var(--section-background);
+		border: var(--border-width-1) solid var(--border-color);
+		border-radius: var(--border-radius-2);
+		transition: border-color var(--transition-time-fast);
+
+		&.toggled {
+			border-color: color-mix(var(--bg-color), var(--border-color));
+		}
+
+		&:before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background-color: var(--toggler-bg, var(--background-color));
+			z-index: -1;
+		}
+
+		&:after {
+			content: "";
+			aspect-ratio: 1;
+			opacity: var(--toggler-opacity, 0.33);
+			display: block;
+			height: stretch;
+			background-color: var(--bg-color);
+			border-radius: var(--border-radius-1);
+			transform: translateX(var(--toggler-translate, 0%));
+			transition-property: opacity, transform;
+			transition-duration: var(--transition-time-medium);
+		}
+	}
+}

@@ -149,7 +149,24 @@ function Content() {
 						</Chart>
 					</Stack.Item>
 				</Stack>
-				<Section title="Second section">See? No additional padding</Section>
+				<Section title="Second section">
+					<div>See? No additional padding</div>
+					<Button.Toggle
+						title="Button Toggle"
+						toggled={isScrollable}
+						onClick={() => setScrollable(!isScrollable)}
+					>
+						That button perfectly fits for preferences etc.
+					</Button.Toggle>
+					<Button.Toggle
+						transparent
+						title="Button Toggle"
+						toggled={isScrollable}
+						onClick={() => setScrollable(!isScrollable)}
+					>
+						That button perfectly fits for preferences etc.
+					</Button.Toggle>
+				</Section>
 			</Section>
 			<Section
 				scrollable={isScrollable}
