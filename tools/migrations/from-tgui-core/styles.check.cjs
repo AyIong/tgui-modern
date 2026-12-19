@@ -31,7 +31,7 @@ test('variables', () => {
 	);
 	assert.equal(
 		code,
-		'a { color: var(--text-color); b: var(--border-color); c: var(--scrollbar-thumb); d: var(--scrollbar-track); e: var(--font-size); f: white; }\n',
+		'a { color: var(--text-color); b: var(--border-color-primary); c: var(--scrollbar-thumb); d: var(--scrollbar-track); e: var(--font-size); f: white; }\n',
 	);
 });
 
@@ -67,7 +67,7 @@ test('@use paths', () => {
 			"@use 'tgui-core/styles/all-atomic';",
 			"@use 'tgui-core/styles/all-themes.scss';",
 			"@use '../base.scss';",
-			"@use '../colors' as c;",
+			"@use 'tgui-core/styles/colors' as c;",
 			"@use '../reset';",
 			'.a { p: base.rem(2px) c.fg(red) c.$x; }',
 			'',
@@ -80,12 +80,19 @@ test('@use paths', () => {
 			"@use '~tgui-modern/styles/components';",
 			"@use 'tgui-modern/styles/functions' as fn;",
 			"@use 'tgui-modern/styles/themes/_all-themes.scss';",
-			"@use '~tgui-modern/styles/colors' as c;",
+			"@use 'tgui-modern/styles/colors' as c;",
 			'.a { p: fn.rem(2px) fn.fg(red) c.$x; }',
 			'',
 		].join('\n'),
 	);
 	assert.equal(run(code).code, code);
+});
+
+test('local colors import is not touched', () => {
+	const source = "@use './colors';\n@use '../colors' as c;\n.a { color: c.$x; }\n";
+	const { code, changed } = run(source);
+	assert.equal(code, source);
+	assert.equal(changed, false);
 });
 
 test('all-atomic imports are removed in every form', () => {

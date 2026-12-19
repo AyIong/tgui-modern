@@ -87,9 +87,10 @@ const LOCAL_MODULE = /^(?:(?:\.{1,2}\/)+|[\w.-]+\/)*_?(base|colors|reset)(?:\.s?
 
 /**
  * - `@use "~tgui-core/styles"` (or `.../main`) -> `@use "~tgui-modern/styles"` + `.../styles/components` below
- * - base / reset / colors (tgui-core or the local copies `../base.scss`, `../colors`):
+ * - base / reset / colors of tgui-core (and the local copies `../base.scss`, `../reset`):
  *   reset is part of tgui-modern/styles and removed, base becomes `functions as fn`
- *   (`base.rem(...)` -> `fn.rem(...)`), colors point to tgui-modern/styles/colors.
+ *   (`base.rem(...)` -> `fn.rem(...)`), tgui-core colors point to tgui-modern/styles/colors.
+ *   A local `./colors` is not touched.
  */
 function rewriteUseStatements(source, state) {
 	const lines = source
@@ -114,7 +115,8 @@ function rewriteUseStatements(source, state) {
 		const rest = target.replace(/^tgui-core\/styles\/?/, '');
 		const isCore = target.startsWith('tgui-core/styles');
 		const localMatch = isCore || target.startsWith('tgui-') ? null : target.match(LOCAL_MODULE);
-		if (!isCore && !localMatch) {
+		// A local `./colors` is the project's own file: only tgui-core colors are replaced
+		if ((!isCore && !localMatch) || localMatch?.[1] === 'colors') {
 			out.push(line);
 			continue;
 		}
