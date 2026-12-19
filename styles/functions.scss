@@ -30,7 +30,7 @@
 /* Lighten color, to make it more readable if used as a text */
 @function fg($color) {
 	@return light-dark(
-		oklch(from $color calc(l - var(--adjust-color)) c h),
+		oklch(from $color calc(l - calc(var(--adjust-color) * 1.5)) c h),
 		oklch(from $color calc(l + var(--adjust-color)) c h)
 	);
 }
