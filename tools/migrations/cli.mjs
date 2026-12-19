@@ -284,10 +284,17 @@ function runViaNpx(args) {
 	);
 	const isWindows = process.platform === 'win32';
 	const npxArgs = ['--yes', `jscodeshift@${JSCODESHIFT_VERSION}`, ...args];
-	// .cmd shims need a shell on Windows; quote everything for cmd.exe there.
-	return spawnSync(isWindows ? 'npx.cmd' : 'npx', isWindows ? npxArgs.map(quoteForCmd) : npxArgs, {
+
+	if (isWindows) {
+		const command = ['npx.cmd', ...npxArgs.map(quoteForCmd)].join(' ');
+		return spawnSync(command, {
+			stdio: 'inherit',
+			shell: true,
+		});
+	}
+
+	return spawnSync('npx', npxArgs, {
 		stdio: 'inherit',
-		shell: isWindows,
 	});
 }
 
@@ -308,9 +315,9 @@ function printNextSteps(options) {
 	}
 	console.log(`
 Next steps:
-  1. Replace "tgui-core" with "tgui-modern" in package.json and remove tgui-core.
-  2. Find what needs manual work:   grep -rn "TODO(tgui-modern)" ${options.paths.join(' ')}
-  3. Run your formatter and "tsc" (the codemod does not format its output).
+  1. Remove "tgui-core" in package.json.
+  2. Find what needs manual changes searching "TODO(tgui-modern)".
+	3. Run "bun run biome check --write --unsafe .".
   4. Stylesheets: classes, CSS variables and "@use" paths were migrated${options.styles ? '' : ' (skipped: --no-styles)'}.
      tgui-modern uses OKLCH colors and different component markup, so check the result visually.
 `);

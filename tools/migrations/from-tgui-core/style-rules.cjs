@@ -538,7 +538,6 @@ const KEPT_COMPONENT_VARS = new Set([
 
 /** `tgui-core/styles/<path>` -> `tgui-modern/styles/<path>` (null = no equivalent). */
 const STYLE_PATH_MAP = {
-	colors: 'colors',
 	functions: 'functions',
 	'vars-components': 'components',
 	'all-themes': 'themes/_all-themes.scss',

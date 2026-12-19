@@ -76,9 +76,6 @@ const PROP_TODOS = {
 		unclamped: 'Knob `unclamped` was removed.',
 		popupPosition: 'Knob `popupPosition` was removed.',
 	},
-	NumberInput: {
-		fluid: 'NumberInput `fluid` was removed (use width).',
-	},
 	Chart: {
 		strokeColor:
 			'Chart `strokeColor` -> `color` on <Chart.Line> (CssColors, not an arbitrary string).',
