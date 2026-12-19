@@ -22,6 +22,7 @@ export function NumberInput(props: NumberInputProps) {
 		className,
 		color,
 		unit,
+		fluid,
 		width,
 		format,
 		style,
@@ -53,7 +54,13 @@ export function NumberInput(props: NumberInputProps) {
 		>
 			<div
 				ref={draggableRef}
-				className={classes('numberinput', disabled && 'disabled', className, colorClassName(color))}
+				className={classes(
+					'numberinput',
+					fluid && 'fluid',
+					disabled && 'disabled',
+					className,
+					colorClassName(color),
+				)}
 				{...computeBoxProps({
 					style: {
 						'--width': `${width}ch`,

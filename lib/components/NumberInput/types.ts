@@ -7,10 +7,9 @@ export type NumberInputProps = Partial<{
 	color: CssColors;
 	/** Unit to display to the right of value. */
 	unit: string;
-	/**
-	 * Unlike other components, width uses character unit (ch) instead rem, em or px
-	 * And regulates min-width instead fixed width property.
-	 */
+	/** Stretches the component to the full available width. Doesn't work with width. */
+	fluid: boolean;
+	/** Unlike other components, width uses character unit (ch) instead rem, em or px. */
 	width: number;
 	/** Format value using this function before displaying it. */
 	format: (value: number) => string;
