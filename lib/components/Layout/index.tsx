@@ -9,13 +9,21 @@ import { useEffect, useState } from 'react';
 import { osOptions, uiRootId } from 'tgui-modern/common/constants';
 import { isEscape } from 'tgui-modern/common/keys';
 import { classes } from 'tgui-modern/common/react';
+import { computeBoxClassName, computeBoxProps } from 'tgui-modern/common/ui';
 import { ModalHost } from '../Modal';
 import { Toaster } from '../Toast';
 import { LayoutSearch } from './Search';
 import type { LayoutContentProps, LayoutProps } from './types';
 
 export function Layout(props: LayoutProps) {
-	const { children, className, theme = 'nanotrasen', colorScheme = 'night' } = props;
+	const {
+		children,
+		className,
+		borderless,
+		theme = 'nanotrasen',
+		colorScheme = 'night',
+		...rest
+	} = props;
 
 	const themeClass = `theme-${theme} pref-${colorScheme}`;
 	useEffect(() => {
@@ -23,7 +31,16 @@ export function Layout(props: LayoutProps) {
 	}, [themeClass]);
 
 	return (
-		<div id="tgui-layout" className={classes('layout', className)}>
+		<div
+			id="tgui-layout"
+			className={classes(
+				'layout',
+				borderless && 'borderless',
+				className,
+				computeBoxClassName(rest),
+			)}
+			{...computeBoxProps(rest)}
+		>
 			{children}
 		</div>
 	);

@@ -11,6 +11,7 @@ type Props = Partial<{
 	width: number;
 	showDimmer: boolean;
 	buttons: ReactNode;
+	borderless: boolean;
 }>;
 
 export function Window(props: Props) {
@@ -21,12 +22,13 @@ export function Window(props: Props) {
 		children,
 		buttons,
 		showDimmer,
+		borderless,
 		title = 'Mock Window',
 	} = props;
 
 	const ref = useRef<HTMLDivElement | null>(null);
 	return (
-		<Layout ref={ref} style={{ width, height }}>
+		<Layout ref={ref} borderless={borderless} style={{ width, height }}>
 			<TitleBar title={title} canClose={canClose}>
 				{buttons}
 			</TitleBar>

@@ -1,7 +1,7 @@
 .floating {
 	--floating-indentation: var(--space-m);
 
-	z-index: 5;
+	z-index: var(--index-floating);
 
 	&.animated {
 		&[data-transition="open"] {

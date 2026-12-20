@@ -15,7 +15,7 @@ import { toast } from 'tgui-modern/components/Toast/index';
 
 export function Preview() {
 	return (
-		<Window>
+		<Window borderless>
 			<NoticeBox info>Some things can be done, if you do them</NoticeBox>
 			<Window.Content>
 				<Content />

@@ -39,6 +39,15 @@
 			background-color: var(--background-color);
 			border-radius: var(--layout-border-radius) var(--layout-border-radius) 0 0;
 
+			.borderless & {
+				margin: 0;
+				border-radius: 0;
+
+				&:after {
+					border-radius: 0;
+				}
+			}
+
 			&:after {
 				content: "";
 				pointer-events: none;
