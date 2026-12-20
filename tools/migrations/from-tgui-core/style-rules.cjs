@@ -541,6 +541,8 @@ const STYLE_PATH_MAP = {
 	functions: 'functions',
 	'vars-components': 'components',
 	'all-themes': 'themes/_all-themes.scss',
+	'all-atomic': 'atomic/_all-atomic.scss',
+	'atomic/all-atomic': 'atomic/_all-atomic.scss',
 };
 
 module.exports = {

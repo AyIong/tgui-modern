@@ -93,12 +93,7 @@ const LOCAL_MODULE = /^(?:(?:\.{1,2}\/)+|[\w.-]+\/)*_?(base|colors|reset)(?:\.s?
  *   A local `./colors` is not touched.
  */
 function rewriteUseStatements(source, state) {
-	const lines = source
-		.replace(
-			/^[ \t]*@(?:use|forward|import)\s+['"]~?tgui-core\/styles\/(?:atomic\/)?all-atomic(?:\.s?css)?['"][^;\n]*;?[ \t]*\n/gm,
-			'',
-		)
-		.split('\n');
+	const lines = source.split('\n');
 	const out = [];
 	const aliasToFn = new Set(); // namespaces whose function calls become fn.x()
 	let fnInserted = false;
@@ -131,10 +126,6 @@ function rewriteUseStatements(source, state) {
 			state.stats.paths++;
 			out.push(line1('tgui-modern/styles'), line1('tgui-modern/styles/components'));
 			continue;
-		}
-		if (isCore && /^(?:atomic\/)?all-atomic$/.test(name)) {
-			state.stats.paths++;
-			continue; // imported by tgui-modern/styles by default
 		}
 		if (name === 'reset') {
 			state.stats.paths++;

@@ -36,6 +36,7 @@
 
 			&:hover {
 				background-color: fn.oklch-from(background, $a: 0.3);
+				transition-duration: 0s;
 
 				.actioncart-content {
 					transform: translateX(var(--space-s));

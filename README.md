@@ -83,6 +83,85 @@ The library includes a special migration script.
 
 Some necessary changes are not flagged by the script, the best way to handle them is described below.
 
+#### FontAwesome
+
+You need to make some changes into DM code, otherwise, new FontAwesome won't work.
+Don't forget to import fontawesome in your main styles file.
+
+1. Remove `html/font-awesome` folder.
+2. Replace asset `fontawesome.dm` code with:
+```dm
+/datum/asset/simple/namespaced/fontawesome
+	assets = list("FontAwesome.woff2" = 'tgui/public/FontAwesome.woff2')
+	parents = list("FontAwesome.css" = 'tgui/public/FontAwesome.css')
+```
+
+3. Replace `'html/font-awesome/css/all.min.css'` to `'tgui/public/FontAwesome.css'` everywhere.
+4. Replace `"font-awesome"` to `"FontAwesome"` everywhere.
+   Your build may contain other instances where FontAwesome is used\
+   unfortunately, you will have to look into those yourself.
+
+#### Layout
+
+<details><summary>Window</summary>
+
+```tsx
+const setKitchenSink = useSetAtom(kitchenSinkAtom);
+<Layout className="window" theme={theme}>
+	<TitleBar
+		title={title || decodeHtmlEntities(config.title)}
+		status={config.status}
+		devMode={() => setKitchenSink((prev) => !prev)}
+		canClose={!!canClose}
+		onClose={suspendStart}
+		onDragStart={dragStartHandler}
+	>
+		{buttons}
+	</TitleBar>
+	<Layout.Content className={classes(showDimmer && 'dimmed', debug.debugLayout && 'debug-layout')}>
+		{!suspended && children}
+	</Layout.Content>
+	<div className="resize-handler x" onMouseDown={resizeStartHandler(1, 0) as any} />
+	<div className="resize-handler y" onMouseDown={resizeStartHandler(0, 1) as any} />
+	<div className="resize-handler both" onMouseDown={resizeStartHandler(1, 1) as any} />
+</Layout>;
+```
+
+</details>
+<details><summary>Window.Content</summary>
+
+```tsx
+type ContentProps = Partial<{
+	className: string;
+	fitted: boolean;
+	vertical: boolean;
+}> &
+	ComponentProps<typeof Box> &
+	PropsWithChildren;
+
+function WindowContent(props: ContentProps) {
+	const { className, children, fitted, ...rest } = props;
+
+	function dragStartIfAltHeld(event: React.MouseEvent<HTMLDivElement>): void {
+		if (event.altKey && !mouseButtonToByond(event.button)) {
+			dragStartHandler(event);
+		}
+	}
+
+	return (
+		<div
+			className={classes('window-content', className)}
+			onMouseDown={dragStartIfAltHeld}
+			{...computeBoxProps(rest)}
+		>
+			{fitted ? children : <div className="window-padding">{children}</div>}
+		</div>
+	);
+}
+```
+
+</details>
+
 ## Development
 
 > [!IMPORTANT]

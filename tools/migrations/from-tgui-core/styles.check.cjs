@@ -64,7 +64,7 @@ test('@use paths', () => {
 			"@use '~tgui-core/styles';",
 			"@use 'tgui-core/styles/functions' as fn;",
 			"@use 'tgui-core/styles/vars-components';",
-			"@use 'tgui-core/styles/all-atomic';",
+			"@use '~tgui-core/styles/all-atomic.scss';",
 			"@use 'tgui-core/styles/all-themes.scss';",
 			"@use '../base.scss';",
 			"@use 'tgui-core/styles/colors' as c;",
@@ -79,6 +79,7 @@ test('@use paths', () => {
 			"@use '~tgui-modern/styles';",
 			"@use '~tgui-modern/styles/components';",
 			"@use 'tgui-modern/styles/functions' as fn;",
+			"@use '~tgui-modern/styles/atomic/_all-atomic.scss';",
 			"@use 'tgui-modern/styles/themes/_all-themes.scss';",
 			"@use 'tgui-modern/styles/colors' as c;",
 			'.a { p: fn.rem(2px) fn.fg(red) c.$x; }',
@@ -95,21 +96,17 @@ test('local colors import is not touched', () => {
 	assert.equal(changed, false);
 });
 
-test('all-atomic imports are removed in every form', () => {
-	for (const line of [
-		"@use '~tgui-core/styles/all-atomic';",
-		'@use "tgui-core/styles/all-atomic.scss";',
-		"@import 'tgui-core/styles/all-atomic';",
-		"@use 'tgui-core/styles/atomic/all-atomic';",
-		"@use 'tgui-core/styles/all-atomic' as *;",
-		"@use 'tgui-core/styles/all-atomic' with ($a: 1);",
+test('all-atomic imports point to tgui-modern', () => {
+	const target = 'tgui-modern/styles/atomic/_all-atomic.scss';
+	for (const [line, expected] of [
+		["@use '~tgui-core/styles/all-atomic';", `@use '~${target}';`],
+		['@use "tgui-core/styles/all-atomic.scss";', `@use "${target}";`],
+		["@import 'tgui-core/styles/all-atomic';", `@import '${target}';`],
+		["@use 'tgui-core/styles/atomic/all-atomic';", `@use '${target}';`],
+		["@use 'tgui-core/styles/all-atomic' as *;", `@use '${target}' as *;`],
 	]) {
-		assert.equal(run(`${line}\n.a { b: c; }\n`).code, '.a { b: c; }\n', line);
+		assert.equal(run(`${line}\n.a { b: c; }\n`).code, `${expected}\n.a { b: c; }\n`, line);
 	}
-	assert.match(
-		run("@use 'tgui-core/styles/atomic/color';\n").code,
-		/tgui-modern\/styles\/atomic\/color/,
-	);
 });
 
 test('strings and comments are not treated as selectors', () => {
