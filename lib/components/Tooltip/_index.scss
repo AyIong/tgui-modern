@@ -1,6 +1,6 @@
 @use "@styles/functions" as fn;
 
-.tooltip {
+.tgui-tooltip {
 	--tooltip-background-color: #{fn.oklch-from(background-color, $a: 0.85)};
 
 	pointer-events: none;

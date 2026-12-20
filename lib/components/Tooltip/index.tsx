@@ -21,7 +21,7 @@ export function Tooltip(props: TooltipProps) {
 		<Floating
 			hoverOpen={!isOpen}
 			handleOpen={isOpen}
-			contentClasses="tooltip"
+			contentClasses="tgui-tooltip"
 			content={content}
 			placement={position}
 		>

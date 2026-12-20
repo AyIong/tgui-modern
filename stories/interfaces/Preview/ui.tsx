@@ -42,7 +42,6 @@ function Content() {
 		: 'Dropdown';
 
 	const sectionRef = useRef(null);
-
 	useEffect(() => {
 		console.log(sectionRef.current);
 	}, []);
