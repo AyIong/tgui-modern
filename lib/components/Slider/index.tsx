@@ -28,6 +28,8 @@ export function Slider(props: SliderProps) {
 		format,
 		fillValue,
 		ranges,
+		width,
+		height,
 		style,
 		...rest
 	} = props;
@@ -73,8 +75,8 @@ export function Slider(props: SliderProps) {
 						// so we don't have weird "jumps".
 						'--ext-percentage': tickWhileDragging ? percentage.internal : percentage.external,
 						'--fill-value': fillValue && `${fillValue}%`,
-						width: !vertical && unit(size),
-						height: vertical && unit(size),
+						width: !vertical && unit(width || size),
+						height: vertical && unit(height || size),
 						...style,
 					},
 					...rest,
