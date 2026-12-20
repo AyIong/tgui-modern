@@ -15,6 +15,7 @@ export function Tab(props: TabProps) {
 		disabled,
 		color,
 		icon,
+		misc,
 		leftSlot,
 		rightSlot,
 		onClick,
@@ -45,12 +46,13 @@ export function Tab(props: TabProps) {
 			{...interactions}
 			{...computeBoxProps(rest)}
 		>
-			<div className="tab-indicator" />
+			{misc}
 			<div className="tab-content">
 				{canRender(leadingContent) && <div className="tab-content--slot">{leadingContent}</div>}
 				<div className="tab-content--text">{children}</div>
 				{canRender(rightSlot) && <div className="tab-content--slot">{rightSlot}</div>}
 			</div>
+			<div className="tab-indicator" />
 		</div>
 	);
 }

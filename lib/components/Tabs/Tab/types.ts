@@ -3,6 +3,8 @@ import type { BoxProps } from 'tgui-modern/components/Box/types';
 import type { IconProps } from 'tgui-modern/components/Icon/types';
 
 export type TabProps = Partial<{
+	/** Elements outside content. */
+	misc: ReactNode;
 	/** Any FontAwesome icon. */
 	icon: IconProps;
 	/** Left slot content. */
