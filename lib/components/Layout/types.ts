@@ -1,5 +1,4 @@
-import type { ComponentPropsWithRef } from 'react';
-import type { BoxProps } from '../Box/types';
+import type { ComponentPropsWithoutRef, ComponentPropsWithRef } from 'react';
 
 export type LayoutProps = Partial<{
 	/**
@@ -10,5 +9,10 @@ export type LayoutProps = Partial<{
 	// Components thematic style. List available on [tgui-modern](https://github.com/tgstation/tgui-modern/tree/main/styles/themes) repo
 	theme: string;
 }> &
-	BoxProps &
 	ComponentPropsWithRef<'div'>;
+
+export type LayoutContentProps = Partial<{
+	/** Disabled OverlayScrollbars initialization */
+	disableScroll: boolean;
+}> &
+	ComponentPropsWithoutRef<'div'>;

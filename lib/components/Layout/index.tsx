@@ -4,20 +4,18 @@
  * @license MIT
  */
 
-import { computeBoxClassName, computeBoxProps } from '@common/ui';
 import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
 import { useEffect, useState } from 'react';
 import { osOptions, uiRootId } from 'tgui-modern/common/constants';
 import { isEscape } from 'tgui-modern/common/keys';
 import { classes } from 'tgui-modern/common/react';
-import type { BoxProps } from '../Box/types';
 import { ModalHost } from '../Modal';
 import { Toaster } from '../Toast';
 import { LayoutSearch } from './Search';
-import type { LayoutProps } from './types';
+import type { LayoutContentProps, LayoutProps } from './types';
 
 export function Layout(props: LayoutProps) {
-	const { className, theme = 'nanotrasen', colorScheme = 'night', children, ...rest } = props;
+	const { children, className, theme = 'nanotrasen', colorScheme = 'night' } = props;
 
 	const themeClass = `theme-${theme} pref-${colorScheme}`;
 	useEffect(() => {
@@ -25,19 +23,17 @@ export function Layout(props: LayoutProps) {
 	}, [themeClass]);
 
 	return (
-		<div
-			id="tgui-layout"
-			className={classes('layout', className, computeBoxClassName(rest))}
-			{...computeBoxProps(rest)}
-		>
+		<div id="tgui-layout" className={classes('layout', className)}>
 			{children}
 		</div>
 	);
 }
 
-function LayoutContent(props: BoxProps) {
-	const { className, children, ...rest } = props;
+function LayoutContent(props: LayoutContentProps) {
+	const { children, className, disableScroll } = props;
 	const [searchOpen, setSearchOpen] = useState(false);
+
+	const classNames = classes('layout-content', className);
 
 	useEffect(() => {
 		function preventDefaultSearch(event) {
@@ -64,14 +60,13 @@ function LayoutContent(props: BoxProps) {
 			<div className="layout-background" />
 			<Toaster />
 			<ModalHost />
-			<OverlayScrollbarsComponent
-				defer
-				className={classes('layout-content', className, computeBoxClassName(rest))}
-				{...osOptions}
-				{...computeBoxProps(rest)}
-			>
-				{children}
-			</OverlayScrollbarsComponent>
+			{disableScroll ? (
+				<div className={classNames}>{children}</div>
+			) : (
+				<OverlayScrollbarsComponent defer className={classNames} {...osOptions}>
+					{children}
+				</OverlayScrollbarsComponent>
+			)}
 		</div>
 	);
 }
