@@ -17,7 +17,7 @@
 
 	// MARK: Section
 	--section-background: light-dark(
-		oklch(from var(--background-color) 0.975 0.025 h / 0.5),
+		oklch(1 0 0 / 0.66),
 		oklch(from var(--background-color) 0.175 0.01 h / 0.5)
 	);
 	--section-border-color: var(--border-color);

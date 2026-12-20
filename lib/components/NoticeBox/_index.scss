@@ -3,12 +3,9 @@
 .noticebox {
 	--stripes: oklch(0 0 0 / 0.1);
 
-	display: flex;
-	align-items: center;
 	font-weight: bold;
 	font-style: italic;
 	line-height: 1;
-	gap: var(--space-m);
 	padding: var(--space-m) var(--space-ml);
 	background-color: fn.oklch-from(bg-color, $l: -0.035, $c: -0.033);
 	background-image: repeating-linear-gradient(
@@ -17,6 +14,7 @@
 		var(--stripes) fn.rem(10px) fn.rem(20px)
 	);
 	color: fn.color-contrast();
+	border-top: var(--border-width-1) solid transparent;
 	box-shadow: var(--shadow-small) var(--shadow-color);
 
 	// Stack uses gap, so removing internal margin
@@ -29,8 +27,7 @@
 	// noticebox outside Window.Content look's odd
 	// with round borders and border
 	.window-content & {
-		margin-bottom: var(--space-m);
+		border-color: fn.oklch-from(bg-color, $l: 0.0666); // Devil, help me
 		border-radius: var(--border-radius-2);
-		border-top: var(--border-width-1) solid fn.oklch-from(bg-color, $l: 0.0666); // Devil, help me
 	}
 }

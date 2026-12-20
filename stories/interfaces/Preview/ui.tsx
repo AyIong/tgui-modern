@@ -1,5 +1,5 @@
 import { Window } from '@stories/window';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from 'tgui-modern/components/Button/index';
 import { Chart } from 'tgui-modern/components/Chart/index';
 import { Collapsible } from 'tgui-modern/components/Collapsible/index';
@@ -41,12 +41,19 @@ function Content() {
 		? defaultItems.find((item) => item.value === dropdownSelected)?.displayText
 		: 'Dropdown';
 
+	const sectionRef = useRef(null);
+
+	useEffect(() => {
+		console.log(sectionRef.current);
+	}, []);
+
 	return (
 		<Stack fill vertical>
 			<Section
 				fill
 				scrollable
 				wrapTitle
+				ref={sectionRef}
 				title="Section title"
 				buttons={
 					<>

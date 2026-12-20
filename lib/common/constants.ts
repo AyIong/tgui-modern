@@ -22,7 +22,6 @@ export const draggingClassName = 'dragging';
 
 // OverlayScrollbars options
 export const osOptions: OverlayScrollbarsComponentProps = {
-	defer: true,
 	options: {
 		scrollbars: {
 			autoHide: 'leave',
@@ -358,6 +357,7 @@ export const CSS_COLORS = [
 	'white',
 	'text',
 	'gray',
+	'grey',
 	'light-gray',
 	'red',
 	'orange',

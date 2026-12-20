@@ -29,14 +29,14 @@
 
 	/* Background colors */
 	--background-color: light-dark(
-		oklch(from var(--primary-color) 0.875 0.01 var(--background-h, h)),
+		oklch(from var(--primary-color) 0.9 0.01 var(--background-h, h)),
 		oklch(
 				from var(--primary-color) var(--background-l, 0.233) var(--background-c, 0.005)
 					var(--background-h, h)
 			)
 	);
 	--surface-color: light-dark(
-		oklch(from var(--background-color) 0.95 calc(c + 0.015) h),
+		oklch(from var(--background-color) 0.975 calc(c + 0.0175) h),
 		oklch(
 				from var(--background-color) var(--surface-l, calc(l + 0.06))
 					var(--surface-c, calc(c + 0.015)) h

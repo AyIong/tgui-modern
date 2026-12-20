@@ -57,12 +57,30 @@ export function Section(props: SectionProps) {
 
 	const hasTitle = canRender(title) || canRender(buttons);
 	const ourRef = useRef<HTMLDivElement>(null);
-	const [initialize, instance] = useOverlayScrollbars({ ...osOptions });
+	const [initialize, instance] = useOverlayScrollbars({
+		...osOptions,
+		events: {
+			initialized(os) {
+				if (ref) {
+					ref.current = os.elements().viewport as HTMLDivElement;
+				}
+			},
+			destroyed() {
+				if (ref) {
+					ref.current = ourRef.current;
+				}
+			},
+		},
+	});
 
 	useEffect(() => {
 		const host = ourRef.current;
 		if (!host) {
 			return;
+		}
+
+		if (ref) {
+			ref.current = host;
 		}
 
 		if (scrollable) {
@@ -76,16 +94,7 @@ export function Section(props: SectionProps) {
 			});
 		}
 
-		if (ref) {
-			ref.current = (instance()?.elements().viewport as HTMLDivElement) ?? host;
-		}
-
-		return () => {
-			instance()?.destroy();
-			if (ref) {
-				ref.current = host;
-			}
-		};
+		return () => instance()?.destroy();
 	}, [scrollable, ref, initialize, instance]);
 
 	return (

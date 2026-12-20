@@ -15,7 +15,7 @@
 	height: var(--base-height);
 	padding: 0 var(--space-sm);
 	background-color: fn.oklch-from(bg-color, $a: 0.25);
-	color: fn.oklch-from(fg-color, $l: 0.1, $l-light: -0.33);
+	color: fn.oklch-from(fg-color, $l: 0.1, $l-light: 0.25);
 	border: var(--border-width-1) solid fn.oklch-from(bg-color, $a: 0.5);
 	border-radius: var(--border-radius-2);
 	transition: border-color var(--pb-transition-duration);
@@ -26,14 +26,13 @@
 		position: absolute;
 		inset: 0 auto 0 0;
 		width: var(--percentage);
-		background-color: var(--bg-color);
+		background-color: fn.oklch-from(bg-color, $l-light: -0.15);
 		box-shadow: 0 0 0 var(--border-width-2) var(--shadow-color);
 		transition: var(--transition-properties) var(--pb-transition-duration) ease-in-out;
 		z-index: 0;
 	}
 
 	&-content {
-		text-shadow: 0 0 fn.em(3px) black;
 		z-index: 1;
 	}
 
