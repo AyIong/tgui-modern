@@ -52,7 +52,7 @@ import type { StackDividerProps, StackItemProps, StackProps } from './types';
  * ```
  */
 export function Stack(props: StackProps) {
-	const { className, fill, vertical, reverse, inlineFlex, zebra, direction, ...rest } = props;
+	const { className, fill, vertical, reverse, inlineFlex, zebra, ...rest } = props;
 
 	return (
 		<div

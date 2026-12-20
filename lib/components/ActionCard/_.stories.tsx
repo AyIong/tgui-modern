@@ -2,6 +2,7 @@ import { CSS_COLORS } from '@common/constants';
 import { type ComponentProps, useState } from 'react';
 import type { Meta, StoryObj } from 'storybook-react-rsbuild';
 import { Button } from '../Button';
+import { Grid } from '../Grid';
 import { Stack } from '../Stack';
 import { ActionCard } from '.';
 
@@ -15,33 +16,29 @@ export default {
 type Story = StoryObj<StoryProps>;
 
 export const Default: Story = {
-	args: {
-		children: 'Buy hamburger',
-	},
-	render: (args) => {
+	render: () => {
 		const [checked, setChecked] = useState(false);
 
-		return (
-			<Stack vertical>
+		const cards: any[] = [];
+		for (let i = 0; i < 100; i++) {
+			cards.push(
 				<ActionCard
-					selected={checked}
-					startIcon={{ name: 'hamburger' }}
-					endIcon={{ name: 'skull' }}
-					description="You will die from diabete"
-					onClick={() => setChecked(!checked)}
-					{...args}
-				/>
-				<ActionCard
-					disabled
 					selected={checked}
 					startIcon={{ name: 'hamburger' }}
 					endIcon={{ name: 'skull' }}
 					description="You will die from diabete"
 					buttons={<Button startIcon={{ name: 'times', color: 'gold' }} color="gold" />}
 					onClick={() => setChecked(!checked)}
-					{...args}
-				/>
-			</Stack>
+				>
+					Buy hanburger
+				</ActionCard>,
+			);
+		}
+
+		return (
+			<Grid g={5} columns={3} border>
+				{cards}
+			</Grid>
 		);
 	},
 };
