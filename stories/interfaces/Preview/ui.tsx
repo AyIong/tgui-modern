@@ -7,7 +7,7 @@ import { Dropdown } from 'tgui-modern/components/Dropdown/index';
 import { FitText } from 'tgui-modern/components/FitText/index';
 import { Icon } from 'tgui-modern/components/Icon/index';
 import { Input } from 'tgui-modern/components/Input/index';
-import { Modal, openModal } from 'tgui-modern/components/index';
+import { ActionCard, Grid, Modal, openModal } from 'tgui-modern/components/index';
 import { NoticeBox } from 'tgui-modern/components/NoticeBox/index';
 import { Section } from 'tgui-modern/components/Section/index';
 import { Stack } from 'tgui-modern/components/Stack/index';
@@ -150,22 +150,20 @@ function Content() {
 					</Stack.Item>
 				</Stack>
 				<Section title="Second section">
-					<div>See? No additional padding</div>
-					<Button.Toggle
-						title="Button Toggle"
-						toggled={isScrollable}
-						onClick={() => setScrollable(!isScrollable)}
-					>
-						That button perfectly fits for preferences etc.
-					</Button.Toggle>
-					<Button.Toggle
-						transparent
-						title="Button Toggle"
-						toggled={isScrollable}
-						onClick={() => setScrollable(!isScrollable)}
-					>
-						That button perfectly fits for preferences etc.
-					</Button.Toggle>
+					<Grid columns={2}>
+						<ActionCard startIcon={{ name: 'skull' }} description="Neat and shiny">
+							Action Card
+						</ActionCard>
+						<ActionCard startIcon={{ name: 'skull' }} description="Neat and shiny">
+							Action Card
+						</ActionCard>
+						<ActionCard startIcon={{ name: 'skull' }} description="Neat and shiny">
+							Action Card
+						</ActionCard>
+						<ActionCard startIcon={{ name: 'skull' }} color="good" description="Neat and shiny">
+							Action Card
+						</ActionCard>
+					</Grid>
 				</Section>
 			</Section>
 			<Section

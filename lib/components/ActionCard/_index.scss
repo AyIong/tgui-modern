@@ -3,7 +3,10 @@
 .actioncart {
 	--gap: var(--space-m);
 	--gap-small: calc(var(--gap) * 0.5);
-	--background: #{fn.oklch-from(bg-color, $a: 0.2)};
+	--background: light-dark(
+		#{fn.oklch-from(bg-color, $a: 0.1)},
+		#{fn.oklch-from(bg-color, $a: 0.2)}
+	);
 	--border: var(--border-width-1) solid #{fn.oklch-from(bg-color, $a: 0.5)};
 
 	display: flex;
@@ -35,7 +38,10 @@
 			}
 
 			&:hover {
-				background-color: fn.oklch-from(background, $a: 0.3);
+				background-color: light-dark(
+					fn.oklch-from(background, $a: 0.2),
+					fn.oklch-from(background, $a: 0.3)
+				);
 				transition-duration: 0s;
 
 				.actioncart-content {
@@ -109,7 +115,7 @@
 			}
 		}
 
-		&:last-of-type {
+		&:last-of-type:not(:only-of-type) {
 			width: calc(var(--size) * 0.5);
 			color: var(--color-label);
 		}

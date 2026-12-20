@@ -17,6 +17,7 @@ export { DmIcon } from './DmIcon';
 export { Dropdown } from './Dropdown';
 export { FitText } from './FitText';
 export { Floating } from './Floating';
+export { Grid } from './Grid';
 export { Icon } from './Icon';
 export type { IconNamesUnion, IconProps } from './Icon/types';
 export { Image } from './Image';
