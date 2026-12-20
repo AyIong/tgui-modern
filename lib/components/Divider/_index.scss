@@ -1,15 +1,46 @@
+@use "@styles/functions" as fn;
+
 .divider {
+	--size: #{fn.rem(1px)};
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-m);
 	margin: var(--space-m) 0;
-	border-top: var(--divider-border);
+	font-weight: bold;
+	color: var(--color-label);
+
+	&:after,
+	&.center:before {
+		content: "";
+		flex: 1;
+		height: var(--size);
+		background-color: var(--border-color);
+	}
 
 	&-vertical {
+		--text-gap: var(--space-s);
+		--text-align: baseline;
+
 		height: stretch;
 		margin: 0 var(--space-m);
-		border-top: none;
-		border-left: var(--divider-border);
+		writing-mode: vertical-rl;
+
+		&:after,
+		&.center:before {
+			height: auto;
+			width: var(--size);
+		}
 	}
 
 	&.hidden {
-		border: none;
+		--border-color: transparent;
+	}
+
+	&-text {
+		display: inline-flex;
+		gap: var(--text-gap);
+		align-items: var(--text-align, center);
 	}
 }
