@@ -1,0 +1,115 @@
+@use "@styles/functions" as fn;
+
+.actioncart {
+	--gap: var(--space-m);
+	--gap-small: calc(var(--gap) * 0.5);
+	--background: #{fn.oklch-from(bg-color, $a: 0.2)};
+	--border: var(--border-width-1) solid #{fn.oklch-from(bg-color, $a: 0.5)};
+
+	display: flex;
+	gap: var(--gap-small);
+
+	&-content {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: var(--gap-small);
+		line-height: 1em;
+		transition: transform var(--transition-time-medium);
+
+		&--wrapper {
+			user-select: none;
+			cursor: var(--cursor-pointer);
+			flex: 1;
+			display: flex;
+			gap: var(--gap);
+			padding: var(--gap);
+			background-color: var(--background);
+			border: var(--border);
+			border-radius: var(--border-radius-3);
+			transition: background-color var(--transition-time-medium);
+
+			&.disabled {
+				opacity: var(--opacity-disabled);
+			}
+
+			&:hover {
+				background-color: fn.oklch-from(background, $a: 0.3);
+
+				.actioncart-content {
+					transform: translateX(var(--space-s));
+				}
+			}
+
+			&:active .icon:not(.button-icon):first-of-type:before {
+				transform: translateY(25%);
+				transition-duration: 0s;
+			}
+		}
+
+		&--title {
+			font-weight: bold;
+		}
+
+		&--description {
+			font-size: 0.85em;
+			color: var(--text-color-translucent-light);
+		}
+	}
+
+	.buttons {
+		display: flex;
+		gap: var(--gap-small);
+
+		.button {
+			--background: #{fn.oklch-from(bg-color, $a: 0.2)};
+
+			height: 100%;
+			background-color: var(--background);
+			color: var(--color-text);
+			border: var(--border-width-1) solid fn.oklch-from(bg-color, $a: 0.5);
+
+			&.disabled {
+				opacity: var(--opacity-disabled);
+			}
+
+			&-icon {
+				transition: transform var(--transition-time-medium);
+			}
+
+			&:hover {
+				background-color: fn.oklch-from(background, $a: 0.3);
+			}
+
+			&:active .button-icon {
+				transform: translateY(25%);
+				transition-duration: 0s;
+			}
+		}
+	}
+
+	.icon:not(.button-icon) {
+		--size: #{fn.em(32px)};
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: var(--size);
+		height: var(--size);
+
+		&:first-of-type {
+			background-color: var(--background);
+			border: var(--border);
+			border-radius: var(--border-radius-2);
+
+			/* biome-ignore lint/style/noDescendingSpecificity: <Intended behavior for animation> */
+			&:before {
+				transition: transform var(--transition-time-medium);
+			}
+		}
+
+		&:last-of-type {
+			color: var(--color-label);
+		}
+	}
+}

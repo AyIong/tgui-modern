@@ -43,11 +43,11 @@ export function Icon(props: IconProps) {
 	return (
 		<i
 			className={classes(
+				className,
 				'icon',
 				'fa',
 				iconName,
 				animationClass,
-				className,
 				computeBoxClassName(rest),
 			)}
 			{...boxProps}

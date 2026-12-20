@@ -1,4 +1,5 @@
 export { StyleableSection } from './@deprecated/StyleableSection';
+export { ActionCard } from './ActionCard';
 export { AnimatedNumber } from './AnimatedNumber';
 export { Autofocus } from './Autofocus';
 export { Blink } from './Blink';
