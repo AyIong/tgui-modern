@@ -1,5 +1,6 @@
 import type { OverlayScrollbarsComponentRef } from 'overlayscrollbars-react';
 import type { CSSProperties, RefObject } from 'react';
+import type { VirtualizerProps } from 'virtua';
 
 export type VirtualListProps = Partial<{
 	id: string;
@@ -9,4 +10,5 @@ export type VirtualListProps = Partial<{
 	style: CSSProperties;
 	/** The index of the element to which the scroll will be performed */
 	scrollToIndex: number;
-}>;
+}> &
+	VirtualizerProps;

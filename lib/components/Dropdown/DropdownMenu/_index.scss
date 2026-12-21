@@ -1,25 +1,34 @@
 @use "@styles/functions" as fn;
 
 .dropdown-menu {
-	&[data-position="top"] {
+	min-width: fn.em(100px);
+
+	&[data-side="top"] {
 		flex-direction: column-reverse;
 	}
 
-	&-input {
-		.input {
-			box-sizing: content-box;
-			padding: var(--space-s) var(--space-ml);
-			background-color: transparent;
-			outline: none;
-			transition-property: background-color;
+	.popup-footer {
+		padding: 0;
+
+		[data-side="bottom"] & {
+			border-top-width: 0;
+			border-bottom-width: var(--border-width-1);
 		}
+	}
+
+	.input {
+		height: fn.em(26px);
+		padding: 0 var(--space-ml);
+		background-color: transparent;
+		outline: none;
+		transition-property: background-color;
 	}
 
 	&-entry {
 		width: 100%;
 		padding-inline: var(--space-m);
 
-		&.highlighted {
+		&[data-highlighted] {
 			background-color: var(--background-hover);
 			transition: none;
 		}

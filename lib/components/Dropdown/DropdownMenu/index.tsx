@@ -1,11 +1,8 @@
-import { isEnter, KEY } from '@common/keys';
+import { Combobox } from '@base-ui/react';
 import { unit } from '@common/ui';
 import type { OverlayScrollbarsComponentRef } from 'overlayscrollbars-react';
-import { type KeyboardEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { classes } from 'tgui-modern/common/react';
-import { useButton } from 'tgui-modern/hooks/useButton';
-import { useFuzzySearch } from 'tgui-modern/hooks/useFuzzySearch';
-import { Input } from '../../Input';
 import { VirtualList } from '../../VirtualList';
 import {
 	entryClassName,
@@ -13,53 +10,19 @@ import {
 	getOptionDisplayText,
 	getOptionIndex,
 	getOptionValue,
-	maxItemsDefault,
 } from '../helpers';
-import type { DropdownMenuEntryProps, DropdownMenuFloatingProps, DropdownMenuProps } from './types';
+import type { DropdownOption } from '../types';
+import type { DropdownMenuProps } from './types';
 
-export function DropdownMenu(props: DropdownMenuProps & DropdownMenuFloatingProps) {
-	const { ref, styles, position, transitionStatus, options, maxItems, selected, onSelected } =
-		props;
+export function DropdownMenu(props: DropdownMenuProps) {
+	const { options, maxItems, scrollToIndex, selected, onSelected } = props;
 
 	const selectedIndex = getOptionIndex(options, selected);
-	const selectedValue = selectedIndex < 0 ? undefined : getOptionValue(options[selectedIndex]);
+	const selectedValue = selected && getOptionValue(selected);
+
 	const [entryHeight, setEntryHeight] = useState<number>(20); // 20 is fallback
-	const [highlightedIndex, setHighlightedIndex] = useState(selectedIndex);
-	const { query, setQuery, results } = useFuzzySearch({
-		searchArray: options,
-		getSearchString: (option) => getOptionDisplayText(option),
-	});
-
-	const isEmpty = options.length === 0;
-	const displayOptions = query ? results : options;
-	const noOptions = isEmpty || (query && results.length === 0);
-
-	function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-		if (isEmpty) {
-			return;
-		}
-
-		if (event.key === KEY.Up) {
-			event.preventDefault();
-			setHighlightedIndex(Math.max(highlightedIndex - 1, 0));
-		}
-
-		if (event.key === KEY.Down) {
-			event.preventDefault();
-			setHighlightedIndex(Math.min(highlightedIndex + 1, displayOptions.length - 1));
-		}
-
-		if (isEnter(event.key)) {
-			const option = displayOptions[highlightedIndex];
-			if (option) {
-				onSelected?.(getOptionValue(option));
-			}
-		}
-	}
-
 	// OverlayScrollbars ref, which contains 2 functions. See OS docs
 	const osRef = useRef<OverlayScrollbarsComponentRef>(null);
-
 	// Calculate entry height, to use it for maxHeight
 	useLayoutEffect(() => {
 		const hostElement = osRef.current?.getElement();
@@ -74,78 +37,39 @@ export function DropdownMenu(props: DropdownMenuProps & DropdownMenuFloatingProp
 		}
 	}, []);
 
-	// Reset highlightedIndex on search
-	// and keep it in sync with selected (e.g. prev / next buttons) if no query
-	useEffect(() => {
-		setHighlightedIndex(query ? 0 : selectedIndex);
-	}, [query]);
-
 	return (
-		<div
-			ref={ref}
-			className={classes('dropdown-menu', 'floating', 'animated')}
-			style={styles}
-			data-position={position}
-			data-transition={transitionStatus}
-		>
-			{options.length > (maxItems || maxItemsDefault) && (
-				<div className="dropdown-menu-input">
-					<Input
-						fluid
-						autoFocus
-						placeholder="Search..."
-						value={query}
-						onChange={setQuery}
-						onKeyDown={handleKeyDown}
-					/>
-				</div>
-			)}
-			<div className="dropdown-menu-entries">
+		<div className="popup-content">
+			<Combobox.Empty className={entryClassName}>No options</Combobox.Empty>
+			<Combobox.List>
 				<VirtualList
 					osRef={osRef}
-					data={noOptions ? undefined : displayOptions}
+					data={options}
+					scrollToIndex={scrollToIndex ?? selectedIndex}
 					style={{ maxHeight: unit(`${getMaxHeight(maxItems, entryHeight)}px`) }}
-					scrollToIndex={highlightedIndex}
 				>
-					{noOptions ? (
-						<div className={entryClassName}>No options</div>
-					) : (
-						(option, index) => (
-							<DropdownMenuEntry
-								option={option}
-								selectedValue={selectedValue}
-								highlighted={index === highlightedIndex}
-								onSelected={onSelected}
-							/>
-						)
-					)}
+					{(option: DropdownOption, index: number) => {
+						const optionValue = getOptionValue(option);
+						return (
+							<Combobox.Item
+								index={index}
+								className={classes(
+									entryClassName,
+									'button',
+									'transparent',
+									'pal-primary',
+									selectedValue === optionValue && 'selected pal-good',
+								)}
+								value={optionValue}
+								onClick={() => {
+									onSelected?.(optionValue);
+								}}
+							>
+								{getOptionDisplayText(option)}
+							</Combobox.Item>
+						);
+					}}
 				</VirtualList>
-			</div>
-		</div>
-	);
-}
-
-function DropdownMenuEntry(props: DropdownMenuEntryProps) {
-	const { option, selectedValue, highlighted, onSelected } = props;
-	const value = getOptionValue(option);
-	const interactions = useButton({
-		captureKeys: true,
-		onClick: () => onSelected?.(value),
-	});
-
-	return (
-		<div
-			className={classes(
-				'dropdown-menu-entry',
-				'button',
-				'transparent',
-				'pal-primary',
-				selectedValue === value && 'selected pal-good',
-				highlighted && 'highlighted',
-			)}
-			{...interactions}
-		>
-			{getOptionDisplayText(option)}
+			</Combobox.List>
 		</div>
 	);
 }

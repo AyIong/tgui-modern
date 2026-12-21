@@ -1,4 +1,4 @@
-import type { DropdownOption } from './DropdownMenu/types';
+import type { DropdownOption } from './types';
 
 export enum DIRECTION {
 	Next = 'next',

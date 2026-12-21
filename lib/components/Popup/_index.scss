@@ -7,6 +7,8 @@
 	overflow: clip;
 	display: flex;
 	flex-direction: column;
+	max-width: var(--available-width);
+	max-height: var(--available-height);
 	border: var(--border-width-1) solid var(--border-color);
 	border-radius: var(--border-radius);
 	box-shadow: var(--shadow-medium) var(--shadow-color);
@@ -25,6 +27,9 @@
 		position: relative;
 		padding: var(--space-m);
 		background: var(--section-background);
+		border-width: 0;
+		border-style: solid;
+		border-color: var(--border-color);
 		box-shadow: var(--shadow-glow) var(--shadow-color);
 
 		&:before {
@@ -37,11 +42,11 @@
 	}
 
 	&-header {
-		border-bottom: var(--border-width-1) solid var(--border-color);
+		border-bottom-width: var(--border-width-1);
 	}
 
 	&-footer {
-		border-top: var(--border-width-1) solid var(--border-color);
+		border-top-width: var(--border-width-1);
 	}
 }
 

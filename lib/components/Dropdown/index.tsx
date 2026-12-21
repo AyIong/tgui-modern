@@ -1,24 +1,17 @@
+import { Combobox } from '@base-ui/react/combobox';
 import { unit } from '@common/ui';
-import {
-	autoUpdate,
-	FloatingPortal,
-	flip,
-	size,
-	useDismiss,
-	useFloating,
-	useInteractions,
-	useTransitionStatus,
-} from '@floating-ui/react';
-import { useLayoutEffect, useRef, useState } from 'react';
-import { uiRootId } from 'tgui-modern/common/constants';
+import { useEffect, useState } from 'react';
 import { classes } from 'tgui-modern/common/react';
 import { useButton } from 'tgui-modern/hooks/useButton';
+import { useFuzzySearch } from 'tgui-modern/hooks/useFuzzySearch';
 import { ButtonContainer, ButtonContent, ButtonIcon } from '../Button';
 import { Icon } from '../Icon';
+import { portalRootRef } from '../Layout';
+import { popupOffset } from '../Popup/helpers';
 import { DropdownButtons } from './DropdownButtons';
 import { DropdownMenu } from './DropdownMenu';
-import { getOptionValue } from './helpers';
-import type { DropdownProps } from './types';
+import { entryClassName, getOptionDisplayText, getOptionValue, maxItemsDefault } from './helpers';
+import type { DropdownOption, DropdownProps } from './types';
 
 /**
  * ## Dropdown
@@ -47,86 +40,90 @@ export function Dropdown(props: DropdownProps) {
 		onSelected,
 	} = props;
 
-	const [isOpen, setOpen] = useState(false);
 	const interactions = useButton({
 		captureKeys: true,
-		disabled: disabled && !isOpen,
+		disabled: disabled,
 		onClick: (value) => {
 			onClick?.(value);
-			setOpen((wasOpen) => !wasOpen);
 		},
 	});
 
-	const { refs, floatingStyles, context } = useFloating({
-		open: isOpen,
-		onOpenChange: setOpen,
-		placement: iconOnly ? 'bottom-start' : 'bottom',
-		transform: false,
-		middleware: [
-			flip(),
-			!menuWidth &&
-				size({
-					apply({ rects, elements }) {
-						elements.floating.style.width = `${rects.reference.width}px`;
-					},
-				}),
-		],
-		whileElementsMounted: (reference, floating, update) =>
-			autoUpdate(reference, floating, update, {
-				ancestorResize: false,
-				ancestorScroll: false,
-			}),
+	const { query, setQuery, results } = useFuzzySearch({
+		searchArray: options,
+		getSearchString: (option) => getOptionDisplayText(option),
 	});
 
-	const dismiss = useDismiss(context, { ancestorScroll: true });
-	const { getReferenceProps, getFloatingProps } = useInteractions([dismiss]);
-	// TODO: Calculate CSS var value
-	const { isMounted, status } = useTransitionStatus(context, { duration: 200 });
+	const currentOptions = query ? results : options;
+	const [highlightIndex, setHighlightIndex] = useState<number>();
 
-	// ButtonContainer accepts only object refs, so pass the element to Floating UI manually
-	const handlerRef = useRef<HTMLDivElement>(null);
-	useLayoutEffect(() => {
-		refs.setReference(handlerRef.current);
-	}, [refs]);
+	useEffect(() => {
+		setHighlightIndex(query ? 0 : undefined);
+	}, [query]);
 
 	return (
 		<div style={{ width: unit(width) }} className={classes('dropdown', className)}>
-			<ButtonContainer
-				ref={handlerRef}
-				color={color}
-				variant={variant}
-				disabled={disabled}
-				className={classes('dropdown-handler', isOpen && 'dropdown-open', iconOnly && 'icon-only')}
-				{...getReferenceProps(interactions)}
+			<Combobox.Root
+				virtualized
+				autoHighlight={!selected || query !== ''}
+				items={currentOptions}
+				onInputValueChange={setQuery}
+				isItemEqualToValue={(item: DropdownOption, value: string | null) =>
+					getOptionValue(item) === value
+				}
+				onItemHighlighted={(_, { reason, index }) => {
+					if (reason === 'keyboard' && index >= 0) {
+						setHighlightIndex(index);
+					}
+				}}
+				onOpenChange={() => setHighlightIndex(undefined)}
 			>
-				{icon && <ButtonIcon className="dropdown-icon" {...icon} />}
-				<ButtonContent className="dropdown-text">
-					{displayText || (selected && getOptionValue(selected)) || placeholder}
-				</ButtonContent>
-				<div className="dropdown-chevrons">
-					<Icon className="dropdown-chevron up" name="chevron-up" />
-					<Icon className="dropdown-chevron down" name="chevron-down" />
-				</div>
-			</ButtonContainer>
-			{isMounted && (
-				<FloatingPortal id={uiRootId}>
-					<DropdownMenu
-						ref={refs.setFloating}
-						width={menuWidth}
-						options={options}
-						maxItems={maxItems}
-						selected={selected}
-						onSelected={(value) => {
-							onSelected?.(value);
-							setOpen(false);
-						}}
-						position={context.placement}
-						transitionStatus={status}
-						styles={{ ...floatingStyles, ...(menuWidth && { width: unit(menuWidth) }) }}
-						{...getFloatingProps}
-					/>
-				</FloatingPortal>
-			)}
+				<Combobox.Trigger
+					nativeButton={false}
+					className={(state) => (state.open ? 'open' : '')}
+					render={
+						<ButtonContainer
+							color={color}
+							variant={variant}
+							disabled={disabled}
+							className={classes('dropdown-handler', iconOnly && 'icon-only')}
+							{...interactions}
+						>
+							{icon && <ButtonIcon className="dropdown-icon" {...icon} />}
+							<ButtonContent className="dropdown-text">
+								{displayText || (selected && getOptionValue(selected)) || placeholder}
+							</ButtonContent>
+							<div className="dropdown-chevrons">
+								<Icon className="dropdown-chevron up" name="chevron-up" />
+								<Icon className="dropdown-chevron down" name="chevron-down" />
+							</div>
+						</ButtonContainer>
+					}
+				/>
+				<Combobox.Portal container={portalRootRef}>
+					<Combobox.Positioner sideOffset={popupOffset}>
+						<Combobox.Popup
+							className="dropdown-menu popup popup-transition"
+							style={{
+								width: menuWidth ? unit(menuWidth) : 'var(--anchor-width)',
+							}}
+						>
+							{options.length > (maxItems || maxItemsDefault) && (
+								<div className="popup-footer">
+									<Combobox.Input className="input" placeholder="Search..." />
+								</div>
+							)}
+							<DropdownMenu
+								className={entryClassName}
+								options={currentOptions}
+								maxItems={maxItems}
+								scrollToIndex={highlightIndex}
+								selected={selected}
+								onSelected={onSelected}
+							/>
+						</Combobox.Popup>
+					</Combobox.Positioner>
+				</Combobox.Portal>
+			</Combobox.Root>
 			{buttons && (
 				<DropdownButtons
 					color={color}

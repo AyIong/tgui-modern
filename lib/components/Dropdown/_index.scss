@@ -22,6 +22,10 @@
 		* {
 			grid-area: 1 / 1;
 		}
+
+		.open & {
+			--chevron-translate: -37.5%;
+		}
 	}
 
 	&-chevron {
@@ -35,10 +39,6 @@
 		&.down {
 			transform: scale(var(--chevron-scale)) translateY(var(--chevron-translate));
 		}
-	}
-
-	&-open {
-		--chevron-translate: -37.5%;
 	}
 
 	// Hide everything except icon. EVERYTHING!
