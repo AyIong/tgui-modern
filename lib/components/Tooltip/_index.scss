@@ -14,8 +14,5 @@
 	border-radius: var(--border-radius-2);
 	box-shadow: var(--shadow-large) var(--shadow-color);
 	backdrop-filter: var(--blur-medium);
-
-	&.floating {
-		z-index: var(--index-tooltip);
-	}
+	z-index: var(--index-tooltip);
 }

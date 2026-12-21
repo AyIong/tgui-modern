@@ -1,4 +1,5 @@
-import { Floating } from '../Floating';
+import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
+import { isValidElement, type ReactElement } from 'react';
 import type { TooltipProps } from './types';
 
 /**
@@ -17,15 +18,19 @@ import type { TooltipProps } from './types';
  */
 export function Tooltip(props: TooltipProps) {
 	const { content, children, position, isOpen } = props;
+	if (!children) {
+		return;
+	}
+
+	const trigger: ReactElement = isValidElement(children) ? children : <span>{children}</span>;
 	return (
-		<Floating
-			hoverOpen={!isOpen}
-			handleOpen={isOpen}
-			contentClasses="tgui-tooltip"
-			content={content}
-			placement={position}
-		>
-			{children}
-		</Floating>
+		<BaseTooltip.Root open={isOpen}>
+			<BaseTooltip.Trigger delay={100} render={trigger} />
+			<BaseTooltip.Portal>
+				<BaseTooltip.Positioner side={position} sideOffset={6}>
+					<BaseTooltip.Popup className="tgui-tooltip popup-transition">{content}</BaseTooltip.Popup>
+				</BaseTooltip.Positioner>
+			</BaseTooltip.Portal>
+		</BaseTooltip.Root>
 	);
 }

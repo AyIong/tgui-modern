@@ -1,4 +1,4 @@
-import type { Placement } from '@floating-ui/react';
+import type { Side } from '@base-ui/react/internals/useAnchorPositioning';
 import type { ReactNode } from 'react';
 
 export type TooltipProps = Partial<{
@@ -17,5 +17,5 @@ export type TooltipContentProps = {
 	content: ReactNode;
 } & Partial<{
 	/** Position of the tooltip. Does not guarantee the position is respected. */
-	position?: Placement;
+	position?: Side;
 }>;

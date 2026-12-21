@@ -1,5 +1,5 @@
+import type { Side } from '@base-ui/react/internals/useAnchorPositioning';
 import type { CssColors } from '@common/constants';
-import type { Placement } from '@floating-ui/react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { BoxProps } from '../Box/types';
 import type { IconNamesUnion, IconProps } from '../Icon/types';
@@ -29,7 +29,7 @@ export type ButtonBaseProps = Partial<{
 	/** A fancy, boxy tooltip, which appears when hovering over the button */
 	tooltip: ReactNode;
 	/** And his position */
-	tooltipPosition: Placement;
+	tooltipPosition: Side;
 }> &
 	ButtonInteractionProps &
 	ButtonContentProps &

@@ -23,14 +23,27 @@ export function OverlaysTab() {
 	return (
 		<>
 			<Group title="Tooltip">
-				{placements.map((position) => (
-					<Tooltip key={position} content={`Tooltip ${position}`} position={position}>
-						<Button>{position}</Button>
-					</Tooltip>
-				))}
-				<Tooltip content="Always open" isOpen position="bottom">
-					<Button>Always open</Button>
-				</Tooltip>
+				<Stack vertical>
+					<Stack.Item>
+						<Stack>
+							{placements.map((position) => (
+								<Button key={position} tooltip={`Tooltip ${position}`} tooltipPosition={position}>
+									{position}
+								</Button>
+							))}
+							<Tooltip content="Always open Always open Always open" isOpen position="bottom">
+								<Button>Always open</Button>
+							</Tooltip>
+						</Stack>
+					</Stack.Item>
+					<Stack.Item>
+						{placements.map((position) => (
+							<Tooltip key={position} content={position}>
+								{position}
+							</Tooltip>
+						))}
+					</Stack.Item>
+				</Stack>
 			</Group>
 			<Group title="Floating">
 				<Floating content={<Section title="Click floating">Content</Section>}>
