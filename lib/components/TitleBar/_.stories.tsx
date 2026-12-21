@@ -32,6 +32,6 @@ export const Default: Story = {
 		status: 2,
 	},
 	render: (args) => {
-		return <TitleBar styles={{ width: '300px' }} {...args} />;
+		return <TitleBar style={{ width: '300px' }} {...args} />;
 	},
 };

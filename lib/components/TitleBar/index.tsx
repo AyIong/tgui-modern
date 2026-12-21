@@ -17,7 +17,7 @@ function statusToColor(status: number): string {
 }
 
 export function TitleBar(props: TitleBarProps) {
-	const { children, className, title, status, canClose, styles, onDragStart, onClose } = props;
+	const { children, className, title, status, canClose, style, onDragStart, onClose } = props;
 
 	const devMode = process.env.NODE_ENV !== 'production';
 	const hasButtons = !!children || devMode;
@@ -25,7 +25,7 @@ export function TitleBar(props: TitleBarProps) {
 		(typeof title === 'string' && title === title.toLowerCase() && toTitleCase(title)) || title;
 
 	return (
-		<div className={classes('titlebar', canClose && 'closeable', className)} style={styles}>
+		<div className={classes('titlebar', canClose && 'closeable', className)} style={style}>
 			<div className="dragzone" onMouseDown={(event) => onDragStart?.(event)} />
 			{status === undefined ? (
 				<Icon className="status-icon" name="tools" opacity={0.5} />

@@ -104,7 +104,7 @@ export function DropdownMenu(props: DropdownMenuProps & DropdownMenuFloatingProp
 				<VirtualList
 					osRef={osRef}
 					data={noOptions ? undefined : displayOptions}
-					styles={{ maxHeight: unit(`${getMaxHeight(maxItems, entryHeight)}px`) }}
+					style={{ maxHeight: unit(`${getMaxHeight(maxItems, entryHeight)}px`) }}
 					scrollToIndex={highlightedIndex}
 				>
 					{noOptions ? (

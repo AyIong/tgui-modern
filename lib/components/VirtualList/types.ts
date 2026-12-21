@@ -6,7 +6,7 @@ export type VirtualListProps = Partial<{
 	/** OverlayScrollbar component Ref */
 	osRef: RefObject<OverlayScrollbarsComponentRef<'div'> | null>;
 	/** OverlayScrollbar styles */
-	styles: CSSProperties;
+	style: CSSProperties;
 	/** The index of the element to which the scroll will be performed */
 	scrollToIndex: number;
 }>;

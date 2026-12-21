@@ -5,7 +5,7 @@ import { Virtualizer, type VirtualizerHandle, type VirtualizerProps } from 'virt
 import type { VirtualListProps } from './types';
 
 export function VirtualList<T>(props: VirtualizerProps<T> & VirtualListProps) {
-	const { children, id, osRef, styles, scrollToIndex, ...rest } = props;
+	const { children, id, osRef, style, scrollToIndex, ...rest } = props;
 	const virtualRef = useRef<VirtualizerHandle>(null);
 
 	useLayoutEffect(() => {
@@ -22,7 +22,7 @@ export function VirtualList<T>(props: VirtualizerProps<T> & VirtualListProps) {
 		<OverlayScrollbarsComponent
 			ref={osRef}
 			className="virtuallist"
-			style={styles}
+			style={style}
 			{...osOptions}
 			events={{
 				initialized(os) {

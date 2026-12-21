@@ -7,7 +7,7 @@ export type TitleBarProps = Partial<{
 	title: string;
 	status: number;
 	canClose: boolean;
-	styles: CSSProperties;
+	style: CSSProperties;
 	devMode: () => void;
 	onClose: (event) => void;
 	onDragStart: (event: React.MouseEvent<HTMLDivElement>) => void;
