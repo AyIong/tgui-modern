@@ -5,7 +5,7 @@
  */
 
 import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
-import { useEffect, useState } from 'react';
+import { type RefObject, useEffect, useState } from 'react';
 import { osOptions, uiRootId } from 'tgui-modern/common/constants';
 import { isEscape } from 'tgui-modern/common/keys';
 import { classes } from 'tgui-modern/common/react';
@@ -46,6 +46,7 @@ export function Layout(props: LayoutProps) {
 	);
 }
 
+export const portalRootRef: RefObject<HTMLElement | null> = { current: null };
 function LayoutContent(props: LayoutContentProps) {
 	const { children, className, disableScroll } = props;
 	const [searchOpen, setSearchOpen] = useState(false);
@@ -73,10 +74,10 @@ function LayoutContent(props: LayoutContentProps) {
 
 	return (
 		<div id={uiRootId} className="layout-content-wrapper">
-			<LayoutSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
 			<div className="layout-background" />
-			<Toaster />
+			<LayoutSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
 			<ModalHost />
+			<Toaster />
 			{disableScroll ? (
 				<div className={classNames}>{children}</div>
 			) : (
@@ -84,6 +85,12 @@ function LayoutContent(props: LayoutContentProps) {
 					{children}
 				</OverlayScrollbarsComponent>
 			)}
+			<div
+				className="overlays-root"
+				ref={(element) => {
+					portalRootRef.current = element;
+				}}
+			/>
 		</div>
 	);
 }

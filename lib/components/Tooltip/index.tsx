@@ -1,5 +1,7 @@
 import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
 import { isValidElement, type ReactElement } from 'react';
+import { portalRootRef } from '../Layout';
+import { popupOffset, popupOpenDelay } from '../Popup/helpers';
 import type { TooltipProps } from './types';
 
 /**
@@ -24,10 +26,10 @@ export function Tooltip(props: TooltipProps) {
 
 	const trigger: ReactElement = isValidElement(children) ? children : <span>{children}</span>;
 	return (
-		<BaseTooltip.Root open={isOpen}>
-			<BaseTooltip.Trigger delay={100} render={trigger} />
-			<BaseTooltip.Portal>
-				<BaseTooltip.Positioner side={position} sideOffset={6}>
+		<BaseTooltip.Root open={isOpen} disableHoverablePopup>
+			<BaseTooltip.Trigger delay={popupOpenDelay} render={trigger} />
+			<BaseTooltip.Portal container={portalRootRef}>
+				<BaseTooltip.Positioner side={position} sideOffset={popupOffset}>
 					<BaseTooltip.Popup className="tgui-tooltip popup-transition">{content}</BaseTooltip.Popup>
 				</BaseTooltip.Positioner>
 			</BaseTooltip.Portal>

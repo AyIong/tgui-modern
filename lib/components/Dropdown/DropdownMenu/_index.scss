@@ -1,41 +1,11 @@
 @use "@styles/functions" as fn;
 
 .dropdown-menu {
-	--indent: var(--space-sm);
-	--border-radius: var(--border-radius-3);
-
-	overflow: clip;
-	display: flex;
-	flex-direction: column;
-	min-width: var(--base-input-width);
-	border: var(--border-width-1) solid var(--border-color);
-	border-radius: var(--border-radius);
-	box-shadow: var(--shadow-medium) var(--shadow-color);
-	backdrop-filter: var(--blur-medium);
-
 	&[data-position="top"] {
 		flex-direction: column-reverse;
 	}
 
 	&-input {
-		position: relative;
-		background: var(--section-background);
-		border-bottom: var(--border-width-1) solid var(--border-color);
-		box-shadow: inset var(--shadow-small) var(--shadow-color);
-
-		[data-position="top"] & {
-			border-bottom: none;
-			border-top: var(--border-width-1) solid var(--border-color);
-		}
-
-		&:before {
-			content: "";
-			position: absolute;
-			inset: 0;
-			background-color: var(--background-color);
-			z-index: -1;
-		}
-
 		.input {
 			box-sizing: content-box;
 			padding: var(--space-s) var(--space-ml);
@@ -43,13 +13,6 @@
 			outline: none;
 			transition-property: background-color;
 		}
-	}
-
-	&-entries {
-		display: flex;
-		flex-direction: column;
-		padding: var(--indent);
-		background-color: fn.oklch-from(background-color, $a: 0.9);
 	}
 
 	&-entry {

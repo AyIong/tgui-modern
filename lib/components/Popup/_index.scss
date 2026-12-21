@@ -1,0 +1,81 @@
+@use "@styles/functions" as fn;
+
+.popup {
+	--indent: var(--space-sm);
+	--border-radius: var(--border-radius-3);
+
+	overflow: clip;
+	display: flex;
+	flex-direction: column;
+	border: var(--border-width-1) solid var(--border-color);
+	border-radius: var(--border-radius);
+	box-shadow: var(--shadow-medium) var(--shadow-color);
+	backdrop-filter: var(--blur-medium);
+	z-index: var(--index-popup);
+
+	&-content {
+		display: flex;
+		flex-direction: column;
+		padding: var(--indent);
+		background-color: fn.oklch-from(background-color, $a: 0.9);
+	}
+
+	&-header,
+	&-footer {
+		position: relative;
+		padding: var(--space-m);
+		background: var(--section-background);
+		box-shadow: var(--shadow-glow) var(--shadow-color);
+
+		&:before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background-color: var(--background-color);
+			z-index: -1;
+		}
+	}
+
+	&-header {
+		border-bottom: var(--border-width-1) solid var(--border-color);
+	}
+
+	&-footer {
+		border-top: var(--border-width-1) solid var(--border-color);
+	}
+}
+
+// MARK: Default open/close animations
+.popup-transition {
+	--translate-indent: var(--space-m);
+	transition-property: transform, opacity;
+	transition-duration: var(--transition-time-medium);
+	transform-origin: var(--transform-origin);
+
+	&[data-open] {
+		opacity: 1;
+		transform: none;
+	}
+
+	&[data-closed],
+	&[data-starting-style] {
+		opacity: 0;
+		transform: translate(var(--translate-x, 0), var(--translate-y, 0));
+	}
+
+	&[data-side="top"] {
+		--translate-y: var(--translate-indent);
+	}
+
+	&[data-side="bottom"] {
+		--translate-y: calc(-1 * var(--translate-indent));
+	}
+
+	&[data-side="right"] {
+		--translate-x: calc(-1 * var(--translate-indent));
+	}
+
+	&[data-side="left"] {
+		--translate-x: var(--translate-indent);
+	}
+}

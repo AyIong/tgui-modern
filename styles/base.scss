@@ -85,6 +85,7 @@
 	--shadow-small: 0 #{fn.em(2px)} #{fn.em(3px)} #{fn.em(-1px)};
 	--shadow-medium: 0 #{fn.em(3px)} #{fn.em(4px)} #{fn.em(-1px)};
 	--shadow-large: 0 #{fn.em(4px)} #{fn.em(5px)} 0;
+	--shadow-glow: 0 0 #{fn.em(6px)} #{fn.em(-1px)};
 
 	// MARK: Blur
 	--blur-small: blur(3px);
@@ -118,7 +119,7 @@
 	--index-tooltip: 10000; // Yeah, it must be higher than everything
 	--index-titlebar: 100;
 	--index-layout-search: 95;
-	--index-floating: 90;
+	--index-popup: 90;
 	--index-modal: 85;
 
 	/* Other */

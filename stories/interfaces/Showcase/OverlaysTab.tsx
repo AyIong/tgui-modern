@@ -4,7 +4,6 @@ import {
 	Box,
 	Button,
 	Dimmer,
-	Floating,
 	Modal,
 	openModal,
 	Section,
@@ -12,11 +11,13 @@ import {
 	Tooltip,
 	toast,
 } from 'tgui-modern/components/index';
+import { Popup } from 'tgui-modern/components/Popup/index';
 import { Group } from './common';
 
 const placements = ['top', 'right', 'bottom', 'left'] as const;
 
 export function OverlaysTab() {
+	const [popupDisabled, setPopupDisabled] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [dimmed, setDimmed] = useState(false);
 
@@ -45,13 +46,28 @@ export function OverlaysTab() {
 					</Stack.Item>
 				</Stack>
 			</Group>
-			<Group title="Floating">
-				<Floating content={<Section title="Click floating">Content</Section>}>
+			<Group title="Popup">
+				<Popup content={<Section title="Click popup">Content</Section>}>
 					<Button>Click</Button>
-				</Floating>
-				<Floating hoverOpen content={<Section title="Hover floating">Content</Section>}>
+				</Popup>
+				<Popup openOnHover content={<Section title="Popup floating">Content</Section>}>
 					<Button>Hover</Button>
-				</Floating>
+				</Popup>
+				<Stack>
+					<Button.Checkbox checked={popupDisabled} onClick={() => setPopupDisabled(!popupDisabled)}>
+						Toggle popup
+					</Button.Checkbox>
+					<Popup
+						disabled={popupDisabled}
+						header={'Some text'}
+						content={Array.from({ length: 10 }, (_, index) => (
+							<Button.Checkbox key={index}>Checkbox {index + 1}</Button.Checkbox>
+						))}
+						footer={<Button fluid>Just a button</Button>}
+					>
+						<Button>Try open popup</Button>
+					</Popup>
+				</Stack>
 			</Group>
 			<Group title="Toast">
 				<Button onClick={() => toast({ title: 'Default toast', content: 'Some content' })}>

@@ -7,7 +7,6 @@
 @use "./Button/Input" as ButtonInput;
 @use "./Icon";
 @use "./Tooltip";
-@use "./Floating";
 @use "./TitleBar";
 @use "./Layout";
 @use "./Layout/Search";
@@ -43,3 +42,4 @@
 @use "./ImageButton";
 @use "./InfinitePlane";
 @use "./Grid";
+@use "./Popup";
