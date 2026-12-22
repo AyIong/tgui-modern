@@ -1,53 +1,24 @@
 {
-	"editor.formatOnSave": true,
-	"editor.rulers": [100],
 	"files.eol": "\n",
+	"editor.rulers": [100],
+	"editor.fontSize": 14,
+	"editor.formatOnSave": true,
 	"files.insertFinalNewline": true,
 	"files.trimTrailingWhitespace": true,
 	"editor.tabCompletion": "on",
+	"editor.autoClosingComments": "never",
 	"js/ts.tsdk.path": "./node_modules/typescript/lib",
-	"github.copilot.chat.codeGeneration.useInstructionFiles": true,
-	"editor.codeActionsOnSave": {
-		"source.fixAll.biome": "explicit"
-	},
+	"js/ts.suggest.jsdoc.enabled": false,
 	"search.exclude": {
 		"**/.git": true,
 		"**/node_modules": true,
 		"**/dist": true,
 		"**/static/**/*.svg": true
 	},
-	// MARK: Biome
-	"[javascript]": {
-		"editor.defaultFormatter": "biomejs.biome"
+	"editor.codeActionsOnSave": {
+		"source.fixAll.biome": "explicit"
 	},
-	"[typescript]": {
-		"editor.defaultFormatter": "biomejs.biome"
-	},
-	"[javascriptreact]": {
-		"editor.defaultFormatter": "biomejs.biome"
-	},
-	"[typescriptreact]": {
-		"editor.defaultFormatter": "biomejs.biome"
-	},
-	"[css]": {
-		"editor.defaultFormatter": "biomejs.biome"
-	},
-	"[scss]": {
-		"editor.defaultFormatter": "biomejs.biome"
-	},
-	"[yaml]": {
-		"editor.defaultFormatter": "biomejs.biome"
-	},
-	"[markdown]": {
-		"editor.defaultFormatter": "biomejs.biome"
-	},
-	"[json]": {
-		"editor.defaultFormatter": "biomejs.biome"
-	},
-	"[jsonc]": {
-		"editor.defaultFormatter": "biomejs.biome"
-	},
-	"[html]": {
+	"[javascript][typescript][javascriptreact][typescriptreact][css][scss][yaml][markdown][json][jsonc][html]": {
 		"editor.defaultFormatter": "biomejs.biome"
 	}
 }
