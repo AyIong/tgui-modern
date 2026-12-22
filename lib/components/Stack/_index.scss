@@ -1,4 +1,6 @@
 .stack {
+	--divider-border: var(--border-width-1) solid var(--border-color);
+
 	display: flex;
 	gap: var(--space-m);
 
@@ -22,8 +24,12 @@
 		}
 	}
 
-	&.zebra > .stack-item:nth-child(odd) {
-		background-color: var(--candystripe-odd);
+	&.zebra {
+		gap: 0;
+
+		> .stack-item:nth-child(odd) {
+			background-color: var(--candystripe-odd);
+		}
 	}
 
 	&.vertical > .stack-divider:not(.hidden) {
