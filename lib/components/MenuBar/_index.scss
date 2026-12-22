@@ -18,7 +18,8 @@
 		border-radius: var(--border-radius-2);
 
 		&:hover,
-		&.selected {
+		&.selected,
+		&[data-highlighted] {
 			background-color: var(--subtle-color);
 			color: var(--text-color);
 		}
@@ -51,7 +52,6 @@
 			--border-width: var(--border-width-1);
 
 			text-wrap: balance;
-			margin: var(--space-s) 0;
 			padding: var(--padding);
 			background-color: fn.oklch-from(background-color, $a: 0.85);
 			border: var(--border-width) solid var(--border-color);
