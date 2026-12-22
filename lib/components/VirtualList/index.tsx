@@ -1,14 +1,13 @@
-import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
-import { useLayoutEffect, useRef } from 'react';
-import { osOptions } from 'tgui-modern/common/constants';
+import { useEffect, useRef } from 'react';
 import { Virtualizer, type VirtualizerHandle, type VirtualizerProps } from 'virtua';
+import { ScrollArea } from '../ScrollArea';
 import type { VirtualListProps } from './types';
 
 export function VirtualList<T>(props: VirtualizerProps<T> & VirtualListProps) {
-	const { children, id, osRef, style, scrollToIndex, ...rest } = props;
+	const { children, id, scrollableRef, style, scrollToIndex, ...rest } = props;
 	const virtualRef = useRef<VirtualizerHandle>(null);
 
-	useLayoutEffect(() => {
+	useEffect(() => {
 		if (scrollToIndex === undefined || scrollToIndex < 0) {
 			return;
 		}
@@ -19,24 +18,10 @@ export function VirtualList<T>(props: VirtualizerProps<T> & VirtualListProps) {
 	}, [scrollToIndex]);
 
 	return (
-		<OverlayScrollbarsComponent
-			ref={osRef}
-			className="virtuallist"
-			style={style}
-			{...osOptions}
-			events={{
-				initialized(os) {
-					if (id) {
-						os.elements().viewport.id = id;
-					}
-				},
-			}}
-		>
-			{children && (
-				<Virtualizer ref={virtualRef} {...rest}>
-					{children}
-				</Virtualizer>
-			)}
-		</OverlayScrollbarsComponent>
+		<ScrollArea ref={scrollableRef} className="virtuallist" style={style} unwrap>
+			<Virtualizer ref={virtualRef} {...rest}>
+				{children}
+			</Virtualizer>
+		</ScrollArea>
 	);
 }

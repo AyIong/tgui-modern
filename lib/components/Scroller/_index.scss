@@ -6,18 +6,6 @@
 	initial-value: transparent;
 }
 
-@property --mask-left {
-	syntax: "<length>";
-	inherits: false;
-	initial-value: 0rem;
-}
-
-@property --mask-right {
-	syntax: "<length>";
-	inherits: false;
-	initial-value: 0rem;
-}
-
 /**
  * NOTE: the parent of Scroller must be relative
  * Because buttons are absolute

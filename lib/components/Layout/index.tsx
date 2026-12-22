@@ -4,13 +4,13 @@
  * @license MIT
  */
 
-import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
 import { type RefObject, useEffect, useState } from 'react';
-import { osOptions, uiRootId } from 'tgui-modern/common/constants';
+import { uiRootId } from 'tgui-modern/common/constants';
 import { isEscape } from 'tgui-modern/common/keys';
 import { classes } from 'tgui-modern/common/react';
 import { computeBoxClassName, computeBoxProps } from 'tgui-modern/common/ui';
 import { ModalHost } from '../Modal';
+import { ScrollArea } from '../ScrollArea';
 import { Toaster } from '../Toast';
 import { LayoutSearch } from './Search';
 import type { LayoutContentProps, LayoutProps } from './types';
@@ -78,13 +78,9 @@ function LayoutContent(props: LayoutContentProps) {
 			<LayoutSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
 			<ModalHost />
 			<Toaster />
-			{disableScroll ? (
-				<div className={classNames}>{children}</div>
-			) : (
-				<OverlayScrollbarsComponent defer className={classNames} {...osOptions}>
-					{children}
-				</OverlayScrollbarsComponent>
-			)}
+			<ScrollArea disabled={disableScroll} className={classNames}>
+				{children}
+			</ScrollArea>
 			<div
 				className="overlays-root"
 				ref={(element) => {

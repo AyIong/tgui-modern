@@ -5,6 +5,7 @@
 	--tab-padding: var(--space-m);
 	--indicator-size: var(--border-width-2);
 
+	flex-shrink: 0;
 	overflow: hidden;
 	position: relative;
 	display: grid;

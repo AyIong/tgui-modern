@@ -40,6 +40,7 @@ export { Popup } from './Popup';
 export { ProgressBar } from './ProgressBar';
 export { RestrictedInput } from './RestrictedInput';
 export { RoundGauge } from './RoundGauge';
+export { ScrollArea } from './ScrollArea';
 export { Scroller } from './Scroller';
 export { Section } from './Section';
 export { Slider } from './Slider';

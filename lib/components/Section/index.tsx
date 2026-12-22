@@ -1,8 +1,7 @@
 import { canRender, classes } from '@common/react';
 import { computeBoxClassName, computeBoxProps } from '@common/ui';
-import { useOverlayScrollbars } from 'overlayscrollbars-react';
-import { useEffect, useRef } from 'react';
-import { osOptions } from 'tgui-modern/common/constants';
+import { useRef } from 'react';
+import { ScrollArea } from '../ScrollArea';
 import type { SectionProps } from './types';
 
 /**
@@ -57,45 +56,6 @@ export function Section(props: SectionProps) {
 
 	const hasTitle = canRender(title) || canRender(buttons);
 	const ourRef = useRef<HTMLDivElement>(null);
-	const [initialize, instance] = useOverlayScrollbars({
-		...osOptions,
-		events: {
-			initialized(os) {
-				if (ref) {
-					ref.current = os.elements().viewport as HTMLDivElement;
-				}
-			},
-			destroyed() {
-				if (ref) {
-					ref.current = ourRef.current;
-				}
-			},
-		},
-	});
-
-	useEffect(() => {
-		const host = ourRef.current;
-		if (!host) {
-			return;
-		}
-
-		if (ref) {
-			ref.current = host;
-		}
-
-		if (scrollable) {
-			// Initialize OS with prepared containers, so it doesn't move React nodes
-			initialize({
-				target: host,
-				elements: {
-					viewport: (host) => host.querySelector('[data-os-viewport]') as HTMLDivElement,
-					content: (viewport) => viewport.querySelector('[data-os-content]') as HTMLDivElement,
-				},
-			});
-		}
-
-		return () => instance()?.destroy();
-	}, [scrollable, ref, initialize, instance]);
 
 	return (
 		<section
@@ -117,27 +77,14 @@ export function Section(props: SectionProps) {
 					{buttons && <div className="right-side">{buttons}</div>}
 				</div>
 			)}
-			<div className={classes('section-content-wrapper')}>
-				<div
-					// That is not really scrollable ref, it'll be used only if section
-					// not scrallable, otherwise it will be replaced with OS viewport ref
-					ref={ourRef}
-					className={classes(
-						'section-content',
-						fitted && 'fitted',
-						noTopPadding && 'no-top-padding',
-					)}
-					onScroll={onScroll}
-				>
-					{scrollable ? (
-						<div data-os-viewport>
-							<div data-os-content>{children}</div>
-						</div>
-					) : (
-						children
-					)}
-				</div>
-			</div>
+			<ScrollArea
+				ref={ourRef}
+				disabled={!scrollable}
+				className={classes('section-content', fitted && 'fitted', noTopPadding && 'no-top-padding')}
+				onScroll={onScroll}
+			>
+				{children}
+			</ScrollArea>
 		</section>
 	);
 }

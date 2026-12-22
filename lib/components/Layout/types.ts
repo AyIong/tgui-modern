@@ -16,7 +16,7 @@ export type LayoutProps = Partial<{
 	ComponentPropsWithRef<'div'>;
 
 export type LayoutContentProps = Partial<{
-	/** Disabled OverlayScrollbars initialization */
+	/** Disabled ScrollArea initialization */
 	disableScroll: boolean;
 }> &
 	ComponentPropsWithoutRef<'div'>;

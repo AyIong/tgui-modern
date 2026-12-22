@@ -33,7 +33,7 @@ All available items, along with their descriptions, are listed below.
 
 | Import                                                  | Description                                                                                                                                           |
 | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@use '~tgui-modern/styles';`                           | Contains necessary CSS variables, overrides/resets for default HTML styles, as well as styling for OverlayScrollbars.                                 |
+| `@use '~tgui-modern/styles';`                           | Contains necessary CSS variables, overrides/resets for default HTML styles.                                                                           |
 | `@use '~tgui-modern/styles/components';`                | Styles for all components, precompiled and minified in tgui-modern.                                                                                   |
 | `@use '~tgui-modern/styles/component/<ComponentName>';` | Component-specific styles. Allows for the targeted import of component styles.                                                                        |
 | `@use '~tgui-modern/styles/functions' as fn;`           | SCSS functions useful for styling. <br> Usage: `color: fn.fg(var(--some-color));` <br> Or: `--some-variable: #{fn.oklch-from(some-color, $a: 0.1)};`  |

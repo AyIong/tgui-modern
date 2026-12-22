@@ -1,6 +1,5 @@
 import { Combobox } from '@base-ui/react';
 import { unit } from '@common/ui';
-import type { OverlayScrollbarsComponentRef } from 'overlayscrollbars-react';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { classes } from 'tgui-modern/common/react';
 import { VirtualList } from '../../VirtualList';
@@ -20,12 +19,12 @@ export function DropdownMenu(props: DropdownMenuProps) {
 	const selectedIndex = getOptionIndex(options, selected);
 	const selectedValue = selected && getOptionValue(selected);
 
+	const scrollRef = useRef<HTMLDivElement | null>(null);
 	const [entryHeight, setEntryHeight] = useState<number>(20); // 20 is fallback
-	// OverlayScrollbars ref, which contains 2 functions. See OS docs
-	const osRef = useRef<OverlayScrollbarsComponentRef>(null);
+
 	// Calculate entry height, to use it for maxHeight
 	useLayoutEffect(() => {
-		const hostElement = osRef.current?.getElement();
+		const hostElement = scrollRef.current;
 		if (!hostElement) {
 			return;
 		}
@@ -42,10 +41,13 @@ export function DropdownMenu(props: DropdownMenuProps) {
 			<Combobox.Empty className={entryClassName}>No options</Combobox.Empty>
 			<Combobox.List>
 				<VirtualList
-					osRef={osRef}
 					data={options}
+					scrollableRef={scrollRef}
 					scrollToIndex={scrollToIndex ?? selectedIndex}
-					style={{ maxHeight: unit(`${getMaxHeight(maxItems, entryHeight)}px`) }}
+					style={{
+						position: 'relative',
+						maxHeight: unit(`${getMaxHeight(maxItems, entryHeight)}px`),
+					}}
 				>
 					{(option: DropdownOption, index: number) => {
 						const optionValue = getOptionValue(option);

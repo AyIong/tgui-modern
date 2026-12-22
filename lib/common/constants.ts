@@ -1,5 +1,3 @@
-import type { OverlayScrollbarsComponentProps } from 'overlayscrollbars-react';
-
 type Gas = {
 	color: string;
 	id: string;
@@ -19,17 +17,6 @@ export const uiRootId = 'layout-root';
 
 // Class name which will be applied if user drag any component that support that
 export const draggingClassName = 'dragging';
-
-// OverlayScrollbars options
-export const osOptions: OverlayScrollbarsComponentProps = {
-	options: {
-		scrollbars: {
-			autoHide: 'leave',
-			autoHideSuspend: true,
-			theme: '',
-		},
-	},
-};
 
 // All game related colors are stored here
 export const COLORS = {

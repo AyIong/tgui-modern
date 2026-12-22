@@ -12,9 +12,6 @@
 @use "functions" as fn;
 
 :root {
-	--scrollbar-thumb: #{fn.oklch-from(primary-color, $a: 0.5)};
-	--scrollbar-track: transparent;
-
 	// MARK: Section
 	--section-background: light-dark(
 		oklch(1 0 0 / 0.66),
@@ -26,27 +23,4 @@
 
 	// MARK: Input
 	--input-border-color: #{fn.oklch-from(border-color, $l: 0.05)};
-}
-
-// MARK: OverlayScrollbar
-[data-overlayscrollbars-contents] {
-	display: flex;
-	flex-direction: column;
-}
-
-.os-scrollbar {
-	--os-size: var(--space-m);
-	--os-padding-axis: var(--space-m);
-	--os-padding-perpendicular: #{fn.rem(1px)};
-
-	/* Scrollbar track */
-	--os-handle-border-radius: var(--border-radius-c);
-	--os-handle-bg: var(--scrollbar-thumb);
-	--os-handle-bg-hover: #{fn.oklch-from(os-handle-bg, $a: 1)};
-	--os-handle-bg-active: var(--os-handle-bg-hover);
-
-	--os-handle-interactive-area-offset: #{fn.rem(3px)};
-	--os-handle-perpendicular-size-hover: calc(
-		var(--os-size) + var(--os-handle-interactive-area-offset)
-	);
 }

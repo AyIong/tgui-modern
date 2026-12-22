@@ -21,6 +21,9 @@
 
 :root {
 	color-scheme: light dark;
+
+	--scrollbar-thumb: #{fn.oklch-from(primary-color, $a: 0.5)};
+	--scrollbar-track: transparent;
 	--layout-image-url: url("tgui-modern/assets/bg-nanotrasen.svg");
 
 	/* Accent colors: Base colors used by default almost everywhere */

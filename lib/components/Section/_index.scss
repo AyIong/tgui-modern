@@ -5,8 +5,8 @@
 	--section-title-color: var(--text-color);
 	--section-title-border-color: var(--primary-color);
 
-	overflow: hidden;
 	box-sizing: border-box;
+	overflow: clip;
 	display: flex;
 	flex-direction: column;
 	flex-shrink: 0;
@@ -19,29 +19,16 @@
 		border: var(--section-border-width) solid var(--section-border-color);
 		border-top-color: fn.oklch-from(section-border-color, $l: 0.05);
 		border-bottom-color: fn.oklch-from(section-border-color, $l: -0.025);
-		border-top-width: 0px;
-		border-bottom-width: 0px;
+		border-radius: var(--section-border-radius);
 		box-shadow: var(--shadow-small) var(--section-shadow-color);
-
-		.stack > &,
-		&:only-of-type,
-		&:first-of-type {
-			border-top-width: var(--section-border-width);
-			border-top-left-radius: var(--section-border-radius);
-			border-top-right-radius: var(--section-border-radius);
-		}
-
-		.stack > &,
-		&:only-of-type,
-		&:last-of-type {
-			border-bottom-width: var(--section-border-width);
-			border-bottom-left-radius: var(--section-border-radius);
-			border-bottom-right-radius: var(--section-border-radius);
-		}
 	}
 
 	&.fill {
 		height: 100%;
+	}
+
+	&.scrollable {
+		flex: 1;
 	}
 
 	&-title {
@@ -54,7 +41,6 @@
 
 		> .left-side {
 			flex: 1;
-			width: 0;
 			overflow: hidden;
 			white-space: nowrap;
 			text-overflow: ellipsis;
@@ -79,19 +65,7 @@
 	}
 
 	&-content {
-		inset: 0;
 		padding: var(--section-padding);
-
-		.fill & {
-			height: 100%;
-		}
-
-		&-wrapper {
-			--wrapper-br: var(--border-radius-3);
-
-			flex: 1;
-			position: relative;
-		}
 
 		&.fitted {
 			padding: 0;
@@ -102,35 +76,11 @@
 		}
 	}
 
-	&.scrollable {
-		flex-shrink: 1;
-
-		> .section-content-wrapper > .section-content {
-			position: absolute;
-			padding: 0;
-
-			// Force scrollbar to respect padding
-			// Prevents last element to be "sticked" to bottom
-			// When scrolled down
-			[data-overlayscrollbars-content] {
-				padding: var(--section-padding);
-			}
-
-			> .os-scrollbar {
-				// Allow to change it only for section
-				--os-handle-bg: var(--section-scrollbar-color, var(--scrollbar-thumb));
-			}
-		}
-	}
-
 	// Nested sections
 	.section {
 		background-color: transparent;
 		border: none;
 		box-shadow: none;
-		// Compensate section-content padding
-		margin-inline: calc(-1 * var(--section-padding));
-		margin-bottom: calc(-1 * var(--section-padding));
 
 		.section-title > .left-side {
 			font-size: fn.rem(14px);
@@ -154,8 +104,8 @@
 
 	> .section-title,
 	> .section-title .left-side,
-	> .section-content-wrapper,
-	> .section-content-wrapper .section-content {
+	> .section-content,
+	> .scrollable .section-content {
 		@include reset();
 	}
 }

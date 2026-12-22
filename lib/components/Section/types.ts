@@ -4,7 +4,35 @@ import type { BoxProps } from '../Box/types';
 export type SectionProps = Partial<{
 	/** If true, fills all available vertical space. */
 	fill: boolean;
-	/** Shows or hides the scrollbar. */
+	/**
+	 * Makes the content inside scrollable.
+	 * To achieve this, the section’s height is expanded,
+	 * however, this also requires placing it within a Stack.
+	 * Or any other flexbox container
+	 * For example:
+	 *
+	 * ```tsx
+	 * <Stack fill>
+	 * 	<Section scrollable>
+	 * 		Section content
+	 * 	</Section>
+	 * </Stack>
+	 * ```
+	 *
+	 * Or you can also wrap it in a `Stack.Item` beforehand.
+	 * However, this behavior is considered deprecated,
+	 * Since it requires an additional `fill` specification.
+	 *
+	 * ```tsx
+	 * <Stack fill>
+	 * 	<Stack.Item grow>
+	 * 		<Section fill scrollable>
+	 * 			Section content
+	 * 		</Section>
+	 * 	</Stack.Item>
+	 * </Stack>
+	 * ```
+	 */
 	scrollable: boolean;
 	/** Title of the section. */
 	title: ReactNode;

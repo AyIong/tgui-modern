@@ -1,0 +1,23 @@
+@property --mask-top {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0rem;
+}
+
+@property --mask-right {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0rem;
+}
+
+@property --mask-bottom {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0rem;
+}
+
+@property --mask-left {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0rem;
+}

@@ -1,24 +1,35 @@
 import { Window } from '@stories/window';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from 'tgui-modern/components/Button/index';
-import { Chart } from 'tgui-modern/components/Chart/index';
 import { Collapsible } from 'tgui-modern/components/Collapsible/index';
 import { Dropdown } from 'tgui-modern/components/Dropdown/index';
 import { FitText } from 'tgui-modern/components/FitText/index';
 import { Icon } from 'tgui-modern/components/Icon/index';
 import { Input } from 'tgui-modern/components/Input/index';
-import { ActionCard, Grid, Modal, openModal } from 'tgui-modern/components/index';
+import { ActionCard, Grid, Modal, Tabs } from 'tgui-modern/components/index';
 import { NoticeBox } from 'tgui-modern/components/NoticeBox/index';
 import { Section } from 'tgui-modern/components/Section/index';
 import { Stack } from 'tgui-modern/components/Stack/index';
 import { toast } from 'tgui-modern/components/Toast/index';
 
 export function Preview() {
+	const [selectedTab, setTab] = useState(1);
 	return (
-		<Window borderless>
+		<Window>
 			<NoticeBox info>Some things can be done, if you do them</NoticeBox>
 			<Window.Content>
-				<Content />
+				<Stack fill vertical>
+					<Tabs>
+						<Tabs.Tab selected={selectedTab === 1} onClick={() => setTab(1)}>
+							Default
+						</Tabs.Tab>
+						<Tabs.Tab selected={selectedTab === 2} onClick={() => setTab(2)}>
+							Scroll Test
+						</Tabs.Tab>
+					</Tabs>
+					{selectedTab === 1 && <Content />}
+					{selectedTab === 2 && <ScrollTest />}
+				</Stack>
 			</Window.Content>
 		</Window>
 	);
@@ -30,6 +41,14 @@ for (let i = 0; i < 1000; i++) {
 		displayText: `Item ${i}`,
 		value: `item-${i}`,
 	});
+}
+
+function ScrollTest() {
+	return (
+		<Section fill scrollable>
+			<Stack width={100} height={100} />
+		</Section>
+	);
 }
 
 function Content() {
@@ -68,31 +87,6 @@ function Content() {
 							startIcon={{ animation: 'fade', name: 'gamepad' }}
 							tooltip="This is a tooltip"
 							onClick={() => setModalOpen(true)}
-							onRightClick={() =>
-								openModal({
-									width: 17.5,
-									height: 20,
-									title: 'Some Title',
-									content: (
-										<Stack fill>
-											<Stack.Item grow>
-												<Section fill>
-													<Button>Button</Button>
-													<Button>Button</Button>
-													<Button>Button</Button>
-												</Section>
-											</Stack.Item>
-											<Stack.Item grow>
-												<Section fill>
-													<Button>Button</Button>
-													<Button>Button</Button>
-													<Button>Button</Button>
-												</Section>
-											</Stack.Item>
-										</Stack>
-									),
-								})
-							}
 						>
 							Button
 						</Button>
@@ -118,41 +112,6 @@ function Content() {
 							<Icon name="circle-o" size={2} />
 							<Icon name="book" />
 						</Icon.Stack>
-					</Stack.Item>
-					<Stack.Item>
-						<Chart height="64px">
-							<Chart.Line
-								data={[
-									[0, 50],
-									[10, 55],
-									[20, 48],
-									[30, 60],
-									[40, 52],
-									[50, 65],
-									[60, 58],
-									[70, 70],
-									[80, 62],
-									[90, 75],
-									[100, 68],
-								]}
-							/>
-							<Chart.Line
-								color="red"
-								data={[
-									[0, 68],
-									[10, 75],
-									[20, 62],
-									[30, 70],
-									[40, 58],
-									[50, 65],
-									[60, 52],
-									[70, 60],
-									[80, 48],
-									[90, 55],
-									[100, 50],
-								]}
-							/>
-						</Chart>
 					</Stack.Item>
 				</Stack>
 				<Section title="Second section">
