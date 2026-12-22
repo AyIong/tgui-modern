@@ -34,7 +34,12 @@ export function Popup(props: PopupProps) {
 	const trigger: ReactElement = isValidElement(children) ? children : <span>{children}</span>;
 	return (
 		<Popover.Root open={open} onOpenChange={onOpenChange}>
-			<Popover.Trigger openOnHover={openOnHover} delay={popupOpenDelay} render={trigger} />
+			<Popover.Trigger
+				nativeButton={false}
+				openOnHover={openOnHover}
+				delay={popupOpenDelay}
+				render={trigger}
+			/>
 			<Popover.Portal container={portalRootRef}>
 				<Popover.Positioner side={position} sideOffset={popupOffset}>
 					<Popover.Popup
