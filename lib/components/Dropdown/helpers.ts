@@ -5,7 +5,7 @@ export enum DIRECTION {
 	Previous = 'previous',
 }
 
-export const maxItemsDefault = 10;
+export const maxItemsDefault = 9;
 export const maxItemsLimit = 20;
 export const entryClassName = 'dropdown-menu-entry';
 export const entryClassNames = ['dropdown-menu-entry', 'button', 'transparent', 'pal-primary'];
