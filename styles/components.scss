@@ -23,4 +23,8 @@
 
 	// MARK: Input
 	--input-border-color: #{fn.oklch-from(border-color, $l: 0.05)};
+
+	// MARK: Divider
+	--divider-border: calc(var(--border-width-1) * var(--size, 1)) solid
+	var(--border-color);
 }
