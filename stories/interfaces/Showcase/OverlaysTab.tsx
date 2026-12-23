@@ -1,11 +1,9 @@
 import { useState } from 'react';
 import { CSS_COLORS } from 'tgui-modern/common/constants';
 import {
-	Box,
 	Button,
 	Dimmer,
 	Modal,
-	openModal,
 	Section,
 	Stack,
 	Tooltip,
@@ -50,7 +48,7 @@ export function OverlaysTab() {
 				<Popup content={<Section title="Click popup">Content</Section>}>
 					<Button>Click</Button>
 				</Popup>
-				<Popup openOnHover content={<Section title="Popup floating">Content</Section>}>
+				<Popup openOnHover content={<Section title="Popup">Content</Section>}>
 					<Button>Hover</Button>
 				</Popup>
 				<Stack>
@@ -91,30 +89,35 @@ export function OverlaysTab() {
 				))}
 			</Group>
 			<Group title="Modal / Dimmer">
-				<Button onClick={() => setModalOpen(true)}>Static modal</Button>
-				<Button
-					onClick={() =>
-						openModal({
-							title: 'Modal title',
-							width: 17.5,
-							height: 12,
-							content: <Box p={1}>Modal content</Box>,
-						})
-					}
+				<Button onClick={() => setModalOpen(true)}>Manual controlled state</Button>
+				<Modal
+					width={20}
+					height={10}
+					title="Opened with trigger"
+					footer={<Button>Do Something</Button>}
+					trigger={<Button>Modal trigger</Button>}
 				>
-					openModal()
-				</Button>
+					Nice job!
+				</Modal>
+				<Modal title="First modal" trigger={<Button>Nested</Button>}>
+					<br /> <br />
+					<Modal title="Second modal" trigger={<Button>Open another</Button>}>
+						Modal inside modal
+						<Modal title="Third modal" trigger={<Button>Open another</Button>}>
+							Modal inside modal
+						</Modal>
+					</Modal>
+				</Modal>
+				<Modal trigger={<Button>No title</Button>}>There is only content...</Modal>
 				<Button selected={dimmed} onClick={() => setDimmed(!dimmed)}>
 					Dimmer
 				</Button>
-				{modalOpen && (
-					<Modal>
-						<Stack align="center">
-							<Stack.Item>Static modal</Stack.Item>
-							<Button startIcon="times" onClick={() => setModalOpen(false)} />
-						</Stack>
-					</Modal>
-				)}
+				<Modal isOpen={modalOpen} onOpenChange={(open) => setModalOpen(open)}>
+					<Stack align="center">
+						<Stack.Item>Static modal</Stack.Item>
+						<Button startIcon="times" onClick={() => setModalOpen(false)} />
+					</Stack>
+				</Modal>
 				{dimmed && <Dimmer onClick={() => setDimmed(false)}>Click to hide</Dimmer>}
 			</Group>
 		</>

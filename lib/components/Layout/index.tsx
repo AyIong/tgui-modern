@@ -9,7 +9,6 @@ import { uiRootId } from 'tgui-modern/common/constants';
 import { isEscape } from 'tgui-modern/common/keys';
 import { classes } from 'tgui-modern/common/react';
 import { computeBoxClassName, computeBoxProps } from 'tgui-modern/common/ui';
-import { ModalHost } from '../Modal';
 import { ScrollArea } from '../ScrollArea';
 import { Toaster } from '../Toast';
 import { LayoutSearch } from './Search';
@@ -47,6 +46,7 @@ export function Layout(props: LayoutProps) {
 }
 
 export const portalRootRef: RefObject<HTMLElement | null> = { current: null };
+
 function LayoutContent(props: LayoutContentProps) {
 	const { children, className, disableScroll } = props;
 	const [searchOpen, setSearchOpen] = useState(false);
@@ -76,7 +76,6 @@ function LayoutContent(props: LayoutContentProps) {
 		<div id={uiRootId} className="layout-content-wrapper">
 			<div className="layout-background" />
 			<LayoutSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
-			<ModalHost />
 			<Toaster />
 			<ScrollArea disabled={disableScroll} className={classNames}>
 				{children}

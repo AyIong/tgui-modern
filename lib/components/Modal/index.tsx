@@ -1,92 +1,94 @@
-import { useSyncExternalStore } from 'react';
-import { CSSTransition, TransitionGroup } from 'react-transitioning';
+import { Dialog } from '@base-ui/react/dialog';
+import { classes } from 'tgui-modern/common/react';
+import { computeBoxClassName, computeBoxProps } from 'tgui-modern/common/ui';
 import { Button } from '../Button';
-import { ModalBase } from './ModalStatic';
-import type { ModalEntry, OpenModalProps } from './types';
+import { Dimmer } from '../Dimmer';
+import { portalRootRef } from '../Layout';
+import type { ModalProps } from './types';
 
-let entries: ModalEntry[] = [];
-let nextId = 0;
-const listeners = new Set<() => void>();
+/**
+ * ## Modal
+ *
+ * A themed modal for user interaction or info.
+ * Can be placed whenever you want, it always be
+ * teleported to layout-root, over all content.
+ *
+ * It also dynamically adjusts its own size to fit the content
+ * you're trying to display.
+ *
+ * Usage:
+ *
+ * ```tsx
+ * // Default
+ * <Modal
+ * 	title="Optional title"
+ * 	footer="Optional footer"
+ * 	trigger={<Button>Any React element.</Button>}
+ * >
+ * 	Any content
+ * </Modal>
+ *
+ * // Manual state control
+ * const [openModal, setOpenModal] = useState(false);
+ * <Button onClick={() => setOpenModal(true)}>
+ * 	Open modal
+ * </Button>
+ *
+ * // If you didn't put close button inside
+ * // or onOpenChange with change state function
+ * // Modal cannot be closed
+ * <Modal
+ * 	title="Optional title"
+ * 	footer="Optional footer"
+ * 	onOpenChange={(open) => setOpenModal(open)}
+ * >
+ * 	Any content
+ * 	<Button onClick={() => setOpenModal(false}>
+ * 		Close modal
+ * 	</Button>
+ * </Modal>
+ * ```
+ */
+export function Modal(props: ModalProps) {
+	const { children, className, trigger, isOpen, title, footer, onOpenChange, ...rest } = props;
 
-function emit() {
-	for (const listener of listeners) listener();
-}
-function subscribe(listener: () => void) {
-	listeners.add(listener);
-	return () => {
-		listeners.delete(listener);
-	};
-}
-function getSnapshot() {
-	return entries;
-}
-
-export function closeModal(id: number) {
-	entries = entries.filter((entry) => entry.id !== id);
-	emit();
-}
-
-export function openModal(props: OpenModalProps) {
-	if (!props.content) {
-		return;
-	}
-
-	const id = nextId++;
-	entries = [...entries, { id, props }];
-	emit();
-	return () => closeModal(id);
-}
-
-function OpenedModal(props: OpenModalProps & { modalId: number; isTop: boolean }) {
-	const { modalId, isTop, title, content, onEnter, onEscape, ...rest } = props;
-	const close = () => closeModal(modalId);
-
-	return (
-		<ModalBase
-			{...rest}
-			onEnter={
-				isTop
-					? () => {
-							close();
-							onEnter?.(onEnter);
-						}
-					: undefined
-			}
-			onEscape={
-				isTop
-					? () => {
-							close();
-							onEscape?.(onEnter);
-						}
-					: undefined
-			}
-		>
-			<div className="modal-header">
-				<div className="modal-header--title">{title}</div>
+	const closeButton = trigger && (
+		<Dialog.Close
+			nativeButton={false}
+			render={
 				<Button
-					className="modal-header--button"
+					className={classes('modal-header--button', !title && 'outside')}
 					variant="outlined"
 					startIcon="times"
 					tooltip="Close"
-					onClick={close}
 				/>
-			</div>
-			<div className="modal-content">{content}</div>
-		</ModalBase>
+			}
+		/>
 	);
-}
 
-export function ModalHost() {
-	const modals = useSyncExternalStore(subscribe, getSnapshot);
 	return (
-		<TransitionGroup appear exit duration={200}>
-			{modals.map(({ id, props }, index) => (
-				<CSSTransition key={id} classNames="modal-wrapper modal">
-					<div>
-						<OpenedModal modalId={id} isTop={index === modals.length - 1} {...props} />
-					</div>
-				</CSSTransition>
-			))}
-		</TransitionGroup>
+		<Dialog.Root open={isOpen} onOpenChange={onOpenChange}>
+			{trigger && <Dialog.Trigger nativeButton={false} render={trigger} />}
+			<Dialog.Portal container={portalRootRef}>
+				<Dialog.Backdrop render={<Dimmer className="modal-dimmer" />} />
+				<Dialog.Viewport>
+					<Dialog.Popup
+						className={classes('modal', className, computeBoxClassName(rest))}
+						{...computeBoxProps(rest)}
+					>
+						{title ? (
+							<div className="modal-header">
+								<div className="modal-header--title">{title}</div>
+								{closeButton}
+							</div>
+						) : (
+							closeButton
+						)}
+						<div className="modal-content">{children}</div>
+						{footer && <div className="modal-footer">{footer}</div>}
+					</Dialog.Popup>
+				</Dialog.Viewport>
+			</Dialog.Portal>
+		</Dialog.Root>
 	);
 }

@@ -2,50 +2,66 @@
 
 .modal {
 	--max-size: calc(100% - var(--space-xxl));
-	--border-radius: var(--border-radius-2);
+	--border: var(--border-width-1) solid var(--border-color);
 
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	translate: -50% -50%;
 	display: flex;
 	flex-direction: column;
 	max-width: var(--max-size);
 	max-height: var(--max-size);
 	background-color: var(--background-color);
-	border: var(--border-width-1) solid var(--border-color);
-	border-radius: var(--border-radius);
+	border: var(--border);
+	border-radius: var(--border-radius-3);
+	filter: brightness(calc(1 - var(--nested-dialogs) * 0.33));
 	box-shadow: var(--shadow-medium) var(--shadow-color);
 	transition-duration: var(--transition-time-medium);
-	transition-property: transform, opacity;
+	transition-property: transform, opacity, filter;
 
-	&-wrapper {
-		position: absolute;
-		inset: 0;
-		z-index: var(--index-modal);
+	&[data-starting-style],
+	&[data-ending-style] {
+		opacity: 0;
+		transform: translateY(var(--space-l));
 	}
 
 	&-dimmer {
-		transition: background-color var(--transition-time-medium);
+		transition: opacity var(--transition-time-medium);
+		z-index: 0;
+
+		&[data-starting-style],
+		&[data-ending-style] {
+			opacity: 0;
+		}
 	}
 
 	&-header {
 		display: flex;
 		align-items: center;
-		gap: var(--space-ml);
-		padding: var(--space-xs) var(--space-sm) var(--space-s) var(--space-ml);
+		padding: var(--space-sm);
+		padding-left: 0;
 		background-color: var(--section-background);
 		color: fn.fg(var(--color-label));
-		border-bottom: var(--border-width-1) solid var(--border-color);
-		border-radius: var(--border-radius) var(--border-radius) 0 0;
+		border-bottom: var(--border);
 
 		&--title {
 			flex: 1;
-			font-weight: bold;
 			font-size: fn.em(14px);
-			align-content: center;
-			min-height: var(--base-height);
+			font-weight: bold;
+			margin: 0 var(--space-ml);
+		}
+
+		&--button {
+			&.outside {
+				position: absolute;
+				top: calc(-75% - var(--space-m));
+				right: 0;
+			}
 		}
 	}
 
 	&-content {
-		user-select: text;
 		position: relative;
 		flex: 1;
 		padding: var(--space-m);
@@ -53,37 +69,18 @@
 		transition-duration: var(--transition-time-medium);
 		transition-delay: var(--transition-time-fast);
 		transform-origin: top;
-	}
 
-	// React Animations
-	&-appear,
-	&-enter,
-	&-exit-active {
-		.modal-dimmer {
-			background-color: transparent;
-
-			.modal {
-				opacity: 0;
-				transform: translateY(var(--space-l));
-
-				&-content {
-					opacity: 0;
-					transform: scale(1.25);
-				}
-			}
+		[data-starting-style] &,
+		[data-ending-style] & {
+			opacity: 0;
+			transform: scale(1.2);
 		}
 	}
 
-	&-appear-active,
-	&-enter-active {
-		.modal-dimmer {
-			background-color: var(--dimmer-background);
-
-			.modal,
-			.modal-content {
-				opacity: 1;
-				transform: none;
-			}
-		}
+	&-footer {
+		display: flex;
+		padding: var(--space-sm);
+		background-color: var(--section-background);
+		border-top: var(--border);
 	}
 }

@@ -75,14 +75,6 @@ function Content() {
 				title="Section title"
 				buttons={
 					<>
-						{modalOpen && (
-							<Modal>
-								<Stack>
-									<Button startIcon="times" onClick={() => setModalOpen(false)} />
-									<Stack.Item>Poor Content</Stack.Item>
-								</Stack>
-							</Modal>
-						)}
 						<Button
 							startIcon={{ animation: 'fade', name: 'gamepad' }}
 							tooltip="This is a tooltip"
