@@ -137,3 +137,8 @@ test('rules: variable targets are custom properties', () => {
 		if (typeof to === 'string') assert.match(to, /^--[a-z0-9-]+$/, from);
 	}
 });
+
+test('Floating -> popup, lowercase classes are not touched', () => {
+	const { code } = run('.Floating { a: b; }\n.floating { c: d; }\n');
+	assert.equal(code, '.popup { a: b; }\n.floating { c: d; }\n');
+});

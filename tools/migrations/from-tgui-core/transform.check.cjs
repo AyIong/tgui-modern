@@ -99,3 +99,68 @@ test('--componentSources handles local barrels', () => {
 	const out = run(source, { componentSources: '^\\.\\./components$' });
 	assert.ok(out.includes('startIcon="x"'));
 });
+
+test('Popper -> Popup', () => {
+	const out = run(
+		`${imp('Popper')}export const a = <><Popper isOpen={o} placement="bottom-start" baseZIndex={5} onClickOutside={close} content="x"><b /></Popper><Popper isOpen placement="top" onClickOutside={() => set(open)} content="x" /><Popper isOpen placement={p} content="x" /></>;\n`,
+	);
+	assert.ok(out.includes('Popup'));
+	assert.ok(!out.includes('<Popper'));
+	assert.ok(!out.includes('baseZIndex'));
+	assert.ok(out.includes('isOpen={o}'));
+	assert.ok(out.includes('position="bottom" align="start"'));
+	assert.ok(out.includes('onOpenChange={open => !open && close()}'));
+	assert.ok(out.includes('position="top"'));
+	assert.ok(out.includes('onOpenChange={nextOpen => !nextOpen && (() => set(open))()}'));
+	assert.equal((out.match(/TODO\(tgui-modern\)/g) || []).length, 1);
+	assert.equal(run(out), undefined);
+});
+
+test('Floating -> Popup (also in files without tgui-core)', () => {
+	const source = [
+		"import { Button, Floating } from 'tgui-modern/components';",
+		'export const a = (',
+		'	<Floating',
+		'		handleOpen={o}',
+		'		hoverOpen',
+		'		placement="top-end"',
+		'		contentClasses="x"',
+		'		contentStyles={{ a: 1 }}',
+		'		contentAutoWidth',
+		'		contentOffset={4}',
+		'		animationDuration={0}',
+		'		hoverDelay={1}',
+		'		closeAfterInteract',
+		'		onMounted={f}',
+		'		onOpenChange={g}',
+		'		content="c"',
+		'	>',
+		'		<Button color="transparent" />',
+		'	</Floating>',
+		');',
+		'',
+	].join('\n');
+	const out = run(source);
+	assert.ok(out.includes("import { Button, Popup } from 'tgui-modern/components'"));
+	assert.ok(out.includes('<Popup'));
+	assert.ok(out.includes('open={o}'));
+	assert.ok(out.includes('openOnHover'));
+	assert.ok(out.includes('position="top"') && out.includes('align="end"'));
+	assert.ok(out.includes('className="x"'));
+	assert.ok(out.includes('style={{ a: 1 }}'));
+	assert.ok(out.includes('autoWidth'));
+	assert.ok(out.includes('onOpenChange={g}'));
+	for (const gone of [
+		'contentOffset',
+		'animationDuration',
+		'hoverDelay',
+		'closeAfterInteract',
+		'onMounted',
+	]) {
+		assert.ok(!out.includes(gone), gone);
+	}
+	// other components of an already migrated file are left alone
+	assert.ok(out.includes('<Button color="transparent" />'));
+	assert.ok(!out.includes('TODO'));
+	assert.equal(run(out), undefined);
+});

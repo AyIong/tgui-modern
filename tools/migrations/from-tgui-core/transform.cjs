@@ -539,6 +539,60 @@ module.exports = function transformer(file, api, options) {
 		markChanged();
 	}
 
+	/**
+	 * Popper / Floating -> Popup:
+	 * - `placement="bottom-start"` -> `position="bottom" align="start"`
+	 * - `onClickOutside={fn}` -> `onOpenChange={(open) => !open && fn()}`
+	 */
+	function migratePopper(opening, path) {
+		const placement = getAttr(opening, 'placement');
+		if (placement) {
+			const expr = valueExpr(placement);
+			if (isFalseExpr(expr)) {
+				removeAttr(opening, 'placement');
+				markChanged();
+				return migratePopperOutside(opening);
+			}
+			const match = isStringLiteral(expr)
+				? expr.value.match(/^(top|bottom|left|right)(?:-(start|end))?$/)
+				: null;
+			if (match) {
+				removeAttr(opening, 'placement');
+				opening.attributes.push(jsxStringAttr('position', match[1]));
+				if (match[2]) opening.attributes.push(jsxStringAttr('align', match[2]));
+				markChanged();
+			} else {
+				addTodo(path, 'Popup: `placement` -> `position` (side) + `align` (start | end).');
+			}
+		}
+		migratePopperOutside(opening);
+	}
+
+	function migratePopperOutside(opening) {
+		const outside = getAttr(opening, 'onClickOutside');
+		if (outside) {
+			const handler = valueExpr(outside);
+			const usesOpen =
+				(handler.type === 'Identifier' && handler.name === 'open') ||
+				j(handler).find(j.Identifier, { name: 'open' }).size() > 0;
+			const param = j.identifier(usesOpen ? 'nextOpen' : 'open');
+			const body = j.logicalExpression(
+				'&&',
+				j.unaryExpression('!', j.identifier(param.name)),
+				j.callExpression(handler, []),
+			);
+			replaceAttr(
+				opening,
+				'onClickOutside',
+				j.jsxAttribute(
+					j.jsxIdentifier('onOpenChange'),
+					j.jsxExpressionContainer(j.arrowFunctionExpression([param], body)),
+				),
+			);
+			markChanged();
+		}
+	}
+
 	/** Collapsible `icon` / `sideIcon` -> `endIcon` */
 	function migrateCollapsibleIcons(opening, path) {
 		for (const name of ['icon', 'sideIcon']) {
@@ -994,6 +1048,7 @@ module.exports = function transformer(file, api, options) {
 		}
 		if (canonical === 'Dropdown') migrateDropdownFluid(opening, path);
 		if (canonical === 'Collapsible') migrateCollapsibleIcons(opening, path);
+		if (canonical === 'Popper' || canonical === 'Floating') migratePopper(opening, path);
 		if (rules.MENUBAR_ITEMS.includes(canonical)) renameMenuBarItem(el, opening);
 		if (canonical === 'Dialog.Button') migrateDialogButton(path, el, opening);
 

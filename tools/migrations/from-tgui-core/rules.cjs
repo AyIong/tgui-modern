@@ -19,7 +19,9 @@ const HOOKS_PATH = 'tgui-modern/hooks';
 const COMPONENT_RENAMES = {
 	Flex: 'Stack',
 	Dialog: 'Modal',
-	Popper: 'Floating',
+	Popper: 'Popup',
+	/** tgui-modern component, replaced by Popup (files already migrated by an older version). */
+	Floating: 'Popup',
 };
 
 /** Components that have no automatic replacement. */
@@ -50,8 +52,14 @@ const REMOVED_NAMED_IMPORTS = {
 /** Simple 1:1 prop renames. Key = canonical component name. */
 const PROP_RENAMES = {
 	Section: { container_id: 'containerId' },
+	Floating: {
+		contentClasses: 'className',
+		contentStyles: 'style',
+		contentAutoWidth: 'autoWidth',
+		handleOpen: 'open',
+		hoverOpen: 'openOnHover',
+	},
 	'Button.Confirm': { confirmContent: 'confirmedContent', confirmIcon: 'confirmedIcon' },
-	Popper: { isOpen: 'handleOpen' },
 };
 
 /**
@@ -85,11 +93,6 @@ const PROP_TODOS = {
 		strokeColor: 'Chart.Line `strokeColor` -> `color` (CssColors, not an arbitrary string).',
 		fillColor: 'Chart.Line `fillColor` was removed.',
 	},
-	Popper: {
-		onClickOutside:
-			'Popper -> Floating: `onClickOutside` -> `onOpenChange={(open) => !open && ...}`; check behaviour.',
-		baseZIndex: 'Popper -> Floating: `baseZIndex` was removed.',
-	},
 };
 
 /** Elements that need attention regardless of props. */
@@ -115,6 +118,19 @@ const PROP_REMOVE = {
 	Tabs: ['scrollable'],
 	'Button.Confirm': ['confirmColor'],
 	'MenuBar.Dropdown': ['entry'],
+	Popper: ['baseZIndex'],
+	Floating: [
+		'contentOffset',
+		'animationDuration',
+		'hoverDelay',
+		'hoverSafePolygon',
+		'allowedInsideClasses',
+		'allowedOutsideClasses',
+		'preventPortal',
+		'stopChildPropagation',
+		'closeAfterInteract',
+		'onMounted',
+	],
 	Knob: ['animated', 'stepPixelSize'],
 	Slider: ['animated', 'stepPixelSize'],
 	NumberInput: ['animated', 'stepPixelSize'],
