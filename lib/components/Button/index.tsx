@@ -76,6 +76,7 @@ export function ButtonContainer(props: ButtonBaseProps) {
 				variant || 'filled',
 				fluid && 'fluid',
 				disabled && 'disabled',
+				selected && 'selected',
 				colorClassName(selected ? 'good' : color),
 				computeBoxClassName(rest),
 			)}

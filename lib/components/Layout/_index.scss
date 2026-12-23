@@ -29,6 +29,7 @@
 		width: stretch;
 
 		&-wrapper {
+			container: layout-root / inline-size;
 			overflow: clip;
 			position: relative;
 			flex: 1;

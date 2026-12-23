@@ -69,7 +69,7 @@
 	color: fn.oklch-from(fg-color, $c: -0.125, $a: 0.9);
 
 	&:hover,
-	&.pal-good {
+	&.selected {
 		background-color: var(--background-hover);
 		color: fn.oklch-from(fg-color, $l-light: 0.05);
 		transition-duration: 0s;

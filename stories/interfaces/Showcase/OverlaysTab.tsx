@@ -87,6 +87,37 @@ export function OverlaysTab() {
 						{color}
 					</Button>
 				))}
+
+				<Button
+					onClick={() =>
+						toast({ title: 'Default toast', content: <Button fluid height={Math.random() * 10} /> })
+					}
+				>
+					Random height
+				</Button>
+				<Button
+					onClick={() =>
+						toast({
+							duration: 0,
+							title: 'Toast title',
+							content: (
+								<>
+									Some content <br />
+									And Some more content
+								</>
+							),
+							icon: { name: 'check' },
+							buttons: (
+								<>
+									<Button>First</Button>
+									<Button>Second</Button>
+								</>
+							),
+						})
+					}
+				>
+					All content
+				</Button>
 			</Group>
 			<Group title="Modal / Dimmer">
 				<Button onClick={() => setModalOpen(true)}>Manual controlled state</Button>

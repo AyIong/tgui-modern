@@ -117,10 +117,11 @@
 
 	/* Indexes */
 	--index-tooltip: 10000; // Yeah, it must be higher than everything
-	--index-titlebar: 100;
-	--index-layout-search: 95;
-	--index-popup: 90;
-	--index-modal: 85;
+	--index-titlebar: 120;
+	--index-layout-search: 115;
+	--index-toaster: 110;
+	--index-popup: 105;
+	--index-modal: 100;
 
 	/* Other */
 	--pi: 3.1416;

@@ -50,7 +50,7 @@ export { Tabs } from './Tabs';
 export { TextArea } from './TextArea';
 export { TimeDisplay } from './TimeDisplay';
 export { TitleBar } from './TitleBar';
-export { toast } from './Toast';
+export { toast, toastManager } from './Toast';
 export { Tooltip } from './Tooltip';
 export { TrackOutsideClicks } from './TrackOutsideClicks';
 export { VirtualList } from './VirtualList';

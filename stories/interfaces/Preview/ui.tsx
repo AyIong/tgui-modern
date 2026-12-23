@@ -6,7 +6,7 @@ import { Dropdown } from 'tgui-modern/components/Dropdown/index';
 import { FitText } from 'tgui-modern/components/FitText/index';
 import { Icon } from 'tgui-modern/components/Icon/index';
 import { Input } from 'tgui-modern/components/Input/index';
-import { ActionCard, Grid, Modal, Tabs } from 'tgui-modern/components/index';
+import { ActionCard, Grid, Tabs } from 'tgui-modern/components/index';
 import { NoticeBox } from 'tgui-modern/components/NoticeBox/index';
 import { Section } from 'tgui-modern/components/Section/index';
 import { Stack } from 'tgui-modern/components/Stack/index';

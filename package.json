@@ -36,7 +36,6 @@
 		"@uidotdev/usehooks": "^2.4.1",
 		"clsx": "^2.1.1",
 		"es-toolkit": "^1.54.0",
-		"react-hot-toast": "^2.6.1",
 		"react-transitioning": "^1.0.9",
 		"react-zoom-pan-pinch": "^4.4.0",
 		"virtua": "^0.56.0"

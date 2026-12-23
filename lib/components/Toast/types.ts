@@ -18,8 +18,10 @@ export type ToastProps = {
 	className: string;
 	/**
 	 * Determies how long toast will be visible,
-	 * until auto-dismiss in ms.
-	 * Defauilt is 5000 - 5s
+	 * until auto-dismiss in seconds.
+	 * Defauilt is 5s
 	 */
 	duration: number;
 }>;
+
+export type ToastData = Pick<ToastProps, 'className' | 'buttons' | 'icon' | 'color'>;

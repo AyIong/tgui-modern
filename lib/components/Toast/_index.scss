@@ -1,154 +1,141 @@
 /** biome-ignore-all lint/style/noDescendingSpecificity: <Overrides used for animations> */
 @use "@styles/functions" as fn;
 
-@keyframes toast-countdown {
-	from {
-		transform: scaleX(100%);
-	}
-	to {
-		transform: scaleX(0%);
-	}
-}
-
 .toaster {
 	--indent: var(--space-m);
 	--padding: calc(var(--indent) * 2);
+	--timer-size: var(--space-xs);
+	--title-font-size: #{fn.em(16px)};
 
 	position: absolute;
 	inset: var(--indent) var(--indent) auto auto;
-	display: grid;
-	align-items: end;
-	padding: 0 0 var(--padding) var(--padding);
-	width: min(100%, fn.rem(200px));
-	z-index: 999;
-
-	&.empty {
-		padding: 0;
-	}
-
-	&.paused .toast {
-		--toast-offset: calc(100% + var(--space-m));
-		--toast-scale: 1;
-
-		&-inner {
-			--toast-scale-delay: calc(var(--toast-transition) * 0.5);
-		}
-
-		&-progress {
-			animation-play-state: paused;
-		}
-
-		&:not(.off-limit):not(.hidden) {
-			--toast-opacity: 1;
-
-			@starting-style {
-				--toast-opacity: 0;
-			}
-		}
-	}
+	z-index: var(--index-toaster);
 }
 
 .toast {
-	--toast-indent: var(--space-m);
-	--toast-progress-height: var(--border-width-2);
-	--toast-offset: calc(var(--space-l) + var(--toast-progress-height));
-	--toast-scale: calc(1 - var(--index) * 0.1);
-	--toast-opacity: calc(1 - var(--index) * 0.35);
-	--toast-transition: var(--transition-time-medium);
-	--toast-scale-delay: 0s;
+	--background: #{color-mix(fn.bg(var(--bg-color)), var(--background-color) 85%)};
+	--scale: calc(1 - var(--toast-index) * 0.1);
+	--shrink: calc(1 - var(--scale));
+	--height: var(--toast-frontmost-height, var(--toast-height));
+	--toast-translate-y: calc(var(--indent) * 1.5 * var(--toast-index));
 
-	grid-area: 1 / 1;
+	position: absolute;
+	top: 0;
+	right: 0;
 	display: flex;
-	height: 100%;
-	transform: translateY(calc(var(--toast-offset) * var(--index)));
-	transition: transform var(--toast-transition);
-	z-index: calc(-1 * var(--index));
+	flex-direction: column;
+	width: min(100cqw, fn.rem(220px));
+	height: var(--height);
+	padding: calc(var(--indent) * 1.25);
+	background-color: var(--background);
+	border: var(--border-width-1) solid fn.oklch-from(fg-color, $a: 0.2);
+	border-radius: var(--border-radius-2);
+	box-shadow: var(--shadow-medium) var(--shadow-color);
+	transform: translateY(var(--toast-translate-y)) translateX(var(--toast-translate-x, 0))
+		scale(var(--scale));
+	transform-origin: bottom;
+	transition-property: transform, opacity, height;
+	transition-duration: var(--transition-time-medium);
+	z-index: calc(-1 * var(--toast-index));
+
+	&.has-timer {
+		padding-bottom: calc(var(--indent) + var(--timer-size) * 2);
+	}
+
+	&[data-starting-style],
+	&[data-ending-style] {
+		--toast-translate-x: 100%;
+		opacity: 0;
+	}
+
+	&[data-expanded] {
+		--scale: 1;
+		--toast-translate-y: calc(var(--toast-offset-y) + var(--toast-index) * var(--indent));
+		height: var(--toast-height);
+	}
+
+	&[data-limited] {
+		opacity: 0;
+	}
+
+	&:after {
+		content: "";
+		position: absolute;
+		inset: 0 0 calc(-1 * var(--indent) - 1px) 0;
+		z-index: -1;
+	}
 
 	&-inner {
-		flex: 1;
 		display: flex;
-		flex-direction: column;
-		opacity: var(--toast-opacity);
-		gap: var(--toast-indent);
-		padding: var(--toast-indent);
-		background-color: color-mix(fn.oklch-from(background-color, $a: 0.85) 85%, var(--bg-color) 15%);
-		border: var(--border-width-1) solid fn.oklch-from(bg-color, $a: 0.33);
-		border-radius: var(--border-radius-3);
-		box-shadow: var(--shadow-medium) var(--shadow-color);
-		transform: scale(var(--toast-scale));
-		transform-origin: bottom;
-		backdrop-filter: var(--blur-medium);
-		transition:
-			transform var(--toast-transition) ease var(--toast-scale-delay),
-			opacity var(--toast-transition),
-			visibility var(--toast-transition);
+		align-items: flex-start;
+		gap: var(--indent);
+		transition: opacity var(--transition-time-fast);
 
-		// Toast appears
-		@starting-style {
-			--toast-opacity: 0;
-			transform-origin: right;
-			transform: translateX(50%);
+		&:not(.first) {
+			opacity: 0;
+		}
+
+		[data-expanded] & {
+			opacity: 1;
 		}
 	}
 
+	&-close {
+		--margin: calc(-1 * var(--space-s));
+		margin: var(--margin) var(--margin) 0 0;
+	}
+
 	&-icon {
-		align-content: center;
-		height: var(--base-height);
+		font-size: var(--title-font-size);
 	}
 
 	&-content {
 		flex: 1;
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-xs);
-
-		&--wrapper {
-			flex: 1;
-			display: flex;
-			gap: var(--toast-indent);
-			padding-left: var(--space-s);
-
-			&.has-icon {
-				padding: 0;
-			}
-		}
+		gap: var(--indent);
 
 		&--title {
-			display: flex;
-			gap: var(--toast-indent);
+			font-weight: bold;
+			font-size: var(--title-font-size);
+		}
 
-			> .title {
-				flex: 1;
-				display: flex;
-				align-items: center;
-				font-weight: bold;
-				color: var(--fg-color);
-			}
+		&--description {
+			line-height: 1.25em;
 		}
 	}
 
 	&-buttons {
+		overflow: hidden;
 		display: flex;
-		gap: var(--toast-indent);
+		gap: var(--indent);
+		margin-top: var(--indent);
+		text-align: center;
+
+		> div {
+			flex: 1;
+		}
 	}
 
-	&-progress {
-		width: 100%;
-		height: var(--toast-progress-height);
-		background-color: fn.fg(var(--bg-color));
-		border-radius: var(--border-radius-c);
+	&-timer {
+		position: absolute;
+		inset: auto var(--indent) 0 var(--indent);
+		height: var(--timer-size);
+		background-color: var(--fg-color);
 		transform-origin: right;
-		animation: toast-countdown var(--duration) linear forwards 1;
-	}
+		animation: toast-countdown var(--toast-timeout) linear forwards 1;
 
-	&.off-limit {
-		--toast-opacity: 0;
-		visibility: hidden;
-	}
+		.toast[data-expanded] & {
+			animation-play-state: paused;
+		}
 
-	// Toast goes away
-	&.hidden {
-		--toast-opacity: 0;
-		transform: translate(50%, calc(var(--toast-offset) * var(--index)));
+		@keyframes toast-countdown {
+			from {
+				transform: scaleX(1);
+			}
+			to {
+				transform: scaleX(0);
+			}
+		}
 	}
 }
