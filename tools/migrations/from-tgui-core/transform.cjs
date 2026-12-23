@@ -593,6 +593,23 @@ module.exports = function transformer(file, api, options) {
 		}
 	}
 
+	/**
+	 * Old Modal / Dialog were rendered by the parent when needed: `<Modal>` -> `<Modal.Inline>`
+	 * (Modal.Inline is always rendered, there is no state API to migrate).
+	 * Modals which already use `isOpen` / `trigger` are migrated.
+	 */
+	function migrateModalInline(el, opening, canonical) {
+		if (getAttr(opening, 'isOpen') || getAttr(opening, 'trigger')) return;
+		const objectName =
+			canonical === 'Dialog' ? rules.COMPONENT_RENAMES.Dialog : bindingLocal('Modal');
+		if (!objectName) return;
+		const inline = () =>
+			j.jsxMemberExpression(j.jsxIdentifier(objectName), j.jsxIdentifier('Inline'));
+		opening.name = inline();
+		if (el.closingElement) el.closingElement.name = inline();
+		markChanged();
+	}
+
 	/** Collapsible `icon` / `sideIcon` -> `endIcon` */
 	function migrateCollapsibleIcons(opening, path) {
 		for (const name of ['icon', 'sideIcon']) {
@@ -1051,6 +1068,7 @@ module.exports = function transformer(file, api, options) {
 		if (canonical === 'Popper' || canonical === 'Floating') migratePopper(opening, path);
 		if (rules.MENUBAR_ITEMS.includes(canonical)) renameMenuBarItem(el, opening);
 		if (canonical === 'Dialog.Button') migrateDialogButton(path, el, opening);
+		const modalProps = canonical === 'Modal' || canonical === 'Dialog';
 
 		// component specific migrations
 		if (canonical === 'Icon') migrateSpin(opening, 'spin', 'animation');
@@ -1080,6 +1098,7 @@ module.exports = function transformer(file, api, options) {
 			}
 		}
 
+		if (modalProps) migrateModalInline(el, opening, canonical);
 		renameTag(el, canonical);
 	}
 

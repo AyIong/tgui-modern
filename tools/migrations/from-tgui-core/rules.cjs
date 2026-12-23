@@ -56,7 +56,7 @@ const PROP_RENAMES = {
 		contentClasses: 'className',
 		contentStyles: 'style',
 		contentAutoWidth: 'autoWidth',
-		handleOpen: 'open',
+		handleOpen: 'isOpen',
 		hoverOpen: 'openOnHover',
 	},
 	'Button.Confirm': { confirmContent: 'confirmedContent', confirmIcon: 'confirmedIcon' },
@@ -67,6 +67,9 @@ const PROP_RENAMES = {
  * TODO comment. Key = canonical component name.
  */
 const PROP_TODOS = {
+	Dialog: {
+		onClose: 'Modal.Inline has no close button or `onClose`; render your own close button.',
+	},
 	Section: {
 		flexGrow: 'Section `flexGrow` was removed.',
 		stretchContents: 'Section `stretchContents` was removed.',

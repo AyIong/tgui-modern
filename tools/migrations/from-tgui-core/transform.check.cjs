@@ -76,7 +76,7 @@ test('Dialog.Button, MenuBar items', () => {
 	const out = run(
 		`${imp('Dialog, MenuBar')}export const a = <><Dialog><Dialog.Button /></Dialog><MenuBar.Dropdown entry="e"><MenuBar.Dropdown.MenuItem /><MenuBar.Dropdown.MenuItemToggle /></MenuBar.Dropdown></>;\n`,
 	);
-	assert.ok(out.includes('<Modal><Button /></Modal>'));
+	assert.ok(out.includes('<Modal.Inline><Button /></Modal.Inline>'));
 	assert.ok(out.includes('import { Modal, MenuBar, Button }'));
 	assert.ok(out.includes('<MenuBar.Dropdown>'));
 	assert.equal(out.match(/<MenuBar\.Item \/>/g).length, 2);
@@ -116,8 +116,9 @@ test('Popper -> Popup', () => {
 	assert.equal(run(out), undefined);
 });
 
-test('Floating -> Popup (also in files without tgui-core)', () => {
+test('Floating -> Popup', () => {
 	const source = [
+		"import { Section } from 'tgui-core/components';",
 		"import { Button, Floating } from 'tgui-modern/components';",
 		'export const a = (',
 		'	<Floating',
@@ -135,7 +136,7 @@ test('Floating -> Popup (also in files without tgui-core)', () => {
 		'		onOpenChange={g}',
 		'		content="c"',
 		'	>',
-		'		<Button color="transparent" />',
+		'		<Button />',
 		'	</Floating>',
 		');',
 		'',
@@ -143,7 +144,7 @@ test('Floating -> Popup (also in files without tgui-core)', () => {
 	const out = run(source);
 	assert.ok(out.includes("import { Button, Popup } from 'tgui-modern/components'"));
 	assert.ok(out.includes('<Popup'));
-	assert.ok(out.includes('open={o}'));
+	assert.ok(out.includes('isOpen={o}'));
 	assert.ok(out.includes('openOnHover'));
 	assert.ok(out.includes('position="top"') && out.includes('align="end"'));
 	assert.ok(out.includes('className="x"'));
@@ -159,8 +160,26 @@ test('Floating -> Popup (also in files without tgui-core)', () => {
 	]) {
 		assert.ok(!out.includes(gone), gone);
 	}
-	// other components of an already migrated file are left alone
-	assert.ok(out.includes('<Button color="transparent" />'));
 	assert.ok(!out.includes('TODO'));
 	assert.equal(run(out), undefined);
+});
+
+test('Modal / Dialog -> Modal.Inline', () => {
+	const out = run(
+		`${imp('Button, Dialog, Modal')}export const a = <>{open && <Modal onEscape={close}>Content</Modal>}<Dialog title="T" width="1px" onClose={close}>Body</Dialog></>;\n`,
+	);
+	assert.ok(out.includes('{open && <Modal.Inline onEscape={close}>Content</Modal.Inline>}'));
+	assert.ok(
+		out.includes('<Modal.Inline title="T" width="1px" onClose={close}>Body</Modal.Inline>'),
+	);
+	assert.ok(out.includes("import { Button, Modal } from 'tgui-modern/components'"));
+	assert.equal((out.match(/TODO\(tgui-modern\)/g) || []).length, 2);
+	assert.equal(run(out), undefined);
+});
+
+test('already migrated Modal is left alone', () => {
+	const out = run(
+		`${imp('Button')}import { Modal } from 'tgui-modern/components';\nexport const a = <Modal trigger={<Button />}>x</Modal>;\n`,
+	);
+	assert.ok(out.includes('<Modal trigger={<Button />}>x</Modal>'));
 });

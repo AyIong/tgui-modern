@@ -1,4 +1,4 @@
-import type { ReactElement, ReactNode } from 'react';
+import type { KeyboardEvent, ReactElement, ReactNode } from 'react';
 import type { BoxProps } from '../Box/types';
 
 export type ModalProps = {
@@ -9,6 +9,10 @@ export type ModalProps = {
 	title: ReactNode;
 	/** The footer of the modal. */
 	footer: ReactNode;
+	/** Fires once the enter key is pressed */
+	onEnter: (event: KeyboardEvent) => void;
+	/** Fires once the escape key is pressed */
+	onEscape: (event: KeyboardEvent) => void;
 	/** Fires when Modal open state changes. */
 	onOpenChange: (open: boolean) => void;
 }> &
