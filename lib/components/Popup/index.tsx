@@ -15,10 +15,11 @@ export function Popup(props: PopupProps) {
 		footer,
 		className,
 		autoWidth,
+		align,
 		position,
 		disabled,
 		openOnHover,
-		open,
+		isOpen,
 		onOpenChange,
 		// Box props
 		width,
@@ -33,7 +34,7 @@ export function Popup(props: PopupProps) {
 
 	const trigger: ReactElement = isValidElement(children) ? children : <span>{children}</span>;
 	return (
-		<Popover.Root open={open} onOpenChange={onOpenChange}>
+		<Popover.Root open={isOpen} onOpenChange={onOpenChange}>
 			<Popover.Trigger
 				nativeButton={false}
 				openOnHover={openOnHover}
@@ -41,7 +42,7 @@ export function Popup(props: PopupProps) {
 				render={trigger}
 			/>
 			<Popover.Portal container={portalRootRef}>
-				<Popover.Positioner side={position} sideOffset={popupOffset}>
+				<Popover.Positioner side={position} align={align} sideOffset={popupOffset}>
 					<Popover.Popup
 						className={classes('popup popup-transition', className)}
 						{...computeBoxProps({

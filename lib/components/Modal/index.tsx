@@ -29,8 +29,8 @@ import type { ModalProps } from './types';
  * </Modal>
  *
  * // Manual state control
- * const [openModal, setOpenModal] = useState(false);
- * <Button onClick={() => setOpenModal(true)}>
+ * const [modalOpen, setModalOpen] = useState(false);
+ * <Button onClick={() => setModalOpen(true)}>
  * 	Open modal
  * </Button>
  *
@@ -38,12 +38,13 @@ import type { ModalProps } from './types';
  * // or onOpenChange with change state function
  * // Modal cannot be closed
  * <Modal
+ * 	isOpen={modalOpen}
  * 	title="Optional title"
  * 	footer="Optional footer"
- * 	onOpenChange={(open) => setOpenModal(open)}
+ * 	onOpenChange={(open) => setModalOpen(open)}
  * >
  * 	Any content
- * 	<Button onClick={() => setOpenModal(false}>
+ * 	<Button onClick={() => setModalOpen(false}>
  * 		Close modal
  * 	</Button>
  * </Modal>
