@@ -4,9 +4,9 @@ import type { ReactNode } from 'react';
 import type { BoxProps } from '../Box/types';
 
 export type PopupProps = {
-	/** Interacting with this element will open the floating element. */
+	/** Interacting with this element will open popup. */
 	children: ReactNode;
-	/** The content to display like floating. */
+	/** Popup content. */
 	content: ReactNode;
 } & Partial<{
 	/** Content over content. */
