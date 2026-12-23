@@ -80,7 +80,12 @@ export function Section(props: SectionProps) {
 			<ScrollArea
 				ref={ourRef}
 				disabled={!scrollable}
-				className={classes('section-content', fitted && 'fitted', noTopPadding && 'no-top-padding')}
+				className={classes(
+					'section-content',
+					fill && 'fill',
+					fitted && 'fitted',
+					noTopPadding && 'no-top-padding',
+				)}
 				onScroll={onScroll}
 			>
 				{children}

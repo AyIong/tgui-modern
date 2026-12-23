@@ -20,7 +20,7 @@ export function OverlaysTab() {
 	const [dimmed, setDimmed] = useState(false);
 
 	return (
-		<>
+		<Stack fill vertical>
 			<Group title="Tooltip">
 				<Stack vertical>
 					<Stack.Item>
@@ -120,6 +120,12 @@ export function OverlaysTab() {
 				</Modal>
 				{dimmed && <Dimmer onClick={() => setDimmed(false)}>Click to hide</Dimmer>}
 			</Group>
-		</>
+			<Stack.Item grow>
+				<Section fill title="Modal.Inline (Old modal)">
+					{modalOpen && <Modal.Inline>Oldschool modal... nice... (no)</Modal.Inline>}
+					<Button> Why are we still here...</Button>
+				</Section>
+			</Stack.Item>
+		</Stack>
 	);
 }

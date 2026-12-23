@@ -65,7 +65,12 @@
 	}
 
 	&-content {
+		position: relative;
 		padding: var(--section-padding);
+
+		&.fill {
+			flex: 1;
+		}
 
 		&.fitted {
 			padding: 0;

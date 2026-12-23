@@ -22,7 +22,7 @@ export function Showcase() {
 	const TabContent = tabs[tab].content;
 
 	return (
-		<Window width={760} height={640} title="Component showcase">
+		<Window width={620} height={700} title="Component showcase">
 			<Window.Content>
 				<Stack fill vertical>
 					<Stack.Item>

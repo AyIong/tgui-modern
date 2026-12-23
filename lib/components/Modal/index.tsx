@@ -1,9 +1,6 @@
 import { Dialog } from '@base-ui/react/dialog';
-import { classes } from 'tgui-modern/common/react';
-import { computeBoxClassName, computeBoxProps } from 'tgui-modern/common/ui';
-import { Button } from '../Button';
-import { Dimmer } from '../Dimmer';
 import { portalRootRef } from '../Layout';
+import { ModalBase } from './parts';
 import type { ModalProps } from './types';
 
 /**
@@ -51,45 +48,44 @@ import type { ModalProps } from './types';
  * ```
  */
 export function Modal(props: ModalProps) {
-	const { children, className, trigger, isOpen, title, footer, onOpenChange, ...rest } = props;
-
-	const closeButton = trigger && (
-		<Dialog.Close
-			nativeButton={false}
-			render={
-				<Button
-					className={classes('modal-header--button', !title && 'outside')}
-					variant="outlined"
-					startIcon="times"
-					tooltip="Close"
-				/>
-			}
-		/>
-	);
-
+	const { children, trigger, isOpen, title, footer, onOpenChange, ...rest } = props;
 	return (
 		<Dialog.Root open={isOpen} onOpenChange={onOpenChange}>
 			{trigger && <Dialog.Trigger nativeButton={false} render={trigger} />}
 			<Dialog.Portal container={portalRootRef}>
-				<Dialog.Backdrop render={<Dimmer className="modal-dimmer" />} />
+				<Dialog.Backdrop render={<ModalBase.Background />} />
 				<Dialog.Viewport>
 					<Dialog.Popup
-						className={classes('modal', className, computeBoxClassName(rest))}
-						{...computeBoxProps(rest)}
-					>
-						{title ? (
-							<div className="modal-header">
-								<div className="modal-header--title">{title}</div>
-								{closeButton}
-							</div>
-						) : (
-							closeButton
-						)}
-						<div className="modal-content">{children}</div>
-						{footer && <div className="modal-footer">{footer}</div>}
-					</Dialog.Popup>
+						render={
+							<ModalBase {...rest}>
+								<ModalBase.Header trigger={trigger}>{title}</ModalBase.Header>
+								<ModalBase.Content>{children}</ModalBase.Content>
+								<ModalBase.Footer>{footer}</ModalBase.Footer>
+							</ModalBase>
+						}
+					/>
 				</Dialog.Viewport>
 			</Dialog.Portal>
 		</Dialog.Root>
 	);
 }
+
+/**
+ * Inline modal.
+ * Only direct state control available.
+ * Can be placed inside <Section>
+ */
+function Inline(props: Omit<ModalProps, 'trigger' | 'onOpenChange'>) {
+	const { children, isOpen, title, footer, ...rest } = props;
+	return (
+		<ModalBase.Background>
+			<ModalBase {...rest}>
+				<ModalBase.Header trigger={false}>{title}</ModalBase.Header>
+				<ModalBase.Content>{children}</ModalBase.Content>
+				<ModalBase.Footer>{footer}</ModalBase.Footer>
+			</ModalBase>
+		</ModalBase.Background>
+	);
+}
+
+Modal.Inline = Inline;

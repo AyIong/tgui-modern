@@ -30,6 +30,6 @@ type ModalStateControlProps =
 			 * Element that will allow Modal control own state
 			 * Button for example
 			 */
-			trigger: ReactElement;
+			trigger: ReactElement | false;
 			isOpen?: never;
 	  };
