@@ -569,6 +569,45 @@ module.exports = function transformer(file, api, options) {
 		markChanged();
 	}
 
+	/** Popper / Floating: `children` -> `trigger`, `content` -> children */
+	function swapPopupSlots(el, opening) {
+		if (getAttr(opening, 'trigger')) return; // already migrated
+		const isBlank = (child) => child.type === 'JSXText' && child.value.trim() === '';
+		const kids = (el.children || []).filter((child) => !isBlank(child));
+
+		let trigger = null;
+		if (kids.length === 1 && kids[0].type === 'JSXExpressionContainer') {
+			trigger = kids[0].expression;
+		} else if (kids.length === 1 && kids[0].type === 'JSXElement') {
+			trigger = kids[0];
+		} else if (kids.length > 0) {
+			trigger = j.jsxFragment(j.jsxOpeningFragment(), j.jsxClosingFragment(), el.children);
+		}
+
+		const contentAttr = getAttr(opening, 'content');
+		let content = [];
+		if (contentAttr) {
+			const expr = valueExpr(contentAttr);
+			if (expr.type === 'JSXElement' || expr.type === 'JSXFragment') content = [expr];
+			else if (isStringLiteral(expr) && !/[{}<>]/.test(expr.value))
+				content = [j.jsxText(expr.value)];
+			else content = [j.jsxExpressionContainer(expr)];
+			removeAttr(opening, 'content');
+		}
+
+		if (trigger) {
+			opening.attributes.unshift(
+				j.jsxAttribute(j.jsxIdentifier('trigger'), j.jsxExpressionContainer(trigger)),
+			);
+		}
+		el.children = content;
+		if (content.length > 0 && opening.selfClosing) {
+			opening.selfClosing = false;
+			el.closingElement = j.jsxClosingElement(j.jsxIdentifier(opening.name.name));
+		}
+		markChanged();
+	}
+
 	function migratePopper(opening, path) {
 		const placement = getAttr(opening, 'placement');
 		if (placement && isFalseExpr(valueExpr(placement))) {
@@ -1162,7 +1201,10 @@ module.exports = function transformer(file, api, options) {
 			migratePlacement(opening, path, 'tooltipPosition', 'tooltipPosition', 'tooltipAlign');
 		}
 		if (canonical === 'Collapsible') migrateCollapsibleIcons(opening, path);
-		if (canonical === 'Popper' || canonical === 'Floating') migratePopper(opening, path);
+		if (canonical === 'Popper' || canonical === 'Floating') {
+			swapPopupSlots(el, opening);
+			migratePopper(opening, path);
+		}
 		if (rules.MENUBAR_ITEMS.includes(canonical)) renameMenuBarItem(el, opening);
 		if (rules.MENUBAR_ITEMS.includes(canonical) || canonical === 'MenuBar.Item') {
 			migrateMenuItemText(el, opening, path);

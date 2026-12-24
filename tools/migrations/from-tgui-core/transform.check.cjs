@@ -220,3 +220,29 @@ test('MenuBar item displayText, Dialog onClose, NumberInput width, Tooltip posit
 	assert.ok(todos.some((todo) => todo.includes('position')));
 	assert.equal(run(out), undefined);
 });
+
+test('Popper / Floating: children -> trigger, content -> children', () => {
+	const out = run(
+		[
+			imp('Button, Popper'),
+			"import { Floating } from 'tgui-modern/components';",
+			'export const a = (',
+			'	<>',
+			'		<Popper isOpen content={<b>hi</b>}><Button>Open</Button></Popper>',
+			'		<Popper isOpen content="Text"><Button /><i>two</i></Popper>',
+			'		<Popper isOpen content={render()}>{anchor}</Popper>',
+			'		<Floating content="Floating text"><Button /></Floating>',
+			'	</>',
+			');',
+			'',
+		].join('\n'),
+	);
+	assert.ok(out.includes('trigger={<Button>Open</Button>}'));
+	assert.ok(out.includes('<b>hi</b></Popup>'));
+	assert.ok(out.includes('trigger={<><Button /><i>two</i></>}'));
+	assert.ok(out.includes('>Text</Popup>'));
+	assert.ok(out.includes('trigger={anchor}') && out.includes('>{render()}</Popup>'));
+	assert.ok(out.includes('trigger={<Button />}') && out.includes('>Floating text</Popup>'));
+	assert.ok(!/content=/.test(out));
+	assert.equal(run(out), undefined);
+});
