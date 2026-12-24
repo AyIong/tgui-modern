@@ -14,6 +14,7 @@ export { ColorBox } from './ColorBox';
 export { Dimmer } from './Dimmer';
 export { Divider } from './Divider';
 export { DmIcon } from './DmIcon';
+export { Drawer } from './Drawer';
 export { Dropdown } from './Dropdown';
 export { FitText } from './FitText';
 export { Grid } from './Grid';

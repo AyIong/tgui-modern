@@ -3,6 +3,7 @@ import { CSS_COLORS } from 'tgui-modern/common/constants';
 import {
 	Button,
 	Dimmer,
+	Drawer,
 	Modal,
 	Section,
 	Stack,
@@ -18,6 +19,22 @@ export function OverlaysTab() {
 	const [popupDisabled, setPopupDisabled] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [dimmed, setDimmed] = useState(false);
+	const [drawer, setDrawer] = useState(false);
+
+	const drawerProps = {
+		title: 'Drawer component',
+		footer: <Button>Additional buttons</Button>,
+		children: (
+			<Stack fill height={10}>
+				<Stack.Item grow>
+					<Section fill />
+				</Stack.Item>
+				<Stack.Item grow>
+					<Section fill />
+				</Stack.Item>
+			</Stack>
+		),
+	};
 
 	return (
 		<Stack fill vertical>
@@ -66,6 +83,14 @@ export function OverlaysTab() {
 						<Button>Try open popup</Button>
 					</Popup>
 				</Stack>
+			</Group>
+			<Group title="Drawer">
+				<Drawer trigger={<Button>Default</Button>} {...drawerProps}></Drawer>
+				<Drawer position="up" trigger={<Button>Up</Button>} {...drawerProps}></Drawer>
+				<Drawer position="right" trigger={<Button>Right</Button>} {...drawerProps}></Drawer>
+				<Drawer position="left" trigger={<Button>Left</Button>} {...drawerProps}></Drawer>
+				<Button onClick={() => setDrawer(!drawer)}>Manual</Button>
+				<Drawer isOpen={drawer} position="up" {...drawerProps}></Drawer>
 			</Group>
 			<Group title="Toast">
 				<Button onClick={() => toast({ title: 'Default toast', content: 'Some content' })}>
