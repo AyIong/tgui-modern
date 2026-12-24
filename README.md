@@ -67,7 +67,7 @@ this section will explain how to minimize that manual effort... at least a littl
 
 1. Go to tgui folder of your SS13 build.
 2. Open terminal inside it.
-3. Run `bun remove react react-dom tgui-core --filter '*'` to remove `tgui-core`, `react` and `react-dom` dependencies from everywhere.
+3. Run `bun remove react react-dom tgui-core --filter *` to remove `tgui-core`, `react` and `react-dom` dependencies from everywhere.
 4. Run `bun add react react-dom tgui-core tgui-modern` to add them back, but only in single instance for every workspace.
 5. Run `bun install` to get dependencies.
 6. Commit changes.
@@ -79,11 +79,44 @@ The library includes a special migration script.
 1. In the same terminal, run `bunx tgui-modern migrate`.
 2. Once finished, follow the instructions it gives you.
 
-### Deep manual changes
+### Manual changes
 
 Some necessary changes are not flagged by the script, the best way to handle them is described below.
 
-#### FontAwesome
+#### Fonts
+
+First of all, you need to make some changes to your builder (rspack)
+
+1. Add new entries:
+```ts
+	Fonts: 'tgui-modern/fonts', // Optional. Imports Inter and JetBrains Mono
+	FontAwesome: 'tgui-modern/fonts/fontawesome',
+```
+
+2. Put font assets to own folder:
+```ts
+const isFontChunk = (name?: string) => Boolean(name?.startsWith('Font'));
+plugins: [
+	new rspack.CssExtractRspackPlugin({
+		filename: ({ chunk }) =>
+			isFontChunk(chunk?.name) ? 'fonts/[name].css' : '[name].bundle.css',
+		chunkFilename: '[name].bundle.css',
+	}),
+	...
+]
+```
+
+3. Add new module rule:
+```ts
+{
+	test: /\.(woff2?|ttf|eot)$/,
+	type: 'asset/resource',
+	generator: {
+		filename: '[name][ext]',
+		outputPath: 'fonts/',
+	},
+}
+```
 
 You need to make some changes into DM code, otherwise, new FontAwesome won't work.
 Don't forget to import fontawesome in your main styles file.
@@ -92,11 +125,11 @@ Don't forget to import fontawesome in your main styles file.
 2. Replace asset `fontawesome.dm` code with:
 ```dm
 /datum/asset/simple/namespaced/fontawesome
-	assets = list("FontAwesome.woff2" = 'tgui/public/FontAwesome.woff2')
-	parents = list("FontAwesome.css" = 'tgui/public/FontAwesome.css')
+	assets = list("FontAwesome.woff2" = 'tgui/public/fonts/FontAwesome.woff2')
+	parents = list("FontAwesome.css" = 'tgui/public/fonts/FontAwesome.css')
 ```
 
-3. Replace `'html/font-awesome/css/all.min.css'` to `'tgui/public/FontAwesome.css'` everywhere.
+3. Replace `'html/font-awesome/css/all.min.css'` to `'tgui/public/fonts/FontAwesome.css'` everywhere.
 4. Replace `"font-awesome"` to `"FontAwesome"` everywhere.
    Your build may contain other instances where FontAwesome is used\
    unfortunately, you will have to look into those yourself.

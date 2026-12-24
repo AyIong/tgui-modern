@@ -5,9 +5,9 @@ import type { BoxProps } from '../Box/types';
 
 export type PopupProps = {
 	/** Interacting with this element will open popup. */
-	children: ReactNode;
+	trigger: ReactNode;
 	/** Popup content. */
-	content: ReactNode;
+	children: ReactNode;
 } & Partial<{
 	/** Content over content. */
 	header: ReactNode;
@@ -42,4 +42,22 @@ export type PopupProps = {
 	 */
 	onOpenChange: (open: boolean) => void;
 }> &
+	PopupStateControlProps &
 	BoxProps<'div'>;
+
+/** trigger or isOpen required */
+type PopupStateControlProps =
+	| {
+			/**
+			 * Allows for manual control of the component's state,
+			 * while disabling the dimmer and enabling interaction
+			 * with content outside the Drawer.
+			 */
+			isOpen: boolean;
+			trigger?: never;
+	  }
+	| {
+			// An element that, when clicked, will open the Drawer.
+			trigger: ReactNode | false;
+			isOpen?: never;
+	  };

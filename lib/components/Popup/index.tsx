@@ -9,8 +9,8 @@ import type { PopupProps } from './types';
 export function Popup(props: PopupProps) {
 	const {
 		// Own props
+		trigger,
 		children,
-		content,
 		header,
 		footer,
 		className,
@@ -32,14 +32,18 @@ export function Popup(props: PopupProps) {
 		return children;
 	}
 
-	const trigger: ReactElement = isValidElement(children) ? children : <span>{children}</span>;
+	const triggerElement: ReactElement = isValidElement(children) ? (
+		children
+	) : (
+		<span>{children}</span>
+	);
 	return (
 		<Popover.Root open={isOpen} onOpenChange={onOpenChange}>
 			<Popover.Trigger
 				nativeButton={false}
 				openOnHover={openOnHover}
 				delay={popupOpenDelay}
-				render={trigger}
+				render={triggerElement}
 			/>
 			<Popover.Portal container={portalRootRef}>
 				<Popover.Positioner side={position} align={align} sideOffset={popupOffset}>
@@ -54,7 +58,7 @@ export function Popup(props: PopupProps) {
 						})}
 					>
 						{header && <div className="popup-header">{header}</div>}
-						<div className="popup-content">{content}</div>
+						<div className="popup-content">{children}</div>
 						{footer && <div className="popup-footer">{footer}</div>}
 					</Popover.Popup>
 				</Popover.Positioner>

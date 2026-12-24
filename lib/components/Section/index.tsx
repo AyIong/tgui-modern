@@ -1,6 +1,5 @@
 import { canRender, classes } from '@common/react';
 import { computeBoxClassName, computeBoxProps } from '@common/ui';
-import { useRef } from 'react';
 import { ScrollArea } from '../ScrollArea';
 import type { SectionProps } from './types';
 
@@ -55,7 +54,6 @@ export function Section(props: SectionProps) {
 	} = props;
 
 	const hasTitle = canRender(title) || canRender(buttons);
-	const ourRef = useRef<HTMLDivElement>(null);
 
 	return (
 		<section
@@ -78,7 +76,7 @@ export function Section(props: SectionProps) {
 				</div>
 			)}
 			<ScrollArea
-				ref={ourRef}
+				ref={ref}
 				disabled={!scrollable}
 				className={classes(
 					'section-content',

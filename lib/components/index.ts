@@ -32,6 +32,7 @@ export { Knob } from './Knob';
 export { LabeledControls, LabeledControlsItem } from './LabeledControls';
 export { LabeledList } from './LabeledList';
 export { Layout } from './Layout';
+export type { LayoutContentProps, LayoutProps } from './Layout/types';
 export { MenuBar } from './MenuBar';
 export { Modal } from './Modal';
 export { NoticeBox } from './NoticeBox';

@@ -38,6 +38,10 @@
 	.icon {
 		--fa-width: #{fn.em(14px)};
 		z-index: 1;
+
+		&:only-child {
+			flex: 1;
+		}
 	}
 
 	// Reset icon width if we have content

@@ -6,6 +6,8 @@ export type DrawerProps = {
 } & Partial<{
 	title: ReactNode;
 	footer: ReactNode;
+	/** Enabling interaction with content outside the Drawer. */
+	nonModal: boolean;
 	// The edge of the UI from which the drawer will slide out.
 	position: 'up' | 'down' | 'left' | 'right' | undefined;
 	// Fires when open state changes.

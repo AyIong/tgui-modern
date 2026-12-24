@@ -48,6 +48,10 @@
 			"suspicious": {
 				"noArrayIndexKey": "warn",
 				"noExplicitAny": "off"
+			},
+			"style": {
+				"noNonNullAssertion": "off",
+				"useSelfClosingElements": "error"
 			}
 		}
 	},

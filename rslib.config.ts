@@ -28,6 +28,7 @@ export default defineConfig({
 			index: [
 				'./lib/**/*.{ts,tsx}',
 				'./lib/components/main.scss',
+				'./lib/components/*/*.scss',
 				'!./lib/**/*.test.{ts,tsx}',
 				'!./lib/**/*.stories.{ts,tsx}',
 			],
