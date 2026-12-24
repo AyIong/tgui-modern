@@ -544,26 +544,38 @@ module.exports = function transformer(file, api, options) {
 	 * - `placement="bottom-start"` -> `position="bottom" align="start"`
 	 * - `onClickOutside={fn}` -> `onOpenChange={(open) => !open && fn()}`
 	 */
+	/**
+	 * `bottom-start` -> `position="bottom" align="start"`.
+	 * Without `alignProp` the alignment is dropped. Dynamic values get a TODO.
+	 */
+	function migratePlacement(opening, path, fromProp, positionProp, alignProp) {
+		const attr = getAttr(opening, fromProp);
+		if (!attr) return;
+		const expr = valueExpr(attr);
+		const match = isStringLiteral(expr)
+			? expr.value.match(/^(top|bottom|left|right)(?:-(start|end))?$/)
+			: null;
+		if (!match) {
+			addTodo(
+				path,
+				`\`${fromProp}\` -> \`${positionProp}\` (side)${alignProp ? ` + \`${alignProp}\` (start | end)` : ''}: migrate by hand.`,
+			);
+			return;
+		}
+		if (fromProp === positionProp && !match[2]) return; // already a plain side
+		removeAttr(opening, fromProp);
+		opening.attributes.push(jsxStringAttr(positionProp, match[1]));
+		if (match[2] && alignProp) opening.attributes.push(jsxStringAttr(alignProp, match[2]));
+		markChanged();
+	}
+
 	function migratePopper(opening, path) {
 		const placement = getAttr(opening, 'placement');
-		if (placement) {
-			const expr = valueExpr(placement);
-			if (isFalseExpr(expr)) {
-				removeAttr(opening, 'placement');
-				markChanged();
-				return migratePopperOutside(opening);
-			}
-			const match = isStringLiteral(expr)
-				? expr.value.match(/^(top|bottom|left|right)(?:-(start|end))?$/)
-				: null;
-			if (match) {
-				removeAttr(opening, 'placement');
-				opening.attributes.push(jsxStringAttr('position', match[1]));
-				if (match[2]) opening.attributes.push(jsxStringAttr('align', match[2]));
-				markChanged();
-			} else {
-				addTodo(path, 'Popup: `placement` -> `position` (side) + `align` (start | end).');
-			}
+		if (placement && isFalseExpr(valueExpr(placement))) {
+			removeAttr(opening, 'placement');
+			markChanged();
+		} else {
+			migratePlacement(opening, path, 'placement', 'position', 'align');
 		}
 		migratePopperOutside(opening);
 	}
@@ -623,6 +635,71 @@ module.exports = function transformer(file, api, options) {
 				continue;
 			}
 			attr.name = j.jsxIdentifier('endIcon');
+			markChanged();
+		}
+	}
+
+	/** MenuBar.Item `displayText` -> children */
+	function migrateMenuItemText(el, opening, path) {
+		const attr = getAttr(opening, 'displayText');
+		if (!attr) return;
+		const hasChildren = (el.children || []).some(
+			(child) => !(child.type === 'JSXText' && child.value.trim() === ''),
+		);
+		if (hasChildren) {
+			addTodo(path, 'MenuBar.Item: `displayText` -> children, but the item already has children.');
+			return;
+		}
+		const expr = valueExpr(attr);
+		const text =
+			isStringLiteral(expr) && !/[{}<>]/.test(expr.value)
+				? j.jsxText(expr.value)
+				: j.jsxExpressionContainer(expr);
+		removeAttr(opening, 'displayText');
+		const name = opening.name;
+		el.children = [text];
+		opening.selfClosing = false;
+		el.closingElement = j.jsxClosingElement(
+			name.type === 'JSXMemberExpression'
+				? j.jsxMemberExpression(
+						j.jsxIdentifier(name.object.name),
+						j.jsxIdentifier(name.property.name),
+					)
+				: j.jsxIdentifier(name.name),
+		);
+		markChanged();
+	}
+
+	/** `color="default"` -> `color="primary"` (also inside conditional expressions) */
+	function migrateDefaultColor(opening) {
+		const attr = getAttr(opening, 'color');
+		if (!attr?.value) return;
+		if (isStringLiteral(attr.value)) {
+			if (attr.value.value === 'default') {
+				replaceAttr(opening, 'color', jsxStringAttr('color', 'primary'));
+				markChanged();
+			}
+			return;
+		}
+		if (attr.value.type !== 'JSXExpressionContainer') return;
+		const replaced = [];
+		j(attr.value.expression)
+			.find(j.Literal)
+			.forEach((literal) => {
+				if (literal.node.value === 'default') replaced.push(literal);
+			});
+		j(attr.value.expression)
+			.find(j.StringLiteral)
+			.forEach((literal) => {
+				if (literal.node.value === 'default') replaced.push(literal);
+			});
+		if (isStringLiteral(attr.value.expression) && attr.value.expression.value === 'default') {
+			attr.value.expression = rawString('primary', quote);
+			markChanged();
+			return;
+		}
+		for (const literal of replaced) {
+			literal.replace(rawString('primary', quote));
 			markChanged();
 		}
 	}
@@ -1063,10 +1140,33 @@ module.exports = function transformer(file, api, options) {
 				markChanged();
 			}
 		}
+		migrateDefaultColor(opening);
 		if (canonical === 'Dropdown') migrateDropdownFluid(opening, path);
+		if (canonical === 'NumberInput') {
+			const width = getAttr(opening, 'width');
+			const widthExpr = width && valueExpr(width);
+			if (isStringLiteral(widthExpr) && widthExpr.value === '100%') {
+				replaceAttr(opening, 'width', j.jsxAttribute(j.jsxIdentifier('fluid')));
+				markChanged();
+			}
+		}
+		if (canonical === 'Dialog') {
+			if (getAttr(opening, 'onClose')) {
+				removeAttr(opening, 'onClose');
+				addTodo(path, 'Dialog: `onClose` prop was removed, check the UI.');
+				markChanged();
+			}
+		}
+		if (canonical === 'Tooltip') migratePlacement(opening, path, 'position', 'position', 'align');
+		if (rules.BUTTON_FAMILY.includes(canonical) && getAttr(opening, 'tooltipPosition')) {
+			migratePlacement(opening, path, 'tooltipPosition', 'tooltipPosition', 'tooltipAlign');
+		}
 		if (canonical === 'Collapsible') migrateCollapsibleIcons(opening, path);
 		if (canonical === 'Popper' || canonical === 'Floating') migratePopper(opening, path);
 		if (rules.MENUBAR_ITEMS.includes(canonical)) renameMenuBarItem(el, opening);
+		if (rules.MENUBAR_ITEMS.includes(canonical) || canonical === 'MenuBar.Item') {
+			migrateMenuItemText(el, opening, path);
+		}
 		if (canonical === 'Dialog.Button') migrateDialogButton(path, el, opening);
 		const modalProps = canonical === 'Modal' || canonical === 'Dialog';
 

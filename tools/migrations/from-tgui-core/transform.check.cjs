@@ -169,11 +169,9 @@ test('Modal / Dialog -> Modal.Inline', () => {
 		`${imp('Button, Dialog, Modal')}export const a = <>{open && <Modal onEscape={close}>Content</Modal>}<Dialog title="T" width="1px" onClose={close}>Body</Dialog></>;\n`,
 	);
 	assert.ok(out.includes('{open && <Modal.Inline onEscape={close}>Content</Modal.Inline>}'));
-	assert.ok(
-		out.includes('<Modal.Inline title="T" width="1px" onClose={close}>Body</Modal.Inline>'),
-	);
+	assert.ok(out.includes('<Modal.Inline title="T" width="1px">Body</Modal.Inline>'));
 	assert.ok(out.includes("import { Button, Modal } from 'tgui-modern/components'"));
-	assert.equal((out.match(/TODO\(tgui-modern\)/g) || []).length, 2);
+	assert.equal((out.match(/TODO\(tgui-modern\)/g) || []).length, 1);
 	assert.equal(run(out), undefined);
 });
 
@@ -182,4 +180,43 @@ test('already migrated Modal is left alone', () => {
 		`${imp('Button')}import { Modal } from 'tgui-modern/components';\nexport const a = <Modal trigger={<Button />}>x</Modal>;\n`,
 	);
 	assert.ok(out.includes('<Modal trigger={<Button />}>x</Modal>'));
+});
+
+test('MenuBar item displayText, Dialog onClose, NumberInput width, Tooltip position, color default', () => {
+	const out = run(
+		[
+			imp('Button, Dialog, MenuBar, NumberInput, Tooltip'),
+			'export const a = (',
+			'	<>',
+			'		<MenuBar.Dropdown.MenuItem displayText="Open" onClick={f} />',
+			'		<MenuBar.Dropdown.MenuItemToggle displayText={label} />',
+			'		<Dialog title="T" onClose={close}>x</Dialog>',
+			'		<NumberInput width="100%" value={1} />',
+			'		<NumberInput width="5" value={1} />',
+			'		<Tooltip content="c" position="bottom-start"><b /></Tooltip>',
+			'		<Tooltip content="c" position={p}><b /></Tooltip>',
+			'		<Button tooltip="t" tooltipPosition="top-end" color="default" />',
+			"		<Button color={x ? 'default' : 'good'} />",
+			'	</>',
+			');',
+			'',
+		].join('\n'),
+	);
+	assert.ok(out.includes('<MenuBar.Item onClick={f}>Open</MenuBar.Item>'));
+	assert.ok(out.includes('<MenuBar.Item>{label}</MenuBar.Item>'));
+	assert.ok(!/onClose=/.test(out));
+	assert.ok(out.includes('<NumberInput value={1} fluid />') || /<NumberInput[^>]*fluid/.test(out));
+	assert.ok(out.includes('width="5"'));
+	assert.ok(out.includes('position="bottom"') && out.includes('align="start"'));
+	assert.ok(out.includes('tooltipPosition="top"') && out.includes('tooltipAlign="end"'));
+	assert.ok(!out.includes('top-end'));
+	assert.ok(out.includes('color="primary"'));
+	assert.ok(out.includes("color={x ? 'primary' : 'good'}"));
+	assert.ok(
+		!out.includes('displayText') && !out.includes("'default'") && !out.includes('"default"'),
+	);
+	const todos = out.match(/TODO\(tgui-modern\): .*/g) || [];
+	assert.ok(todos.some((todo) => todo.includes('`onClose` prop was removed')));
+	assert.ok(todos.some((todo) => todo.includes('position')));
+	assert.equal(run(out), undefined);
 });
