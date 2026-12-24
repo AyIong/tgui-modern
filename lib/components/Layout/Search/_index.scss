@@ -1,5 +1,5 @@
 /** biome-ignore-all lint/complexity/noImportantStyles: <I'm lazy> */
-@use "@styles/functions" as fn;
+@use "tgui-modern/styles/functions" as fn;
 
 .layout-search {
 	position: fixed;

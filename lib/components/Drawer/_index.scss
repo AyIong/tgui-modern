@@ -1,4 +1,4 @@
-@use "@styles/functions" as fn;
+@use "tgui-modern/styles/functions" as fn;
 
 .drawer {
 	--indent: var(--space-m);
@@ -14,7 +14,7 @@
 	backdrop-filter: var(--blur-medium);
 	transition: transform var(--transition-time-medium);
 
-	&[data-swipe-direction="down"] {
+	&[data-position="bottom"] {
 		inset: auto 0 0 0;
 		border-top: var(--drawer-border);
 
@@ -24,7 +24,7 @@
 		}
 	}
 
-	&[data-swipe-direction="left"] {
+	&[data-position="left"] {
 		inset: 0 auto 0 0;
 		border-right: var(--drawer-border);
 
@@ -34,7 +34,7 @@
 		}
 	}
 
-	&[data-swipe-direction="up"] {
+	&[data-position="top"] {
 		inset: 0 0 auto 0;
 		border-bottom: var(--drawer-border);
 
@@ -44,7 +44,7 @@
 		}
 	}
 
-	&[data-swipe-direction="right"] {
+	&[data-position="right"] {
 		inset: 0 0 0 auto;
 		border-left: var(--drawer-border);
 

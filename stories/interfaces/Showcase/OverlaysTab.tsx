@@ -62,11 +62,11 @@ export function OverlaysTab() {
 				</Stack>
 			</Group>
 			<Group title="Popup">
-				<Popup content={<Section title="Click popup">Content</Section>}>
-					<Button>Click</Button>
+				<Popup trigger={<Button>Click</Button>}>
+					<Section title="Click popup">Content</Section>
 				</Popup>
-				<Popup openOnHover content={<Section title="Popup">Content</Section>}>
-					<Button>Hover</Button>
+				<Popup openOnHover trigger={<Button>Hover</Button>}>
+					<Section title="Popup">Content</Section>
 				</Popup>
 				<Stack>
 					<Button.Checkbox checked={popupDisabled} onClick={() => setPopupDisabled(!popupDisabled)}>
@@ -75,22 +75,22 @@ export function OverlaysTab() {
 					<Popup
 						disabled={popupDisabled}
 						header={'Some text'}
-						content={Array.from({ length: 10 }, (_, index) => (
-							<Button.Checkbox key={index}>Checkbox {index + 1}</Button.Checkbox>
-						))}
+						trigger={<Button>Try open popup</Button>}
 						footer={<Button fluid>Just a button</Button>}
 					>
-						<Button>Try open popup</Button>
+						{Array.from({ length: 10 }, (_, index) => (
+							<Button.Checkbox key={index}>Checkbox {index + 1}</Button.Checkbox>
+						))}
 					</Popup>
 				</Stack>
 			</Group>
 			<Group title="Drawer">
-				<Drawer trigger={<Button>Default</Button>} {...drawerProps}></Drawer>
-				<Drawer position="up" trigger={<Button>Up</Button>} {...drawerProps}></Drawer>
-				<Drawer position="right" trigger={<Button>Right</Button>} {...drawerProps}></Drawer>
-				<Drawer position="left" trigger={<Button>Left</Button>} {...drawerProps}></Drawer>
+				<Drawer trigger={<Button>Default</Button>} {...drawerProps} />
+				<Drawer position="top" trigger={<Button>Up</Button>} {...drawerProps} />
+				<Drawer position="right" trigger={<Button>Right</Button>} {...drawerProps} />
+				<Drawer position="left" trigger={<Button>Left</Button>} {...drawerProps} />
 				<Button onClick={() => setDrawer(!drawer)}>Manual</Button>
-				<Drawer isOpen={drawer} position="up" {...drawerProps}></Drawer>
+				<Drawer isOpen={drawer} position="top" {...drawerProps} />
 			</Group>
 			<Group title="Toast">
 				<Button onClick={() => toast({ title: 'Default toast', content: 'Some content' })}>

@@ -1,9 +1,21 @@
-@use "@styles/functions" as fn;
+@use "tgui-modern/styles/functions" as fn;
 
 @property --scroller-button-bg {
 	syntax: "<color>";
 	inherits: false;
 	initial-value: transparent;
+}
+
+@property --mask-left {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --mask-right {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
 }
 
 /**

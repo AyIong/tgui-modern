@@ -1,4 +1,4 @@
-import { Drawer as BaseDrawer } from '@base-ui/react/drawer';
+import { Dialog } from '@base-ui/react/dialog';
 import { computeBoxProps } from 'tgui-modern/common/ui';
 import { Button } from '../Button';
 import { Dimmer } from '../Dimmer';
@@ -11,38 +11,43 @@ export function Drawer(props: DrawerProps) {
 	const selfControl = isOpen === undefined;
 
 	return (
-		<BaseDrawer.Root
+		<Dialog.Root
 			open={isOpen}
-			modal={!nonModal || selfControl}
-			swipeDirection={position}
+			modal={(nonModal || !selfControl) && false}
 			onOpenChange={onOpenChange}
 		>
-			{selfControl && <BaseDrawer.Trigger nativeButton={false}>{trigger}</BaseDrawer.Trigger>}
-			<BaseDrawer.Portal container={portalRootRef}>
-				{selfControl && <BaseDrawer.Backdrop render={<Dimmer className="drawer-dimmer" />} />}
-				<BaseDrawer.Popup className="drawer" {...computeBoxProps(rest)}>
-					{title && (
-						<div className="drawer-header">
-							<div className="drawer-header--title">{title}</div>
-							{selfControl && (
-								<BaseDrawer.Close
-									nativeButton={false}
-									render={
-										<Button
-											className="drawer-header--close"
-											variant="outlined"
-											startIcon="times"
-											tooltip="Close"
-										/>
-									}
-								/>
-							)}
-						</div>
-					)}
-					<div className="drawer-content">{children}</div>
-					{footer && <div className="drawer-footer">{footer}</div>}
-				</BaseDrawer.Popup>
-			</BaseDrawer.Portal>
-		</BaseDrawer.Root>
+			{selfControl && <Dialog.Trigger>{trigger}</Dialog.Trigger>}
+			<Dialog.Portal container={portalRootRef}>
+				{selfControl && <Dialog.Backdrop render={<Dimmer className="drawer-dimmer" />} />}
+				<Dialog.Viewport>
+					<Dialog.Popup
+						className="drawer"
+						data-position={position || 'bottom'}
+						{...computeBoxProps(rest)}
+					>
+						{title && (
+							<div className="drawer-header">
+								<div className="drawer-header--title">{title}</div>
+								{selfControl && (
+									<Dialog.Close
+										nativeButton={false}
+										render={
+											<Button
+												className="drawer-header--close"
+												variant="outlined"
+												startIcon="times"
+												tooltip="Close"
+											/>
+										}
+									/>
+								)}
+							</div>
+						)}
+						<div className="drawer-content">{children}</div>
+						{footer && <div className="drawer-footer">{footer}</div>}
+					</Dialog.Popup>
+				</Dialog.Viewport>
+			</Dialog.Portal>
+		</Dialog.Root>
 	);
 }

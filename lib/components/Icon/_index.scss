@@ -1,5 +1,5 @@
 @use "sass:meta";
-@use "@styles/functions" as fn;
+@use "tgui-modern/styles/functions" as fn;
 @include meta.load-css("./animations.scss");
 
 .icon {

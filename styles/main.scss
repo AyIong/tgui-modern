@@ -4,7 +4,6 @@
 @use "./base";
 @use "./colors";
 @use "./components";
-@use "./properties";
 
 // Core styles
 @include meta.load-css("./reset.scss");

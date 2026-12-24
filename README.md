@@ -31,17 +31,17 @@ Or just add tgui-modern dependency to your package.json
 Package provides enough style exports for you to select the ones that suit your needs.\
 All available items, along with their descriptions, are listed below.
 
-| Import                                                  | Description                                                                                                                                           |
-| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@use '~tgui-modern/styles';`                           | Contains necessary CSS variables, overrides/resets for default HTML styles.                                                                           |
-| `@use '~tgui-modern/styles/components';`                | Styles for all components, precompiled and minified in tgui-modern.                                                                                   |
-| `@use '~tgui-modern/styles/component/<ComponentName>';` | Component-specific styles. Allows for the targeted import of component styles.                                                                        |
-| `@use '~tgui-modern/styles/functions' as fn;`           | SCSS functions useful for styling. <br> Usage: `color: fn.fg(var(--some-color));` <br> Or: `--some-variable: #{fn.oklch-from(some-color, $a: 0.1)};`  |
-| `@use '~tgui-modern/styles/colors';`                    | Contains an SCSS map of all available component colors. <br> For example: `colors.$base-colors`                                                       |
-| `@use '~tgui-modern/styles/*';`                         | Remaining files are in the `styles` folder. This is useful if, for example, you only need to import `reset.scss`.                                     |
-| `@use '~tgui-modern/fonts';`                            | Components are designed for use with the Inter and JetBrains Mono fonts.  When TGUI is compiled, these fonts will be added to the tgui/public folder. |
-| `@use '~tgui-modern/fonts/fontawesome';`                | FontAwesome 7, built manually using [fantasticon](https://github.com/tancredi/fantasticon). Includes custom TGStation icons.                          |
-| `@use '~tgui-modern/assets/<asset-name>';`              | Various assets that may come in handy for interfaces and are also used in themes. <br> They can also be imported directly within the interface itself |
+| Import                                                   | Description                                                                                                                                           |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@use '~tgui-modern/styles';`                            | Contains necessary CSS variables, overrides/resets for default HTML styles.                                                                           |
+| `@use '~tgui-modern/styles/components';`                 | All-in-one import for all components styles                                                                                                           |
+| `@use '~tgui-modern/styles/components/<ComponentName>';` | Component-specific styles. Allows for the targeted import of component styles.                                                                        |
+| `@use '~tgui-modern/styles/functions' as fn;`            | SCSS functions useful for styling. <br> Usage: `color: fn.fg(var(--some-color));` <br> Or: `--some-variable: #{fn.oklch-from(some-color, $a: 0.1)};`  |
+| `@use '~tgui-modern/styles/colors';`                     | Contains an SCSS map of all available component colors. <br> For example: `colors.$base-colors`                                                       |
+| `@use '~tgui-modern/styles/*';`                          | Remaining files are in the `styles` folder. This is useful if, for example, you only need to import `reset.scss`.                                     |
+| `@use '~tgui-modern/fonts';`                             | Components are designed for use with the Inter and JetBrains Mono fonts.  When TGUI is compiled, these fonts will be added to the tgui/public folder. |
+| `@use '~tgui-modern/fonts/fontawesome';`                 | FontAwesome 7, built manually using [fantasticon](https://github.com/tancredi/fantasticon). Includes custom TGStation icons.                          |
+| `@use '~tgui-modern/assets/<asset-name>';`               | Various assets that may come in handy for interfaces and are also used in themes. <br> They can also be imported directly within the interface itself |
 
 ### Usage
 

@@ -1,7 +1,7 @@
 {
 	"name": "tgui-modern",
 	"description": "SS13 React Component Kit",
-	"version": "1.0.51",
+	"version": "0.0.0",
 	"type": "module",
 	"license": "MIT",
 	"author": "aylong, jlsnow301, stylemistake",
@@ -81,10 +81,10 @@
 			"default": "./styles/main.scss"
 		},
 		"./styles/components": {
-			"default": "./dist/components/main.css"
+			"default": "./lib/components/main.scss"
 		},
-		"./styles/component/*": {
-			"default": "./dist/components/*/_index.css"
+		"./styles/components/*": {
+			"default": "./lib/components/*/_index.scss"
 		},
 		"./styles/*": {
 			"default": "./styles/*"
@@ -100,6 +100,8 @@
 		"assets",
 		"dist",
 		"styles",
+		"lib/components/main.scss",
+		"lib/components/**/*.scss",
 		"tools/migrations",
 		"!tools/migrations/**/*.check.cjs"
 	],

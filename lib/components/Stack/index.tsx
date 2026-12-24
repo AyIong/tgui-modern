@@ -52,7 +52,18 @@ import type { StackDividerProps, StackItemProps, StackProps } from './types';
  * ```
  */
 export function Stack(props: StackProps) {
-	const { className, fill, vertical, reverse, inlineFlex, zebra, ...rest } = props;
+	const {
+		className,
+		fill,
+		vertical,
+		reverse,
+		inlineFlex,
+		zebra,
+		border,
+		borderRow,
+		borderColumn,
+		...rest
+	} = props;
 
 	return (
 		<div
@@ -63,6 +74,9 @@ export function Stack(props: StackProps) {
 				vertical && 'vertical',
 				reverse && 'reverse',
 				inlineFlex && 'inline',
+				border && 'rule',
+				borderRow && 'rule--row',
+				borderColumn && 'rule--column',
 				zebra && 'zebra',
 				computeBoxClassName(props),
 			)}

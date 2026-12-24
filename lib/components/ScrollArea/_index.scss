@@ -1,4 +1,4 @@
-@use "@styles/functions" as fn;
+@use "tgui-modern/styles/functions" as fn;
 
 // MARK: Scrollable layout
 .scroll-area {
@@ -52,7 +52,31 @@
 }
 
 // Scroll direction helper
-.scroll-area-viewport {
+@property --mask-top {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --mask-right {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --mask-bottom {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --mask-left {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
+}
+
+.scroll-area {
 	--mask-width: #{fn.rem(16px)};
 	--mask-x: linear-gradient(
 		90deg,

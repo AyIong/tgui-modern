@@ -1,5 +1,5 @@
 /** biome-ignore-all lint/complexity/noImportantStyles: <Fucker that created react-zoom-pan-pinch library, in love with inline styles> */
-@use "@styles/functions" as fn;
+@use "tgui-modern/styles/functions" as fn;
 
 .infiniteplane {
 	user-select: none;

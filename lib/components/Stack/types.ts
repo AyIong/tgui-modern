@@ -60,6 +60,12 @@ export type StackProps = Partial<{
 	vertical: boolean;
 	/** Adds zebra striping to the stack. */
 	zebra: boolean;
+	/** Adds border between elements. */
+	border: boolean;
+	/** Adds border between rows. */
+	borderRow: boolean;
+	/** Adds border between columns. */
+	borderColumn: boolean;
 }> &
 	BoxProps;
 

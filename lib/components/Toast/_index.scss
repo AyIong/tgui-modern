@@ -1,5 +1,5 @@
 /** biome-ignore-all lint/style/noDescendingSpecificity: <Overrides used for animations> */
-@use "@styles/functions" as fn;
+@use "tgui-modern/styles/functions" as fn;
 
 .toaster {
 	--indent: var(--space-m);

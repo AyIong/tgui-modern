@@ -9,7 +9,7 @@ export type DrawerProps = {
 	/** Enabling interaction with content outside the Drawer. */
 	nonModal: boolean;
 	// The edge of the UI from which the drawer will slide out.
-	position: 'up' | 'down' | 'left' | 'right' | undefined;
+	position: 'top' | 'right' | 'bottom' | 'left' | undefined;
 	// Fires when open state changes.
 	onOpenChange: (open) => void;
 }> &

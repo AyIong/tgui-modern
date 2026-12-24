@@ -1,22 +1,6 @@
-/** biome-ignore-all lint/correctness/noUnknownProperty: <Experimental props> */
-
 .grid {
-	--border: var(--border-width-1) solid var(--border-color);
-
 	display: grid;
 	width: stretch;
 	height: stretch;
 	gap: var(--space-m);
-
-	&-rule {
-		rule: var(--border);
-
-		&--row {
-			column-rule: var(--border);
-		}
-
-		&--column {
-			row-rule: var(--border);
-		}
-	}
 }

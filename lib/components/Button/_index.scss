@@ -1,4 +1,4 @@
-@use "@styles/functions" as fn;
+@use "tgui-modern/styles/functions" as fn;
 
 .button {
 	--bg-color-final: var(--bg-color);
@@ -27,17 +27,18 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		margin: 0 var(--button-content-padding);
-		z-index: 1;
+		z-index: 0;
 	}
 
 	&.fluid {
+		contain: inline-size;
 		width: 100%;
 	}
 
 	// Make icon-only buttons simmetrical
 	.icon {
 		--fa-width: #{fn.em(14px)};
-		z-index: 1;
+		z-index: 0;
 
 		&:only-child {
 			flex: 1;

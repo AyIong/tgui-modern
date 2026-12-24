@@ -16,9 +16,9 @@ export function Grid(props: GridProps) {
 		<div
 			className={classes(
 				'grid',
-				border && 'grid-rule',
-				borderRow && 'grid-rule--row',
-				borderColumn && 'grid-rule--column',
+				border && 'rule',
+				borderRow && 'rule--row',
+				borderColumn && 'rule--column',
 				className,
 				computeBoxClassName(props),
 			)}

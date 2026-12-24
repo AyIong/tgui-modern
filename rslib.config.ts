@@ -1,5 +1,4 @@
 import { pluginReact } from '@rsbuild/plugin-react';
-import { pluginSass } from '@rsbuild/plugin-sass';
 import { RsdoctorRspackPlugin } from '@rsdoctor/core';
 import { defineConfig } from '@rslib/core';
 
@@ -17,7 +16,7 @@ export default defineConfig({
 		legalComments: 'none',
 		minify: true,
 	},
-	plugins: [pluginReact({ reactCompiler: false }), pluginSass()],
+	plugins: [pluginReact({ reactCompiler: false })],
 	tools: {
 		rspack: {
 			plugins: [process.env.RSDOCTOR === 'true' && new RsdoctorRspackPlugin()],
@@ -25,13 +24,7 @@ export default defineConfig({
 	},
 	source: {
 		entry: {
-			index: [
-				'./lib/**/*.{ts,tsx}',
-				'./lib/components/main.scss',
-				'./lib/components/*/*.scss',
-				'!./lib/**/*.test.{ts,tsx}',
-				'!./lib/**/*.stories.{ts,tsx}',
-			],
+			index: ['./lib/**/*.{ts,tsx}', '!./lib/**/*.test.{ts,tsx}', '!./lib/**/*.stories.{ts,tsx}'],
 		},
 		tsconfigPath: './tsconfig.build.json',
 	},

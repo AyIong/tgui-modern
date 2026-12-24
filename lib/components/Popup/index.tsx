@@ -32,11 +32,7 @@ export function Popup(props: PopupProps) {
 		return children;
 	}
 
-	const triggerElement: ReactElement = isValidElement(children) ? (
-		children
-	) : (
-		<span>{children}</span>
-	);
+	const triggerElement: ReactElement = isValidElement(trigger) ? trigger : <span>{trigger}</span>;
 	return (
 		<Popover.Root open={isOpen} onOpenChange={onOpenChange}>
 			<Popover.Trigger
