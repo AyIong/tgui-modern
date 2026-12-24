@@ -50,7 +50,8 @@ export function Dropdown(props: DropdownProps) {
 
 	const { query, setQuery, results } = useFuzzySearch({
 		searchArray: options,
-		getSearchString: (option) => getOptionDisplayText(option),
+		getSearchString: (option) =>
+			(getOptionDisplayText(option) || getOptionValue(option)).toString(),
 	});
 
 	const currentOptions = query ? results : options;

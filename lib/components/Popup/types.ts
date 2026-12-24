@@ -17,7 +17,7 @@ export type PopupProps = {
 	className: string;
 	/** Use calculated children width, as content width. */
 	autoWidth: boolean;
-	/** ow to align the popup relative to the specified side. */
+	/** How to align the popup relative to the specified side. */
 	align: Align;
 	/**
 	 * Where the content will be displayed, relative to children.

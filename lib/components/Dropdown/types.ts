@@ -5,7 +5,7 @@ import type { IconProps } from '../Icon/types';
 import type { DropdownMenuProps } from './DropdownMenu/types';
 
 export type DropdownEntry = {
-	displayText: string;
+	displayText: ReactNode;
 	value: string | number;
 };
 

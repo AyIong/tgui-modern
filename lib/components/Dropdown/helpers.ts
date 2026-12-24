@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { DropdownOption } from './types';
 
 export enum DIRECTION {
@@ -14,7 +15,7 @@ export function getOptionValue(option: DropdownOption): string | number {
 	return typeof option === 'string' ? option : option.value;
 }
 
-export function getOptionDisplayText(option: DropdownOption): string {
+export function getOptionDisplayText(option: DropdownOption): string | ReactNode {
 	return typeof option === 'string' ? option : option.displayText;
 }
 

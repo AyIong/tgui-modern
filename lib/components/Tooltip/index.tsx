@@ -19,7 +19,7 @@ import type { TooltipProps } from './types';
  * ```
  */
 export function Tooltip(props: TooltipProps) {
-	const { content, children, position, isOpen } = props;
+	const { content, children, align, position, isOpen } = props;
 	if (!children) {
 		return;
 	}
@@ -29,7 +29,7 @@ export function Tooltip(props: TooltipProps) {
 		<BaseTooltip.Root open={isOpen} disableHoverablePopup>
 			<BaseTooltip.Trigger delay={popupOpenDelay} render={trigger} />
 			<BaseTooltip.Portal container={portalRootRef}>
-				<BaseTooltip.Positioner side={position} sideOffset={popupOffset}>
+				<BaseTooltip.Positioner side={position} align={align} sideOffset={popupOffset}>
 					<BaseTooltip.Popup className="tgui-tooltip popup-transition">{content}</BaseTooltip.Popup>
 				</BaseTooltip.Positioner>
 			</BaseTooltip.Portal>
