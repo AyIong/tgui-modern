@@ -15,7 +15,6 @@
 	background-color: var(--background-color);
 	border: var(--border);
 	border-radius: var(--border-radius-3);
-	filter: brightness(calc(1 - var(--nested-dialogs, 0) * 0.33));
 	box-shadow: var(--shadow-medium) var(--shadow-color);
 	transition-duration: var(--transition-time-medium);
 	transition-property: transform, opacity, filter;

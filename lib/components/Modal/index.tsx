@@ -53,7 +53,7 @@ export function Modal(props: ModalProps) {
 		<Dialog.Root open={isOpen} onOpenChange={onOpenChange}>
 			{trigger && <Dialog.Trigger nativeButton={false} render={trigger} />}
 			<Dialog.Portal container={portalRootRef}>
-				<Dialog.Backdrop render={<ModalBase.Background />} />
+				<Dialog.Backdrop forceRender render={<ModalBase.Background />} />
 				<Dialog.Viewport>
 					<Dialog.Popup
 						render={
