@@ -63,6 +63,7 @@ export function ButtonContainer(props: ButtonBaseProps) {
 		disabled,
 		selected,
 		tooltip,
+		tooltipAlign,
 		tooltipPosition,
 		...rest
 	} = props;
@@ -88,7 +89,11 @@ export function ButtonContainer(props: ButtonBaseProps) {
 
 	if (tooltip) {
 		finalButtonContainer = (
-			<Tooltip content={tooltip} position={tooltipPosition || 'top'}>
+			<Tooltip
+				content={tooltip}
+				position={tooltipPosition || 'top'}
+				align={tooltipAlign || 'center'}
+			>
 				{finalButtonContainer}
 			</Tooltip>
 		);
