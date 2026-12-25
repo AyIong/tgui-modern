@@ -109,15 +109,16 @@ export const Default: Story = {
 		];
 
 		return (
-			<Stack>
+			<Stack justify="center">
 				{sections.map(({ title, refresh, content }) => (
-					<Section
-						key={title}
-						title={title}
-						buttons={<Button tooltip="Refresh" startIcon="arrows-rotate" onClick={refresh} />}
-					>
-						{content}
-					</Section>
+					<Stack.Item key={title}>
+						<Section
+							title={title}
+							buttons={<Button tooltip="Refresh" startIcon="arrows-rotate" onClick={refresh} />}
+						>
+							{content}
+						</Section>
+					</Stack.Item>
 				))}
 			</Stack>
 		);

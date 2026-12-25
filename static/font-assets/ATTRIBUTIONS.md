@@ -9,6 +9,13 @@ and are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
 
 Changes: the icons were optimized with **svgo** and converted into a web font.
 
+## Bootstrap Icons
+Icons in the `bootstrap` are from [Bootstrap](https://icons.getbootstrap.com/)
+by The Bootstrap Authors licensed under [MIT](https://mit-license.org)
+(see also the [Bootstrap Icons GitHub](https://github.com/twbs/icons?tab=MIT-1-ov-file))
+
+Changes: the icons were renamed, optimized with **svgo** and converted into a web font.
+
 ## The Noun Project
 
 The following icons are licensed under
