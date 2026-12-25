@@ -17,6 +17,8 @@
 	cursor: var(--cursor-resize-horizontal);
 	aspect-ratio: 1;
 	display: grid;
+	justify-self: center;
+	width: fit-content;
 
 	* {
 		grid-area: 1 / 1;

@@ -12,7 +12,7 @@
 @use "functions" as fn;
 
 :root {
-	// MARK: Section
+	// Section
 	--section-background: light-dark(
 		oklch(1 0 0 / 0.66),
 		oklch(from var(--background-color) 0.175 0.01 h / 0.5)
@@ -21,6 +21,9 @@
 	--section-shadow-color: var(--shadow-color);
 	--section-border-radius: var(--border-radius-3);
 
-	// MARK: Input
+	// Input
 	--input-border-color: #{fn.oklch-from(border-color, $l: 0.05)};
+
+	// Icon
+	--icon-width: #{fn.em(16px)};
 }

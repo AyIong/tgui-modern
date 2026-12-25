@@ -3,7 +3,6 @@
 @include meta.load-css("./animations.scss");
 
 .icon {
-	--icon-width: #{fn.em(16px)};
 	--fa-width: var(--icon-width);
 }
 

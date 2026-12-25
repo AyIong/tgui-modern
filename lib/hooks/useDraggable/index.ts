@@ -135,6 +135,7 @@ export function useDraggable(
 		document.documentElement.classList.remove(draggingClassName);
 
 		if (currentValue.current !== value) {
+			currentValue.current = value; // It should eliminate the jerking caused by desync with the backend.
 			onChange(currentValue.current);
 		}
 	}
