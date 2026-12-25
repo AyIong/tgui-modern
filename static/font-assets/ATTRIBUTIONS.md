@@ -9,14 +9,6 @@ and are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
 
 Changes: the icons were optimized with **svgo** and converted into a web font.
 
-## Tabler Icons Free
-Icons in the `tabler-solid` and `tabler-regular` are from
-[Tabler](https://tabler.io/icons) by Paweł Kuna and are
-licensed inder [MIT](https://mit-license.org)
-(see also the [Tabler license page](https://tabler.io/license))
-
-Changes: the icons were optimized with **svgo** and converted into a web font.
-
 ## The Noun Project
 
 The following icons are licensed under

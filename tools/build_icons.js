@@ -57,8 +57,6 @@ try {
 				solid: `fa-${basename}`,
 				regular: `fa-${basename}-o`,
 				custom: `tg-${basename}`,
-				'tabler-solid': `ta-${basename}`,
-				'tabler-regular': `ta-${basename}-o`,
 			};
 			return `${names[relativeDirPath]}`;
 		},
