@@ -20,6 +20,7 @@
 		"build:rsdoctor": "cross-env RSDOCTOR=true rslib",
 		"build:storybook": "storybook build",
 		"build:icons": "bun tools/build_icons.js",
+		"dev": "bun link && bun --smoll rslib --watch",
 		"lint": "biome check .",
 		"lint:fix": "biome check . --fix",
 		"storybook": "storybook dev -p 6006",

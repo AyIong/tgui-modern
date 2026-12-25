@@ -124,9 +124,17 @@ Don't forget to import fontawesome in your main styles file.
 1. Remove `html/font-awesome` folder.
 2. Replace asset `fontawesome.dm` code with:
 ```dm
+#ifdef TGS
 /datum/asset/simple/namespaced/fontawesome
 	assets = list("FontAwesome.woff2" = 'tgui/public/fonts/FontAwesome.woff2')
 	parents = list("FontAwesome.css" = 'tgui/public/fonts/FontAwesome.css')
+
+#else
+/datum/asset/simple/namespaced/fontawesome
+	assets = list("FontAwesome.woff2" = file("tgui/public/fonts/FontAwesome.woff2"))
+	parents = list("FontAwesome.css" = file("tgui/public/fonts/FontAwesome.css"))
+
+#endif
 ```
 
 3. Replace `'html/font-awesome/css/all.min.css'` to `'tgui/public/fonts/FontAwesome.css'` everywhere.
@@ -210,6 +218,20 @@ This project uses [bun](https://bun.sh/docs/installation) for its package manage
 4. To build dist folder: `bun run build:rslib`
 5. To build icons: `bun run build:icons`
    If you want to add new icon, just place your SVG file to the `static/font-assets/custon`
+
+## Testing in game
+
+Best way to test components - in game.
+It can be done easily:
+
+1. Run `bun dev`
+2. Go to `tgui` folder inside your SS13 build.
+3. Open `package.json` and replace `"tgui-modern": "^x.x.x"` with `"tgui-modern": "link:tgui-modern"`
+4. Run `bun install` inside `tgui` folder.
+5. Run tgui dev server.
+6. Enjoy.
+
+Don't forget to revert `package.json` after you finish.
 
 ## Releasing a new version
 

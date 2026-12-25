@@ -9,7 +9,8 @@
 			"!**/node_modules",
 			"!**/static",
 			"!**/styles/fonts/fontawesome/FontAwesome.css",
-			"!**/*.hbs"
+			"!**/*.hbs",
+			"!*.lock"
 		]
 	},
 	"assist": {
