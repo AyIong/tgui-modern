@@ -2,7 +2,7 @@ import { colorClassName } from 'tgui-modern/common/color';
 import { classes } from 'tgui-modern/common/react';
 import { computeBoxProps } from 'tgui-modern/common/ui';
 import { useButton } from 'tgui-modern/hooks/useButton';
-import { ButtonIcon } from '../Button';
+import { ButtonIcon } from '../Button/parts';
 import { Tooltip } from '../Tooltip';
 import type { ActionCardProps } from './types';
 

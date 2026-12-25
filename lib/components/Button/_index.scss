@@ -15,6 +15,7 @@
 	align-items: center;
 	white-space: nowrap;
 	line-height: fn.em(14px);
+	min-width: var(--base-height);
 	min-height: var(--base-height);
 	padding: var(--space-xs) var(--space-s);
 	border-radius: var(--button-border-radius);
@@ -76,13 +77,15 @@
 	color: fn.oklch-from(fg-color, $c: -0.125, $a: 0.9);
 
 	&:hover,
-	&.selected {
+	&.selected,
+	&.selected:active {
 		background-color: var(--background-hover);
 		color: fn.oklch-from(fg-color, $l-light: 0.05);
 		transition-duration: 0s;
 	}
 
-	&:active {
+	&:active,
+	&.selected:hover {
 		color: fn.oklch-from(fg-color, $l: 0.1);
 	}
 

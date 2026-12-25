@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { classes } from 'tgui-modern/common/react';
 import { useInput } from 'tgui-modern/hooks/useInput';
-import { ButtonContainer, ButtonContent, renderIcon } from '..';
+import { ButtonContainer, ButtonContent, renderIcon } from '../parts';
 import type { ButtonInputProps } from './types';
 
 export function ButtonInput(props: ButtonInputProps) {

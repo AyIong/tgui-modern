@@ -11,7 +11,7 @@
 	align-items: center;
 	justify-content: flex-end;
 	font-weight: bold;
-	width: max(100%, var(--base-input-width));
+	min-width: var(--base-input-width);
 	height: var(--base-height);
 	padding: 0 var(--space-sm);
 	background-color: fn.oklch-from(bg-color, $a: 0.25);

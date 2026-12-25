@@ -58,7 +58,8 @@ export function ProgressBar(props: ProgressBarProps) {
 				<div className="progressbar-content">
 					{children || (
 						<>
-							<AnimatedNumber value={Number((scaledValue * 100).toFixed(fractionDigits || 0))} />%
+							<AnimatedNumber value={Number((scaledValue * 100).toFixed(fractionDigits || 0))} />
+							{props.unit || '%'}
 						</>
 					)}
 				</div>

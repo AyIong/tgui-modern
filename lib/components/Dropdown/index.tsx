@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { classes } from 'tgui-modern/common/react';
 import { useButton } from 'tgui-modern/hooks/useButton';
 import { useFuzzySearch } from 'tgui-modern/hooks/useFuzzySearch';
-import { ButtonContainer, ButtonContent, ButtonIcon } from '../Button';
+import { ButtonContainer, ButtonContent, ButtonIcon } from '../Button/parts';
 import { Icon } from '../Icon';
 import { portalRootRef } from '../Layout';
 import { popupOffset } from '../Popup/helpers';

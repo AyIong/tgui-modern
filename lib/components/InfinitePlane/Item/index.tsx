@@ -23,7 +23,12 @@ export function Item(props: ItemProps) {
 	return (
 		<div
 			ref={elementRef}
-			className={classes(['infiniteplane-item', className])}
+			className={classes([
+				'infiniteplane-item',
+				hidden && 'hidden',
+				tracked && 'tracked',
+				className,
+			])}
 			style={{
 				position: 'absolute',
 				top: 0,

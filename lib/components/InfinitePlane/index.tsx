@@ -106,6 +106,7 @@ export function InfinitePlane(props: InfinitePlaneProps) {
 						{!minimapDisabledFinal && (
 							<MiniMap className="minimap" width={135} height={135}>
 								{planeImageFinal || children}
+								<div>{children}</div>
 							</MiniMap>
 						)}
 						<div className="infiniteplane-buttons">

@@ -8,6 +8,8 @@ export type ProgressBarProps = {
 	 */
 	value: number;
 } & Partial<{
+	/** Unit to display to the right of value. */
+	unit: string;
 	/**
 	 * Color of the progress bar. Can take any of the following formats:
 	 * - `#ffffff` - Hex format

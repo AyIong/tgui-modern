@@ -1,7 +1,7 @@
 import { useLongPress } from '@uidotdev/usehooks';
 import { useEffect, useState } from 'react';
 import { classes } from 'tgui-modern/common/react';
-import { ButtonContainer, ButtonContent, renderIcon } from '..';
+import { ButtonContainer, ButtonContent, renderIcon } from '../parts';
 import type { ConfirmProps } from './types';
 
 const defaultConfirmDelay = 1000;

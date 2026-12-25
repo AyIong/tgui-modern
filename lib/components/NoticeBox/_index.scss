@@ -3,6 +3,7 @@
 .noticebox {
 	--stripes: oklch(0 0 0 / 0.1);
 
+	contain: inline-size;
 	font-weight: bold;
 	font-style: italic;
 	line-height: 1;

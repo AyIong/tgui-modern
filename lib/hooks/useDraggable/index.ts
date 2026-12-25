@@ -40,6 +40,9 @@ export function useDraggable(
 	const [editing, setEditing] = useState<boolean>(false);
 	const [displayValue, setDisplayValue] = useState<number>(value);
 
+	const [resync, setResync] = useState(0);
+	const resyncTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
 	const throttledValue = useThrottle(displayValue, defaultUpdateRate);
 	const internalPercentage = `${clamp01(scale(displayValue, minValue, maxValue)) * 100}%`;
 	const externalPercentage = `${clamp01(scale(value, minValue, maxValue)) * 100}%`;
@@ -135,9 +138,12 @@ export function useDraggable(
 		document.documentElement.classList.remove(draggingClassName);
 
 		if (currentValue.current !== value) {
-			currentValue.current = value; // It should eliminate the jerking caused by desync with the backend.
 			onChange(currentValue.current);
 		}
+
+		// Sync value with backend if last one didn't confirm new value
+		clearTimeout(resyncTimer.current);
+		resyncTimer.current = setTimeout(() => setResync((something) => something + 1), 1000);
 	}
 
 	/** Enables editing mod on click. */
@@ -174,7 +180,7 @@ export function useDraggable(
 			currentValue.current = value;
 			setDisplayValue(value);
 		}
-	}, [value, dragging]);
+	}, [value, resync]);
 
 	/** Attach event listeners and remove them on unmount  */
 	useEffect(() => {

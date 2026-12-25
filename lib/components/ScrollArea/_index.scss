@@ -76,7 +76,7 @@
 	initial-value: 0px;
 }
 
-.scroll-area {
+.scroll-area-viewport {
 	--mask-width: #{fn.rem(16px)};
 	--mask-x: linear-gradient(
 		90deg,
