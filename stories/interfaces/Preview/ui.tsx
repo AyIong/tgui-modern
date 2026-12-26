@@ -76,7 +76,7 @@ function Content() {
 				buttons={
 					<>
 						<Button
-							startIcon={{ animation: 'fade', name: 'bs-signal-3' }}
+							startIcon={{ animation: 'fade', name: 'ph-signal-medium' }}
 							tooltip="This is a tooltip"
 							onClick={() => setModalOpen(true)}
 						>

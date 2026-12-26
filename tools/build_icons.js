@@ -56,7 +56,7 @@ try {
 			const names = {
 				solid: `fa-${basename}`,
 				regular: `fa-${basename}-o`,
-				bootstrap: `bs-${basename}`,
+				phosphor: `ph-${basename}`,
 				custom: `tg-${basename}`,
 			};
 			return `${names[relativeDirPath]}`;
@@ -76,7 +76,7 @@ const isSolid = (name) => !isCustom(name) && !isRegular(name);
 const isAnimation = (name) => name.startsWith('anim-');
 
 function collect(css, filter) {
-	const classRegex = /\.(?:fa-|(?=tg-)|(?=bs-))([a-z0-9-]+)/g;
+	const classRegex = /\.(?:fa-|(?=tg-)|(?=ph-))([a-z0-9-]+)/g;
 	const names = new Set();
 
 	for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
