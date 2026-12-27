@@ -3,11 +3,10 @@
 .noticebox {
 	--stripes: oklch(0 0 0 / 0.1);
 
-	contain: inline-size;
 	font-weight: bold;
 	font-style: italic;
-	line-height: 1;
-	padding: var(--space-m) var(--space-ml);
+	line-height: 1.25em;
+	padding: var(--space-sm) var(--space-m);
 	background-color: fn.oklch-from(bg-color, $l: -0.035, $c: -0.033);
 	background-image: repeating-linear-gradient(
 		-45deg,

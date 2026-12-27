@@ -86,6 +86,10 @@ th {
 	text-align: left;
 }
 
+ul {
+	padding-left: fn.rem(16px);
+}
+
 // Remove any default styles
 blockquote,
 input,

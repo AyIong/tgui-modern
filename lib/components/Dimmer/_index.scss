@@ -13,5 +13,5 @@
 	// Dim everything around it
 	background-color: var(--dimmer-background);
 	// Should be enough to cover everything except tooltips
-	z-index: 100;
+	z-index: var(--index-dimmer);
 }
