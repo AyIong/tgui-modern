@@ -28,7 +28,7 @@
 
 	/* Accent colors: Base colors used by default almost everywhere */
 	--primary-color: oklch(0.575 var(--primary-c, 0.12) var(--primary-h, 265));
-	--secondary-color: oklch(from var(--primary-color) 0.6 0.18 h);
+	--secondary-color: oklch(from var(--primary-color) 0.625 0.2 h);
 
 	/* Background colors */
 	--background-color: light-dark(

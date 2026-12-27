@@ -15,19 +15,12 @@ import { LayoutSearch } from './Search';
 import type { LayoutContentProps, LayoutProps } from './types';
 
 export function Layout(props: LayoutProps) {
-	const {
-		children,
-		className,
-		borderless,
-		theme = 'nanotrasen',
-		colorScheme = 'night',
-		...rest
-	} = props;
+	const { children, className, borderless, theme, colorScheme, ...rest } = props;
 
-	const themeClass = `theme-${theme} pref-${colorScheme}`;
+	const themeClass = `theme-${theme || 'nanotrasen'} pref-${colorScheme || 'night'}`;
 	useEffect(() => {
 		document.documentElement.className = themeClass;
-	}, [themeClass]);
+	}, [themeClass, colorScheme]);
 
 	return (
 		<div

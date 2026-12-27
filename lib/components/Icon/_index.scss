@@ -4,6 +4,10 @@
 
 .icon {
 	--fa-width: var(--icon-width);
+
+	--fa-display: inline-flex;
+	justify-content: center;
+	align-items: center;
 }
 
 .icon-stack {

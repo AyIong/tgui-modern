@@ -24,7 +24,7 @@
 	right: 0;
 	display: flex;
 	flex-direction: column;
-	width: min(100cqw, fn.rem(220px));
+	width: min(100cqw, fn.rem(200px));
 	height: var(--height);
 	padding: calc(var(--indent) * 1.25);
 	background-color: var(--background);

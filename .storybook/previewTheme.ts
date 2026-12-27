@@ -7,5 +7,5 @@ export default create({
 	appPreviewBg: 'hsl(0, 0%, 14%)',
 	base: 'dark',
 	brandTitle: 'TGUI Core',
-	brandUrl: 'https://github.com/tgstation/tgui-modern',
+	brandUrl: 'https://github.com/AyIong/tgui-modern',
 });

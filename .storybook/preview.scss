@@ -2,7 +2,10 @@ html,
 body {
 	overflow: auto;
 	scrollbar-color: var(--surface-color) transparent;
-	background-color: hsl(0, 0, 7.5%);
+	background-color: light-dark(
+		oklch(from var(--background-color) calc(l + 0.1) c h),
+		oklch(from var(--background-color) calc(l - 0.1) c h)
+	);
 	color: var(--text-color);
 }
 

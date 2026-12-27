@@ -5,13 +5,17 @@ import { TitleBar } from 'tgui-modern/components/TitleBar/index';
 
 type Props = Partial<{
 	children: ReactNode;
-	canClose: boolean;
-	height: number;
+	// Titlebar text
 	title: string;
-	width: number;
-	showDimmer: boolean;
+	// Titlebar buttons or any other ReactNode
 	buttons: ReactNode;
+	// Window width in px
+	width: number;
+	// Window height in px
+	height: number;
 	borderless: boolean;
+	canClose: boolean;
+	showDimmer: boolean;
 }>;
 
 export function Window(props: Props) {
